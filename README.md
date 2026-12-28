@@ -209,9 +209,14 @@ Antes de abrir o PR, rode os mesmos testes do CI:
 # em packages/backend
 python manage.py check && pytest -q
 
+# suite de contrato black-box (spec 004), com o backend de pe e o banco semeado
+API_BASE_URL=http://localhost:8000 pytest contract_tests -q
+
 # em packages/frontend
 npm run lint && npm run build && npm run test
 ```
+
+A suite `contract_tests/` fala HTTP puro contra `API_BASE_URL` e e pulada quando a variavel nao esta definida. Sem ela, o CI roda apenas os testes Django isolados.
 
 Abra o PR para a `develop` de `JRC-Brasil/digital_service_report`. Se ainda não estiver pronto para
 revisão, marque-o como rascunho (draft).
@@ -239,6 +244,7 @@ A partir desses cadastros, são gerados **relatórios de auditoria** cobrindo: c
 | [docs/FRONTEND.md](docs/FRONTEND.md) | Referência completa do frontend React |
 | [docs/INFRA.md](docs/INFRA.md) | Docker, deploy e troubleshooting |
 | [ROADMAP.md](ROADMAP.md) | Estado atual, fases do projeto e como usar |
+| [specs/004-migration-test-sensors](specs/004-migration-test-sensors) | Sensores de contrato para a migração da API para Node.js |
 
 ## Contexto
 

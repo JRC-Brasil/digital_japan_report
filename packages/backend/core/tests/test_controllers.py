@@ -7,11 +7,13 @@ import pytest
 from django.utils import timezone
 
 from core.models import (
+    AntiVirus,
     Collaborator,
     CollaboratorMachine,
     Email,
     Machine,
     ServerAccess,
+    Software,
 )
 
 
@@ -271,3 +273,153 @@ class TestSoftwareController:
         assert item['license_key'] == software.key
         assert item['license_type'] == software.type_licence
         assert item['in_use'] == software.on_use
+
+    def test_create_patch_and_soft_delete_software(self, api_client):
+        """Cria, atualiza parcialmente e faz soft delete de software."""
+        payload = {
+            'software_name': 'New Suite',
+            'key': 'NEW-KEY-001',
+            'quantity': 3,
+            'type_licence': 'perpetual',
+            'quantity_purchase': 3,
+            'last_purchase_date': '2026-01-10',
+            'on_use': 1,
+            'departament': 'TI',
+            'observation': '',
+            'expires_at': None,
+        }
+        created = api_client.post('/api/software/', payload, format='json')
+        assert created.status_code == 201
+        software_id = created.data['id']
+        assert created.data['key'] == 'NEW-KEY-001'
+        assert created.data['software_name'] == 'New Suite'
+
+        patched = api_client.patch(
+            f'/api/software/{software_id}/',
+            {'on_use': 3},
+            format='json',
+        )
+        assert patched.status_code == 200
+        assert patched.data['on_use'] == 3
+
+        deleted = api_client.delete(f'/api/software/{software_id}/')
+        assert deleted.status_code == 204
+        instance = Software.all_objects.get(pk=software_id)
+        assert instance.deleted_at is not None
+        assert api_client.get(f'/api/software/{software_id}/').status_code == 404
+
+
+@pytest.mark.django_db
+class TestCollaboratorDetailAndRelationsContract:
+    """Contrato de detalhe, update e relacoes N:N de Collaborator."""
+
+    def test_detail_exposes_nested_emails_and_cellphones(
+        self, api_client, collaborator
+    ):
+        """Detalhe inclui emails e cellphones aninhados e campos do modelo."""
+        Email.objects.create(
+            collaborator=collaborator,
+            email='nested@jrc.com',
+            email_creation=timezone.now(),
+        )
+        response = api_client.get(f'/api/collaborators/{collaborator.id}/')
+        assert response.status_code == 200
+        for field in (
+            'id', 'full_name', 'domain_user', 'status',
+            'perm_acess_internet', 'date_hired', 'fired', 'date_fired',
+            'acess_wifi', 'admin_privilege', 'office',
+            'created_at', 'updated_at', 'deleted_at', 'emails', 'cellphones',
+        ):
+            assert field in response.data
+        assert 'software_ids' not in response.data
+        assert 'machine_ids' not in response.data
+        assert response.data['emails'][0]['email'] == 'nested@jrc.com'
+
+    def test_create_and_update_sync_nested_relations(
+        self, api_client, software, machine
+    ):
+        """POST cria e PUT substitui relacoes N:N e ignora emails no update."""
+        payload = {
+            'full_name': 'Relation User',
+            'domain_user': 'relation.user',
+            'status': True,
+            'date_hired': '2026-01-01',
+            'office': 'TI',
+            'emails': [{
+                'email': 'relation@jrc.com',
+                'remark': 'Nested',
+                'email_creation': timezone.now().isoformat(),
+            }],
+            'software_ids': [software.id],
+            'machine_ids': [machine.id],
+        }
+        created = api_client.post(
+            '/api/collaborators/', payload, format='json'
+        )
+        assert created.status_code == 201
+        collaborator_id = created.data['id']
+        assert Email.objects.filter(collaborator_id=collaborator_id).count() == 1
+        from core.models import CollaboratorSoftware
+        assert CollaboratorSoftware.objects.filter(
+            collaborator_id=collaborator_id, software=software
+        ).count() == 1
+        assert CollaboratorMachine.objects.filter(
+            collaborator_id=collaborator_id, machine=machine
+        ).count() == 1
+
+        update_payload = {
+            'full_name': 'Relation User',
+            'domain_user': 'relation.user',
+            'status': True,
+            'date_hired': '2026-01-01',
+            'office': 'RH',
+            'emails': [{
+                'email': 'ignored@jrc.com',
+                'email_creation': timezone.now().isoformat(),
+            }],
+            'software_ids': [],
+            'machine_ids': [],
+        }
+        updated = api_client.put(
+            f'/api/collaborators/{collaborator_id}/',
+            update_payload,
+            format='json',
+        )
+        assert updated.status_code == 200
+        assert Email.objects.filter(
+            collaborator_id=collaborator_id, email='relation@jrc.com'
+        ).count() == 1
+        assert Email.objects.filter(
+            collaborator_id=collaborator_id, email='ignored@jrc.com'
+        ).count() == 0
+        assert CollaboratorSoftware.objects.filter(
+            collaborator_id=collaborator_id
+        ).count() == 0
+        assert CollaboratorMachine.objects.filter(
+            collaborator_id=collaborator_id
+        ).count() == 0
+        assert Software.objects.count() == 1
+
+
+@pytest.mark.django_db
+class TestMachineExtrasContract:
+    """Contrato complementar de Machine (antivirus e delete)."""
+
+    def test_antivirus_computed_true_when_current_year_record_exists(
+        self, api_client, machine
+    ):
+        """Campo computed antivirus fica True com registro no ano corrente."""
+        AntiVirus.objects.create(machine=machine, year=timezone.now().year)
+        response = api_client.get('/api/machines/')
+        item = response.data['results'][0]
+        assert item['antivirus'] is True
+
+    def test_delete_machine_is_soft_delete(self, api_client, machine):
+        """DELETE de maquina marca deleted_at e some da listagem."""
+        response = api_client.delete(f'/api/machines/{machine.id}/')
+        assert response.status_code == 204
+        machine.refresh_from_db()
+        assert machine.deleted_at is not None
+        listing = api_client.get('/api/machines/')
+        assert listing.data['count'] == 0
+        assert api_client.get(f'/api/machines/{machine.id}/').status_code == 404

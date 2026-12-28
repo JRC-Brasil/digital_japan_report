@@ -336,6 +336,23 @@ docker-compose exec db psql -U admin -d relatoriojapao
 docker-compose exec backend python manage.py flush --noinput
 ```
 
+## Testes e sensores de contrato
+
+A suite de contrato da API vive em `packages/backend/`:
+
+```bash
+# Testes de contrato em Django (banco de teste isolado)
+docker-compose exec backend python -m pytest -q
+
+# Suite black-box contra o backend de pe (HTTP puro; spec 004)
+docker-compose exec -e API_BASE_URL=http://localhost:8000 backend python -m pytest contract_tests -q
+```
+
+- `contract_tests/` e pulada quando `API_BASE_URL` nao esta definida.
+- Credenciais padrao da suite: `admin` / `admin123` (seed de desenvolvimento), sobrescritas por `CONTRACT_USERNAME` e `CONTRACT_PASSWORD`.
+- A suite assume o banco semeado (`fixtures/sample_data.json`): 19 relatorios, 5 colaboradores, 5 maquinas e 5 softwares.
+- Apos a migracao para Node.js, a mesma suite deve rodar contra o novo backend apontando `API_BASE_URL` para ele.
+
 ## Troubleshooting
 
 ### Conexao com banco de dados

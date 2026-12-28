@@ -4,11 +4,12 @@ Estado atual do projeto, fases de implementação e próximos passos.
 
 ## Estado Atual
 
-Três specs já foram concluídas e mescladas na `main`:
+Quatro specs já foram concluídas e mescladas na `main`:
 
 - **001 — Align Lovable Frontend**: frontend React alinhado à arquitetura (Axios + React Query + JWT + MSW).
 - **002 — Django Backend API**: backend Django REST completo (14 modelos, JWT, 12 CRUDs, dashboard, relatórios).
 - **003 — Frontend CRUD for Main Entities**: CRUD frontend com formulários para Colaboradores, Máquinas e Software.
+- **004 — Migration Test Sensors**: suíte de contrato em Django e suite black-box reutilizável para a futura migração da API para Node.js.
 
 O sistema roda ponta-a-ponta via Docker Compose com autenticação, CRUD completo para as entidades principais, soft delete, busca, paginação e testes automatizados em ambas as camadas.
 
@@ -95,6 +96,7 @@ Acesse `http://localhost:8080`. Dados são servidos pelo MSW em memória.
 - [`specs/001-align-lovable-frontend`](specs/001-align-lovable-frontend) — Alinhamento do frontend Lovable com a arquitetura do projeto (Axios, React Query, JWT, MSW).
 - [`specs/002-django-backend-api`](specs/002-django-backend-api) — Backend Django REST completo (14 modelos, JWT, 12 CRUDs, dashboard, relatórios).
 - [`specs/003-frontend-crud-entities`](specs/003-frontend-crud-entities) — CRUD frontend para Colaboradores, Máquinas e Software.
+- [`specs/004-migration-test-sensors`](specs/004-migration-test-sensors) — Sensores de teste (contrato em Django + suite HTTP black-box) para a migração da API para Node.js.
 
 ## Próximos Passos
 
@@ -106,3 +108,4 @@ Acesse `http://localhost:8080`. Dados são servidos pelo MSW em memória.
 6. **Auditoria** — log de quem alterou o quê e quando para compliance.
 7. **Trocar a credencial do runner de staging** — hoje em *stopgap* (token do `gh` do operador); migrar para um **PAT dedicado** (escopo `repo`) na linha `RUNNER_ACCESS_TOKEN` do `.env` persistente do host + `docker compose up -d --force-recreate runner`. Ver [`infra/staging/README.md`](infra/staging/README.md).
 8. **Migração para a org `JRC-Brasil` + repositório privado** (pós-entrega da faculdade) — re-registrar o runner self-hosted (novo `REPO_URL` + novo PAT) e repontar o owner do GHCR (derivado de `github.repository_owner` no CD). Registros de runner **não** transferem com o repo.
+9. **Migração da API para Node.js** — executar somente após a suíte da spec 004 estar verde; usar `contract_tests/` como gate de paridade contra o backend Django.
