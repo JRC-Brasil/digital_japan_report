@@ -20,3 +20,14 @@ export class TokenError extends Error {
     this.name = 'TokenError';
   }
 }
+
+/** Registro inexistente (HTTP 404). */
+export class NotFoundError extends Error {
+  /**
+   * @param message - Texto exposto em `detail`.
+   */
+  constructor(message: string) {
+    super(message);
+    this.name = 'NotFoundError';
+  }
+}

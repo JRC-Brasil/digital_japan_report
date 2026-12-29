@@ -27,10 +27,10 @@
 - Spec 004 (sensores pytest + contract suite + docs + `graphify-out/`) commitada em `ddcd24e` na branch do ticket.
 - `develop` local limpa em `origin/develop` (`17341f1`); o commit da spec 004 vive apenas na branch `DJR-178_...`.
 - Ticket `DJR-178` criado no projeto `DJR` com descrição, sprint ativa (`Gerador de PDF`, id 33), 13 story points, `fixVersion 0.5.0` (id 10225), responsável `gabriel.povoa` e status `Em Progresso`.
-- Fatia 0 commitada em `7f837b7`. Fatia 1 implementada e validada, aguardando revisão e commit. Próximo passo: Fatia 2.
+- Fatia 0 commitada em `7f837b7` e Fatia 1 em `861c6fa`. Fatia 2 implementada e validada, aguardando revisão e commit. Próximo passo: Fatia 3.
 - Baseline Django de 2026-12-29: `pytest -q` com 218 aprovados e 53 pulados (47 do contrato, que exigem `API_BASE_URL`, e 6 de busca em recursos sem `search_fields`); `contract_tests` com 47 aprovados e nenhum pulado contra o Django isolado.
-- `packages/backend-node`: lint, typecheck, 177 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
-- Os 121 cenários do catálogo que cobrem HTTP, auth e healthz dão o mesmo resultado no Node; os 3 testes `HealthAndAuth` do contrato passam contra o Node.
+- `packages/backend-node`: lint, typecheck, 261 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
+- Os 183 cenários do catálogo que cobrem HTTP, auth, healthz, relatórios e dashboard dão o mesmo resultado no Node; os testes `HealthAndAuth` e `DashboardAndReports` do contrato passam contra o Node.
 - Compatibilidade Django↔Node medida com os dois no mesmo banco: tokens, senhas, rotação e blacklist valem nos dois sentidos.
 
 ## Decisões fechadas (Q1–Q23 — não reabrir sem pedido)
@@ -107,12 +107,13 @@
 - [x] `domain/auth`, portas, `AuthService`, `infrastructure/auth` (jose/PBKDF2/blacklist Prisma), rotas `/api/auth/{login,refresh,logout,me,register}/` e `/healthz/`.
 - [x] Testes Vitest unit + integração portando `accounts/tests.py` e `config/tests.py`; subset de contrato HealthAndAuth.
 - [x] Cross-compat JWT/PBKDF2 Django↔Node validada; check da fatia.
-- [ ] Revisão do diff e commit.
+- [x] Revisão do diff e commit.
 
 ### Fatia 2 — Reports e Dashboard
 
-- [ ] `domain/reports`, `ReportService`, repositório Prisma, rotas de reports (quirks de export) e dashboard stats.
-- [ ] Testes Vitest portando `reports/tests.py` e `test_dashboard.py`; contract de dashboard/reports; check e commit.
+- [x] `domain/reports`, `ReportService`, repositório Prisma, rotas de reports (quirks de export) e dashboard stats.
+- [x] Testes Vitest portando `reports/tests.py` e `test_dashboard.py`; contract de dashboard/reports; check da fatia.
+- [ ] Revisão do diff e commit.
 
 ### Fatia 3 — Nove entidades dependentes + base CRUD
 
@@ -149,11 +150,11 @@
 
 ## Correções ao plano detalhado (medidas no Django em 2026-12-29)
 
-O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 207 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
+O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 259 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
 
 1. **Ano do antivírus é UTC**, não `America/Sao_Paulo`: o serializer usa `timezone.now().year`, e `timezone.now()` é UTC. Só muda o resultado entre 21h e 24h de 31/dez.
 2. **Timestamps saem com `-03:00`**, não `Z`. A exceção é `POST /api/reports/<n>/generate/`, que devolve `last_generated` com `Z`.
-3. **Microssegundos são devolvidos** (`.123456`). O `Date` do JavaScript guarda só milissegundos, então a Fatia 3 precisa tratar a leitura e a escrita desses campos.
+3. **Microssegundos são devolvidos** (`.123456`). O `Date` do JavaScript guarda só milissegundos, então `domain/shared/timestamp.ts` trata o instante como texto. `PrismaReportRepository` lê `last_generated` com `to_char`; a Fatia 3 precisa generalizar isso para os campos dela e tratar a escrita.
 4. **Refresh rotacionado não grava linha** em `token_blacklist_outstandingtoken`; só o login grava. O token antigo é que entra na blacklist.
 5. **`software_ids` inexistente devolve 500**, por violação de chave estrangeira, e não 400.
 6. **Filtro booleano só entende `true`/`false`**: `1` ou texto inválido são ignorados. FK ou inteiro inválido devolve 400.
@@ -166,11 +167,24 @@ O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 207
 - `Accept: text/html` recebe JSON, porque a página navegável do DRF está fora do escopo.
 - `OPTIONS` sem preflight devolve `{}`, e não a descrição da rota gerada pelo DRF.
 - O texto de erro para corpo que não é UTF-8 ou multipart inválido não repete o detalhe do Python.
+- Datas gravadas pelo Node têm precisão de milissegundos; saem com seis dígitos, os três últimos zerados.
+- `?page=` com dígitos de outros alfabetos (`١`) é aceito pelo Django e devolve 404 no Node.
+- Número de relatório com UTF-8 inválido na URL devolve 400 no Node e 404 no Django. Com `%0A`, só o header `Vary` muda.
 - O DRF remove das pontas do texto alguns caracteres de controle que o `trim` do JavaScript mantém, e o contrário vale para o BOM.
 
 Limites do catálogo: foi capturado com `DEBUG=True`, e corpos que não são JSON aparecem só como o tipo de conteúdo. O campo `antivirus` da máquina 1 é `true` porque a fixture tem registro de 2026; a partir de 2027 o valor real passa a `false`, e a comparação precisa fixar o relógio ou recapturar.
 
 O `onDelete` do Prisma ficou `NoAction`, como está no banco, e não `Restrict` como no plano. Assim `prisma db pull` não gera diferença.
+
+### Medido na Fatia 2
+
+1. `GET /api/reports/` aceita `?ordering=` por qualquer campo do serializer, mesmo sem configuração na view: é o padrão do DRF. `?search=` e `?status=` são ignorados.
+2. Os links `next` e `previous` saem com a query em ordem alfabética, codificada como no `urlencode` do Python, e com `https` quando o proxy envia `X-Forwarded-Proto: https`.
+3. A geração não lê o corpo da requisição, então JSON inválido não falha.
+4. Erro 500 sai sem o header `Allow`.
+5. O fuso de saída segue o horário de verão da data: em dezembro de 2018, por exemplo, é `-02:00`.
+
+`drf/pagination.ts` e `drf/ordering.ts` já servem às listas da Fatia 3.
 
 ## Oráculo Django isolado
 

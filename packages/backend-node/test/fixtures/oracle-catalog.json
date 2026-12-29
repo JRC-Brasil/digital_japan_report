@@ -3037,6 +3037,4211 @@
       }
     },
     {
+      "name": "exportar format vazio",
+      "request": "GET /api/reports/08/?format=",
+      "status": 400,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Use ?format=pdf or ?format=xlsx"
+      }
+    },
+    {
+      "name": "exportar sem token",
+      "request": "GET /api/reports/08/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "exportar por PUT",
+      "request": "PUT /api/reports/08/",
+      "status": 405,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Método \"PUT\" não é permitido."
+      }
+    },
+    {
+      "name": "relatórios após geração",
+      "request": "GET /api/reports/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios sem token",
+      "request": "GET /api/reports/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "relatórios por POST",
+      "request": "POST /api/reports/",
+      "status": 405,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Método \"POST\" não é permitido."
+      }
+    },
+    {
+      "name": "relatórios sem barra final",
+      "request": "GET /api/reports?page=1",
+      "status": 301,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "location": "/api/reports/?page=1",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff"
+      },
+      "body": null
+    },
+    {
+      "name": "relatórios por OPTIONS sem token",
+      "request": "OPTIONS /api/reports/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "relatórios por HEAD",
+      "request": "HEAD /api/reports/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": null
+    },
+    {
+      "name": "relatórios com ordering=-number",
+      "request": "GET /api/reports/?ordering=-number",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=-name_jp,number",
+      "request": "GET /api/reports/?ordering=-name_jp,number",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=category,-id",
+      "request": "GET /api/reports/?ordering=category,-id",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=status,number",
+      "request": "GET /api/reports/?ordering=status,number",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=foo",
+      "request": "GET /api/reports/?ordering=foo",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=--number",
+      "request": "GET /api/reports/?ordering=--number",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=%20-number%20,",
+      "request": "GET /api/reports/?ordering=%20-number%20,",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=",
+      "request": "GET /api/reports/?ordering=",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=-last_generated,number",
+      "request": "GET /api/reports/?ordering=-last_generated,number",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com ordering=constructor",
+      "request": "GET /api/reports/?ordering=constructor",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com page=1",
+      "request": "GET /api/reports/?page=1",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com page=",
+      "request": "GET /api/reports/?page=",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Página inválida."
+      }
+    },
+    {
+      "name": "relatórios com page=2",
+      "request": "GET /api/reports/?page=2",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Página inválida."
+      }
+    },
+    {
+      "name": "relatórios com page=last",
+      "request": "GET /api/reports/?page=last",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com page=%201",
+      "request": "GET /api/reports/?page=%201",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com page=1.0",
+      "request": "GET /api/reports/?page=1.0",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Página inválida."
+      }
+    },
+    {
+      "name": "relatórios com page=%2B1",
+      "request": "GET /api/reports/?page=%2B1",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com page=0_1",
+      "request": "GET /api/reports/?page=0_1",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com page=-1",
+      "request": "GET /api/reports/?page=-1",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Página inválida."
+      }
+    },
+    {
+      "name": "relatórios com page=1e0",
+      "request": "GET /api/reports/?page=1e0",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Página inválida."
+      }
+    },
+    {
+      "name": "relatórios com page=99999999999999999999",
+      "request": "GET /api/reports/?page=99999999999999999999",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Página inválida."
+      }
+    },
+    {
+      "name": "relatórios com page=1&page=2",
+      "request": "GET /api/reports/?page=1&page=2",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Página inválida."
+      }
+    },
+    {
+      "name": "relatórios com search=%00",
+      "request": "GET /api/reports/?search=%00",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com search=x",
+      "request": "GET /api/reports/?search=x",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "relatórios com status=generated",
+      "request": "GET /api/reports/?status=generated",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 19,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "number": "08",
+            "name": "Lista de Contatos Internos",
+            "name_jp": "内部連絡先リスト",
+            "category": "Pessoal",
+            "last_generated": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "status": "generated"
+          },
+          {
+            "id": 2,
+            "number": "09",
+            "name": "Lista de Computadores JDB",
+            "name_jp": "JDBコンピュータリスト",
+            "category": "Hardware",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 3,
+            "number": "13",
+            "name": "Usuários de Domínio",
+            "name_jp": "ドメインユーザー",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 4,
+            "number": "15",
+            "name": "Acesso Servidor de Arquivos",
+            "name_jp": "ファイルサーバーアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 5,
+            "number": "17",
+            "name": "Permissão de Acesso à Internet",
+            "name_jp": "インターネットアクセス許可",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 6,
+            "number": "19",
+            "name": "Licenças de Software",
+            "name_jp": "ソフトウェアライセンス",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 7,
+            "number": "20",
+            "name": "Notebooks com Criptografia",
+            "name_jp": "暗号化ノートブック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 8,
+            "number": "21",
+            "name": "Celulares Corporativos Ativados",
+            "name_jp": "法人携帯電話有効",
+            "category": "Dispositivos",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 9,
+            "number": "22",
+            "name": "Destruição de Dados",
+            "name_jp": "データ破壊",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 10,
+            "number": "23",
+            "name": "Acesso ao ERP",
+            "name_jp": "ERPアクセス",
+            "category": "Acesso",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 11,
+            "number": "24",
+            "name": "Lista de E-mails",
+            "name_jp": "メールリスト",
+            "category": "Pessoal",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 12,
+            "number": "25",
+            "name": "Verificação de Vírus em Pendrives",
+            "name_jp": "USBウイルスチェック",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 13,
+            "number": "26",
+            "name": "Padrão de Arquivos Antivírus",
+            "name_jp": "アンチウイルスファイルパターン",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 14,
+            "number": "28",
+            "name": "Permissão de Uso de Software",
+            "name_jp": "ソフトウェア使用許可",
+            "category": "Software",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 15,
+            "number": "29",
+            "name": "Atualizações de Segurança",
+            "name_jp": "セキュリティアップデート",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 16,
+            "number": "31",
+            "name": "Verificação de Antivírus",
+            "name_jp": "アンチウイルス検証",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 17,
+            "number": "33",
+            "name": "Acesso WiFi",
+            "name_jp": "WiFiアクセス",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 18,
+            "number": "34",
+            "name": "Troca de Senha WiFi",
+            "name_jp": "WiFiパスワード変更",
+            "category": "Rede",
+            "last_generated": null,
+            "status": "pending"
+          },
+          {
+            "id": 19,
+            "number": "35",
+            "name": "Backup de Servidores",
+            "name_jp": "サーバーバックアップ",
+            "category": "Seguranca",
+            "last_generated": null,
+            "status": "pending"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gerar com corpo inválido",
+      "request": "POST /api/reports/09/generate/",
+      "status": 200,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "status": "generated",
+        "last_generated": "dddd-dd-ddTdd:dd:dd.ddddddZ"
+      }
+    },
+    {
+      "name": "gerar sem token",
+      "request": "POST /api/reports/09/generate/",
+      "status": 401,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "gerar por GET",
+      "request": "GET /api/reports/09/generate/",
+      "status": 405,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Método \"GET\" não é permitido."
+      }
+    },
+    {
+      "name": "gerar por GET sem barra final",
+      "request": "GET /api/reports/09/generate",
+      "status": 301,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "location": "/api/reports/09/generate/",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff"
+      },
+      "body": null
+    },
+    {
+      "name": "gerar número 8",
+      "request": "POST /api/reports/8/generate/",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Relatorio 8 nao encontrado."
+      }
+    },
+    {
+      "name": "gerar número 080",
+      "request": "POST /api/reports/080/generate/",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Relatorio 080 nao encontrado."
+      }
+    },
+    {
+      "name": "gerar número a%20b",
+      "request": "POST /api/reports/a%20b/generate/",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Relatorio a b nao encontrado."
+      }
+    },
+    {
+      "name": "gerar número %C3%A7",
+      "request": "POST /api/reports/%C3%A7/generate/",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Relatorio ç nao encontrado."
+      }
+    },
+    {
+      "name": "gerar número <b>",
+      "request": "POST /api/reports/<b>/generate/",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Relatorio <b> nao encontrado."
+      }
+    },
+    {
+      "name": "gerar número a;b",
+      "request": "POST /api/reports/a;b/generate/",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Relatorio a;b nao encontrado."
+      }
+    },
+    {
+      "name": "gerar número a+b",
+      "request": "POST /api/reports/a+b/generate/",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Relatorio a+b nao encontrado."
+      }
+    },
+    {
+      "name": "gerar número a%3Fb",
+      "request": "POST /api/reports/a%3Fb/generate/",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Relatorio a?b nao encontrado."
+      }
+    },
+    {
+      "name": "gerar número %00",
+      "request": "POST /api/reports/%00/generate/",
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/plain; charset=utf-8>"
+    },
+    {
+      "name": "rota de relatório com barra dupla",
+      "request": "GET /api/reports//",
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/html; charset=utf-8>"
+    },
+    {
+      "name": "dashboard após geração",
+      "request": "GET /api/dashboard/stats/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "active_collaborators": 4,
+        "total_collaborators": 5,
+        "total_machines": 5,
+        "total_software": 5,
+        "pending_reports": 17,
+        "total_reports": 19,
+        "machines_without_encryption": [
+          "SRV-MAIN-001",
+          "PC-ADM-001"
+        ]
+      }
+    },
+    {
+      "name": "dashboard sem token",
+      "request": "GET /api/dashboard/stats/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "dashboard por HEAD",
+      "request": "HEAD /api/dashboard/stats/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": null
+    },
+    {
+      "name": "raiz do dashboard",
+      "request": "GET /api/dashboard/",
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/html; charset=utf-8>"
+    },
+    {
       "name": "lista de colaboradores",
       "request": "GET /api/collaborators/",
       "status": 200,

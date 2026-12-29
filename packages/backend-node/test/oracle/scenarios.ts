@@ -121,6 +121,35 @@ const REPORT_SCENARIOS: readonly Scenario[] = [
   { name: 'exportar format=json', method: 'GET', path: '/api/reports/08/?format=json', identity: 'admin' },
   { name: 'exportar format=pdf', method: 'GET', path: '/api/reports/08/?format=pdf', identity: 'admin' },
   { name: 'exportar format=pdf sem token', method: 'GET', path: '/api/reports/08/?format=pdf' },
+  { name: 'exportar format vazio', method: 'GET', path: '/api/reports/08/?format=', identity: 'admin' },
+  { name: 'exportar sem token', method: 'GET', path: '/api/reports/08/' },
+  { name: 'exportar por PUT', method: 'PUT', path: '/api/reports/08/', identity: 'admin', body: {} },
+  { name: 'relatórios após geração', method: 'GET', path: '/api/reports/', identity: 'admin' },
+  { name: 'relatórios sem token', method: 'GET', path: '/api/reports/' },
+  { name: 'relatórios por POST', method: 'POST', path: '/api/reports/', identity: 'admin', body: {} },
+  { name: 'relatórios sem barra final', method: 'GET', path: '/api/reports?page=1', identity: 'admin' },
+  { name: 'relatórios por OPTIONS sem token', method: 'OPTIONS', path: '/api/reports/' },
+  { name: 'relatórios por HEAD', method: 'HEAD', path: '/api/reports/', identity: 'admin' },
+  ...[
+    'ordering=-number', 'ordering=-name_jp,number', 'ordering=category,-id', 'ordering=status,number', 'ordering=foo',
+    'ordering=--number', 'ordering=%20-number%20,', 'ordering=', 'ordering=-last_generated,number', 'ordering=constructor',
+    'page=1', 'page=', 'page=2', 'page=last', 'page=%201', 'page=1.0', 'page=%2B1', 'page=0_1', 'page=-1', 'page=1e0',
+    'page=99999999999999999999', 'page=1&page=2', 'search=%00', 'search=x', 'status=generated',
+  ].map((query): Scenario => (
+    { name: `relatórios com ${query}`, method: 'GET', path: `/api/reports/?${query}`, identity: 'admin' }
+  )),
+  { name: 'gerar com corpo inválido', method: 'POST', path: '/api/reports/09/generate/', identity: 'admin', rawBody: '{' },
+  { name: 'gerar sem token', method: 'POST', path: '/api/reports/09/generate/' },
+  { name: 'gerar por GET', method: 'GET', path: '/api/reports/09/generate/', identity: 'admin' },
+  { name: 'gerar por GET sem barra final', method: 'GET', path: '/api/reports/09/generate', identity: 'admin' },
+  ...['8', '080', 'a%20b', '%C3%A7', '<b>', 'a;b', 'a+b', 'a%3Fb', '%00'].map((number): Scenario => (
+    { name: `gerar número ${number}`, method: 'POST', path: `/api/reports/${number}/generate/`, identity: 'admin' }
+  )),
+  { name: 'rota de relatório com barra dupla', method: 'GET', path: '/api/reports//', identity: 'admin' },
+  { name: 'dashboard após geração', method: 'GET', path: '/api/dashboard/stats/', identity: 'common' },
+  { name: 'dashboard sem token', method: 'GET', path: '/api/dashboard/stats/' },
+  { name: 'dashboard por HEAD', method: 'HEAD', path: '/api/dashboard/stats/', identity: 'admin' },
+  { name: 'raiz do dashboard', method: 'GET', path: '/api/dashboard/', identity: 'admin' },
 ];
 
 /** Paginação, filtros, busca e ordenação. */

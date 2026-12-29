@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import catalog from '../../fixtures/oracle-catalog.json' with { type: 'json' };
-import { resetDatabase } from '../../helpers/test-database.js';
+import { loadFixture, resetDatabase } from '../../helpers/test-database.js';
 import { TestServer } from '../../helpers/test-server.js';
 import { ScenarioRunner, type Observation } from '../../oracle/runner.js';
 import { SCENARIOS } from '../../oracle/scenarios.js';
 
 /** Rotas já migradas. Cada fatia amplia esta lista até cobrir o catálogo todo. */
-const MIGRATED = ['/healthz', '/api/auth', '/api/nao-existe/', '/rota-inexistente/'];
+const MIGRATED = ['/healthz', '/api/auth', '/api/dashboard', '/api/reports', '/api/nao-existe/', '/rota-inexistente/'];
 const scenarios = SCENARIOS.filter(({ path }) => MIGRATED.some((prefix) => path.startsWith(prefix)));
 
 /**
@@ -31,10 +31,11 @@ describe('paridade com o catálogo do Django', () => {
   let server: TestServer;
   let runner: ScenarioRunner;
 
-  /** Parte do mesmo estado do oráculo: um único superusuário. */
+  /** Parte do mesmo estado do oráculo: a fixture e um único superusuário. */
   beforeAll(async () => {
     server = await TestServer.start();
     await resetDatabase(server.prisma);
+    await loadFixture(server.prisma);
     await server.createUser('admin', 'admin123', { isStaff: true, email: 'admin@jrc.com' });
     runner = new ScenarioRunner(server.baseUrl);
     await runner.prepare();
