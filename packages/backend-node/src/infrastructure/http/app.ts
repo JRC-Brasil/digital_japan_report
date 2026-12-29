@@ -1,24 +1,50 @@
-import express, { type Express, type Request, type Response } from 'express';
+import express, { type Express } from 'express';
+import type { Logger } from 'pino';
+import type { AuthService } from '../../application/services/auth-service.js';
+import type { AppConfig } from '../../config.js';
+import { createAuthEndpoints } from './auth/endpoints.js';
+import { notFound } from './drf/errors.js';
+import { mountEndpoint } from './endpoint.js';
+import { respondHealthz } from './healthz.js';
+import { createSlashRedirect } from './middleware/append-slash.js';
+import { createCors } from './middleware/cors.js';
+import { createErrorHandler } from './middleware/error-handler.js';
+import { createHostCheck } from './middleware/host.js';
+import { createRequestLog } from './middleware/request-log.js';
+import { denyFraming, setSecurityHeaders } from './middleware/security-headers.js';
 
-/**
- * Responde ao healthcheck público sem acessar o banco.
- *
- * @param _request - Requisição HTTP (não utilizada).
- * @param response - Resposta HTTP.
- */
-function respondHealthy(_request: Request, response: Response): void {
-  response.json({ status: 'ok' });
+const BODY_LIMIT = '10mb';
+
+/** Dependências da camada HTTP. */
+export interface AppDependencies {
+  readonly config: Pick<AppConfig, 'debug' | 'allowedHosts' | 'corsAllowedOrigins'>;
+  readonly logger: Logger;
+  readonly auth: AuthService;
 }
 
 /**
  * Cria a aplicação Express sem abrir porta, para uso em produção e nos testes.
  *
+ * A ordem dos middlewares segue a do Django: CORS, segurança e Host.
+ *
+ * @param dependencies - Configuração, logger e serviços.
  * @returns Aplicação com as rotas registradas.
  */
-export function createApp(): Express {
+export function createApp({ config, logger, auth }: AppDependencies): Express {
   const app = express();
   app.disable('x-powered-by');
   app.enable('strict routing');
-  app.get('/healthz/', respondHealthy);
+  app.enable('case sensitive routing');
+  app.use(createRequestLog(logger));
+  app.use(createCors(config.corsAllowedOrigins));
+  app.use(setSecurityHeaders);
+  app.use(createHostCheck(config.allowedHosts, config.debug));
+  app.use(denyFraming);
+  app.all('/healthz/', respondHealthz);
+  app.all('/healthz', createSlashRedirect(config.debug));
+  app.use(express.raw({ type: () => true, limit: BODY_LIMIT }));
+  for (const endpoint of createAuthEndpoints(auth)) mountEndpoint(app, endpoint, { auth, debug: config.debug });
+  app.use(() => { throw notFound(); });
+  app.use(createErrorHandler(logger));
   return app;
 }

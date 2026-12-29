@@ -1055,6 +1055,1650 @@
       }
     },
     {
+      "name": "me sem token",
+      "request": "GET /api/auth/me/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "me com token inválido",
+      "request": "GET /api/auth/me/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Given token not valid for any token type",
+        "code": "token_not_valid",
+        "messages": [
+          {
+            "token_class": "AccessToken",
+            "token_type": "access",
+            "message": "Token is invalid or expired"
+          }
+        ]
+      }
+    },
+    {
+      "name": "me com esquema em minúsculas",
+      "request": "GET /api/auth/me/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "me com Authorization vazio",
+      "request": "GET /api/auth/me/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "me com Bearer sem token",
+      "request": "GET /api/auth/me/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Authorization header must contain two space-delimited values",
+        "code": "bad_authorization_header"
+      }
+    },
+    {
+      "name": "me com três partes",
+      "request": "GET /api/auth/me/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Authorization header must contain two space-delimited values",
+        "code": "bad_authorization_header"
+      }
+    },
+    {
+      "name": "me por HEAD",
+      "request": "HEAD /api/auth/me/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": null
+    },
+    {
+      "name": "me por POST",
+      "request": "POST /api/auth/me/",
+      "status": 405,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Método \"POST\" não é permitido."
+      }
+    },
+    {
+      "name": "me por POST sem token",
+      "request": "POST /api/auth/me/",
+      "status": 401,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "me sem barra final",
+      "request": "GET /api/auth/me?a=1",
+      "status": 301,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "location": "/api/auth/me/?a=1",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff"
+      },
+      "body": null
+    },
+    {
+      "name": "me com format=json",
+      "request": "GET /api/auth/me/?format=json",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@jrc.com",
+        "is_staff": true
+      }
+    },
+    {
+      "name": "me com format=api",
+      "request": "GET /api/auth/me/?format=api",
+      "status": 406,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Não foi possível satisfazer a requisição do cabeçalho Accept."
+      }
+    },
+    {
+      "name": "me com format inválido sem token",
+      "request": "GET /api/auth/me/?format=pdf",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Não encontrado."
+      }
+    },
+    {
+      "name": "me com Accept não suportado",
+      "request": "GET /api/auth/me/",
+      "status": 406,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Não foi possível satisfazer a requisição do cabeçalho Accept."
+      }
+    },
+    {
+      "name": "me com Accept genérico",
+      "request": "GET /api/auth/me/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@jrc.com",
+        "is_staff": true
+      }
+    },
+    {
+      "name": "me com Origin permitida",
+      "request": "GET /api/auth/me/",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "http://localhost:8080",
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@jrc.com",
+        "is_staff": true
+      }
+    },
+    {
+      "name": "me com Origin recusada",
+      "request": "GET /api/auth/me/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 1,
+        "username": "admin",
+        "email": "admin@jrc.com",
+        "is_staff": true
+      }
+    },
+    {
+      "name": "login sem barra final",
+      "request": "POST /api/auth/login",
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Cookie, origin",
+        "x-content-type-options": "nosniff"
+      },
+      "body": "<text/plain; charset=utf-8>"
+    },
+    {
+      "name": "login ignora token inválido",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Este campo é obrigatório."
+        ],
+        "password": [
+          "Este campo é obrigatório."
+        ]
+      }
+    },
+    {
+      "name": "login com format inválido",
+      "request": "POST /api/auth/login/?format=pdf",
+      "status": 404,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Não encontrado."
+      }
+    },
+    {
+      "name": "logout por PUT",
+      "request": "PUT /api/auth/logout/",
+      "status": 405,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Método \"PUT\" não é permitido."
+      }
+    },
+    {
+      "name": "registro por GET",
+      "request": "GET /api/auth/register/",
+      "status": 405,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Método \"GET\" não é permitido."
+      }
+    },
+    {
+      "name": "registro por GET sem token",
+      "request": "GET /api/auth/register/",
+      "status": 401,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "As credenciais de autenticação não foram fornecidas."
+      }
+    },
+    {
+      "name": "registro por GET de usuário comum",
+      "request": "GET /api/auth/register/",
+      "status": 403,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Você não tem permissão para executar essa ação."
+      }
+    },
+    {
+      "name": "raiz de auth",
+      "request": "GET /api/auth/",
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/html; charset=utf-8>"
+    },
+    {
+      "name": "rota fora da API",
+      "request": "GET /rota-inexistente/",
+      "status": 404,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/html; charset=utf-8>"
+    },
+    {
+      "name": "healthz por HEAD",
+      "request": "HEAD /healthz/",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": null
+    },
+    {
+      "name": "healthz por OPTIONS",
+      "request": "OPTIONS /healthz/",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "healthz com Host em maiúsculas e ponto",
+      "request": "GET /healthz/",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "name": "login com tipos errados",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Not a valid string."
+        ],
+        "password": [
+          "Not a valid string."
+        ]
+      }
+    },
+    {
+      "name": "login com números",
+      "request": "POST /api/auth/login/",
+      "status": 401,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "No active account found with the given credentials"
+      }
+    },
+    {
+      "name": "login com caractere nulo",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Caracteres nulos não são permitidos."
+        ]
+      }
+    },
+    {
+      "name": "login com surrogate",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Surrogate characters are not allowed: U+D83D."
+        ]
+      }
+    },
+    {
+      "name": "login com espaços nas pontas",
+      "request": "POST /api/auth/login/",
+      "status": 200,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "refresh": "<jwt>",
+        "access": "<jwt>"
+      }
+    },
+    {
+      "name": "login por multipart",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "password": [
+          "Este campo é obrigatório."
+        ]
+      }
+    },
+    {
+      "name": "login por formulário com campo repetido",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Este campo não pode ser em branco."
+        ],
+        "password": [
+          "Este campo é obrigatório."
+        ]
+      }
+    },
+    {
+      "name": "refresh com access token",
+      "request": "POST /api/auth/refresh/",
+      "status": 401,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Token has wrong type",
+        "code": "token_not_valid"
+      }
+    },
+    {
+      "name": "logout com token inválido",
+      "request": "POST /api/auth/logout/",
+      "status": 401,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "www-authenticate": "Bearer realm=\"api\"",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Token is invalid or expired",
+        "code": "token_not_valid"
+      }
+    },
+    {
+      "name": "login com corpo \"{\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\"}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting ':' delimiter: line 1 column 5 (char 4)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":1,}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting property name enclosed in double quotes: line 1 column 8 (char 7)"
+      }
+    },
+    {
+      "name": "login com corpo \"[1,\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting value: line 1 column 4 (char 3)"
+      }
+    },
+    {
+      "name": "login com corpo \"[1,]\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting value: line 1 column 4 (char 3)"
+      }
+    },
+    {
+      "name": "login com corpo \"nada\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting value: line 1 column 1 (char 0)"
+      }
+    },
+    {
+      "name": "login com corpo \"   \"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting value: line 1 column 4 (char 3)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\" 1}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting ':' delimiter: line 1 column 6 (char 5)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":NaN}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Out of range float values are not JSON compliant: 'NaN'"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":-Infinity}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Out of range float values are not JSON compliant: '-Infinity'"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":\\\"x\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Unterminated string starting at: line 1 column 6 (char 5)"
+      }
+    },
+    {
+      "name": "login com corpo \"{} x\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Extra data: line 1 column 4 (char 3)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":\\\"\\u0001\\\"}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Invalid control character at: line 1 column 7 (char 6)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":\\\"\\\\q\\\"}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Invalid \\escape: line 1 column 7 (char 6)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":\\\"\\\\u12\\\"}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Invalid \\uXXXX escape: line 1 column 8 (char 7)"
+      }
+    },
+    {
+      "name": "login com corpo \"\\\"\\\\\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Unterminated string starting at: line 1 column 1 (char 0)"
+      }
+    },
+    {
+      "name": "login com corpo \"{a:1}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      }
+    },
+    {
+      "name": "login com corpo \"\\n {\\\"a\\\":\\n x}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting value: line 3 column 2 (char 9)"
+      }
+    },
+    {
+      "name": "login com corpo \"[1 2]\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting ',' delimiter: line 1 column 4 (char 3)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":1 \\\"b\\\"}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting ',' delimiter: line 1 column 8 (char 7)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"é😀\\\":x}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting value: line 1 column 7 (char 6)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":-}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting value: line 1 column 6 (char 5)"
+      }
+    },
+    {
+      "name": "login com corpo \"{\\\"a\\\":01}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Expecting ',' delimiter: line 1 column 7 (char 6)"
+      }
+    },
+    {
+      "name": "login com corpo \"﻿{}\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "JSON parse error - Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+      }
+    },
+    {
+      "name": "login com corpo \"\\\"txt\\\"\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "non_field_errors": [
+          "Dado inválido. Necessário um dicionário mas recebeu str."
+        ]
+      }
+    },
+    {
+      "name": "login com corpo \"5\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "non_field_errors": [
+          "Dado inválido. Necessário um dicionário mas recebeu int."
+        ]
+      }
+    },
+    {
+      "name": "login com corpo \"1.5\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "non_field_errors": [
+          "Dado inválido. Necessário um dicionário mas recebeu float."
+        ]
+      }
+    },
+    {
+      "name": "login com corpo \"true\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "non_field_errors": [
+          "Dado inválido. Necessário um dicionário mas recebeu bool."
+        ]
+      }
+    },
+    {
+      "name": "login com corpo \"null\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "non_field_errors": [
+          "No data provided"
+        ]
+      }
+    },
+    {
+      "name": "login com corpo \"\"",
+      "request": "POST /api/auth/login/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Este campo é obrigatório."
+        ],
+        "password": [
+          "Este campo é obrigatório."
+        ]
+      }
+    },
+    {
+      "name": "registro: nome com 151 caracteres",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Certifique-se de que este campo não tenha mais de 150 caracteres."
+        ],
+        "email": [
+          "Insira um endereço de email válido."
+        ]
+      }
+    },
+    {
+      "name": "registro: nome longo e inválido",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Informe um nome de usuário válido. Este valor pode conter apenas letras, números e os seguintes caracteres @/./+/-/_.",
+          "Certifique-se de que este campo não tenha mais de 150 caracteres."
+        ]
+      }
+    },
+    {
+      "name": "registro: campos vazios e nulos",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Este campo não pode ser em branco."
+        ],
+        "email": [
+          "Este campo não pode ser nulo."
+        ],
+        "password": [
+          "Este campo não pode ser em branco."
+        ]
+      }
+    },
+    {
+      "name": "registro: tipos errados",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Not a valid string."
+        ],
+        "email": [
+          "Insira um endereço de email válido."
+        ],
+        "password": [
+          "Not a valid string."
+        ]
+      }
+    },
+    {
+      "name": "registro: e-mail longo e inválido",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "email": [
+          "Certifique-se de que este campo não tenha mais de 254 caracteres.",
+          "Insira um endereço de email válido."
+        ],
+        "password": [
+          "Certifique-se de que este campo tenha mais de 8 caracteres.",
+          "Caracteres nulos não são permitidos."
+        ]
+      }
+    },
+    {
+      "name": "registro: e-mail longo",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "email": [
+          "Certifique-se de que este campo não tenha mais de 254 caracteres."
+        ]
+      }
+    },
+    {
+      "name": "registro: duplicado com senha curta",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Um usuário com este nome de usuário já existe."
+        ],
+        "password": [
+          "Certifique-se de que este campo tenha mais de 8 caracteres.",
+          "Caracteres nulos não são permitidos."
+        ]
+      }
+    },
+    {
+      "name": "registro: nome com caractere nulo",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Informe um nome de usuário válido. Este valor pode conter apenas letras, números e os seguintes caracteres @/./+/-/_.",
+          "Caracteres nulos não são permitidos."
+        ]
+      }
+    },
+    {
+      "name": "registro: nome com surrogate",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Informe um nome de usuário válido. Este valor pode conter apenas letras, números e os seguintes caracteres @/./+/-/_.",
+          "Surrogate characters are not allowed: U+D83D."
+        ]
+      }
+    },
+    {
+      "name": "registro: nome com espaço interno",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "username": [
+          "Informe um nome de usuário válido. Este valor pode conter apenas letras, números e os seguintes caracteres @/./+/-/_."
+        ]
+      }
+    },
+    {
+      "name": "registro: senha curta após remover espaços",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "password": [
+          "Certifique-se de que este campo tenha mais de 8 caracteres."
+        ]
+      }
+    },
+    {
+      "name": "registro: e-mail numérico",
+      "request": "POST /api/auth/register/",
+      "status": 400,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "email": [
+          "Insira um endereço de email válido."
+        ]
+      }
+    },
+    {
+      "name": "registro: e-mail vazio",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 4,
+        "username": "r1",
+        "email": "",
+        "is_staff": false
+      }
+    },
+    {
+      "name": "registro: e-mail normalizado",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 5,
+        "username": "r2",
+        "email": "A@b.com",
+        "is_staff": false
+      }
+    },
+    {
+      "name": "registro: e-mail localhost",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 6,
+        "username": "r3",
+        "email": "a@localhost",
+        "is_staff": false
+      }
+    },
+    {
+      "name": "registro: e-mail com IP",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 7,
+        "username": "r4",
+        "email": "a@[127.0.0.1]",
+        "is_staff": false
+      }
+    },
+    {
+      "name": "registro: e-mail com domínio acentuado",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 8,
+        "username": "r5",
+        "email": "a@ção.com",
+        "is_staff": false
+      }
+    },
+    {
+      "name": "registro: nome acentuado",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 9,
+        "username": "çé.ok@+-_",
+        "email": "",
+        "is_staff": false
+      }
+    },
+    {
+      "name": "registro: nome normalizado",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 10,
+        "username": "1ab",
+        "email": "",
+        "is_staff": false
+      }
+    },
+    {
+      "name": "registro: nome só muda a caixa",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 11,
+        "username": "ADMIN",
+        "email": "",
+        "is_staff": false
+      }
+    },
+    {
+      "name": "registro: senha numérica",
+      "request": "POST /api/auth/register/",
+      "status": 201,
+      "headers": {
+        "allow": "POST, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 12,
+        "username": "r6",
+        "email": "",
+        "is_staff": false
+      }
+    },
+    {
       "name": "dashboard",
       "request": "GET /api/dashboard/stats/",
       "status": 200,
@@ -3518,6 +5162,23 @@
         "hasCreatedAt": true,
         "expiresAtMatchesExp": true,
         "blacklisted": true
+      },
+      {
+        "header": {
+          "alg": "HS256",
+          "typ": "JWT"
+        },
+        "claims": {
+          "token_type": "refresh",
+          "user_id": 1
+        },
+        "lifetimeSeconds": 86400,
+        "jtiMatchesColumn": true,
+        "jtiFormat": "32 hex",
+        "userId": 1,
+        "hasCreatedAt": true,
+        "expiresAtMatchesExp": true,
+        "blacklisted": false
       }
     ],
     "passwordHash": {

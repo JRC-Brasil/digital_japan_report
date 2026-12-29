@@ -1,21 +1,24 @@
 import type { Server } from 'node:http';
+import type { PrismaClient } from '@prisma/client';
 import { config as loadEnvFile } from 'dotenv';
 import type { Logger } from 'pino';
+import { composeApp } from './composition.js';
 import { loadConfig } from './config.js';
-import { createApp } from './infrastructure/http/app.js';
 import { createLogger } from './infrastructure/logging/logger.js';
+import { createPrismaClient } from './infrastructure/persistence/prisma-client.js';
 
 /**
- * Encerra o servidor quando o processo recebe SIGTERM ou SIGINT.
+ * Encerra o servidor e o banco quando o processo recebe SIGTERM ou SIGINT.
  *
  * @param server - Servidor HTTP em execução.
+ * @param prisma - Cliente do banco.
  * @param logger - Logger da aplicação.
  */
-function closeOnSignal(server: Server, logger: Logger): void {
-  /** Para de aceitar conexões e espera as requisições em andamento. */
+function closeOnSignal(server: Server, prisma: PrismaClient, logger: Logger): void {
+  /** Espera as requisições em andamento antes de soltar o banco. */
   const close = (): void => {
     logger.info('Encerrando servidor');
-    server.close();
+    server.close(() => { void prisma.$disconnect(); });
   };
   process.once('SIGTERM', close);
   process.once('SIGINT', close);
@@ -26,11 +29,12 @@ function main(): void {
   loadEnvFile({ path: ['.env', '../../.env'], quiet: true });
   const config = loadConfig(process.env);
   const logger = createLogger(config.logLevel);
-  const server = createApp().listen(config.port, (error?: Error) => {
+  const prisma = createPrismaClient(config.database);
+  const server = composeApp(config, prisma, logger).listen(config.port, (error?: Error) => {
     if (error) throw error;
     logger.info({ port: config.port }, 'Servidor iniciado');
   });
-  closeOnSignal(server, logger);
+  closeOnSignal(server, prisma, logger);
 }
 
 main();

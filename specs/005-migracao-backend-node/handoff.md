@@ -27,9 +27,11 @@
 - Spec 004 (sensores pytest + contract suite + docs + `graphify-out/`) commitada em `ddcd24e` na branch do ticket.
 - `develop` local limpa em `origin/develop` (`17341f1`); o commit da spec 004 vive apenas na branch `DJR-178_...`.
 - Ticket `DJR-178` criado no projeto `DJR` com descrição, sprint ativa (`Gerador de PDF`, id 33), 13 story points, `fixVersion 0.5.0` (id 10225), responsável `gabriel.povoa` e status `Em Progresso`.
-- Fatia 0 concluída, revisada e commitada. Próximo passo: Fatia 1.
+- Fatia 0 commitada em `7f837b7`. Fatia 1 implementada e validada, aguardando revisão e commit. Próximo passo: Fatia 2.
 - Baseline Django de 2026-12-29: `pytest -q` com 218 aprovados e 53 pulados (47 do contrato, que exigem `API_BASE_URL`, e 6 de busca em recursos sem `search_fields`); `contract_tests` com 47 aprovados e nenhum pulado contra o Django isolado.
-- `packages/backend-node`: lint, typecheck, 18 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
+- `packages/backend-node`: lint, typecheck, 177 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
+- Os 121 cenários do catálogo que cobrem HTTP, auth e healthz dão o mesmo resultado no Node; os 3 testes `HealthAndAuth` do contrato passam contra o Node.
+- Compatibilidade Django↔Node medida com os dois no mesmo banco: tokens, senhas, rotação e blacklist valem nos dois sentidos.
 
 ## Decisões fechadas (Q1–Q23 — não reabrir sem pedido)
 
@@ -101,10 +103,11 @@
 
 ### Fatia 1 — Fundação HTTP + Auth/JWT
 
-- [ ] Middlewares HTTP (CORS, Host, content negotiation `?format=`, JSON parser, Bearer, 404/405, erro DRF) e Pino com redact.
-- [ ] `domain/auth`, portas, `AuthService`, `infrastructure/auth` (jose/PBKDF2/blacklist Prisma), rotas `/api/auth/{login,refresh,logout,me,register}/` e `/healthz/`.
-- [ ] Testes Vitest unit + integração portando `accounts/tests.py` e `config/tests.py`; subset de contrato HealthAndAuth.
-- [ ] Cross-compat JWT/PBKDF2 Django↔Node validada; check e commit.
+- [x] Middlewares HTTP (CORS, Host, content negotiation `?format=`, JSON parser, Bearer, 404/405, erro DRF) e Pino com redact.
+- [x] `domain/auth`, portas, `AuthService`, `infrastructure/auth` (jose/PBKDF2/blacklist Prisma), rotas `/api/auth/{login,refresh,logout,me,register}/` e `/healthz/`.
+- [x] Testes Vitest unit + integração portando `accounts/tests.py` e `config/tests.py`; subset de contrato HealthAndAuth.
+- [x] Cross-compat JWT/PBKDF2 Django↔Node validada; check da fatia.
+- [ ] Revisão do diff e commit.
 
 ### Fatia 2 — Reports e Dashboard
 
@@ -146,7 +149,7 @@
 
 ## Correções ao plano detalhado (medidas no Django em 2026-12-29)
 
-O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 118 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
+O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 207 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
 
 1. **Ano do antivírus é UTC**, não `America/Sao_Paulo`: o serializer usa `timezone.now().year`, e `timezone.now()` é UTC. Só muda o resultado entre 21h e 24h de 31/dez.
 2. **Timestamps saem com `-03:00`**, não `Z`. A exceção é `POST /api/reports/<n>/generate/`, que devolve `last_generated` com `Z`.
@@ -155,7 +158,15 @@ O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 118
 5. **`software_ids` inexistente devolve 500**, por violação de chave estrangeira, e não 400.
 6. **Filtro booleano só entende `true`/`false`**: `1` ou texto inválido são ignorados. FK ou inteiro inválido devolve 400.
 7. `?page=last` funciona; `?format=api` com `Accept: application/json` devolve 406; `POST` sem barra final devolve 500 com `DEBUG=True`.
-8. `POST /healthz/` devolve 403 (CSRF do Django). O Node hoje responde 404; decidir na Fatia 1 se entra na paridade.
+8. `POST /healthz/` devolve 403 (CSRF do Django). O Node também responde 403, com corpo JSON.
+
+### Diferenças aceitas no Node
+
+- Onde o Django devolve página HTML ou texto de depuração (404 fora da API, 400 de Host, 403 do healthz, 500 sem barra final), o Node devolve o mesmo status com JSON.
+- `Accept: text/html` recebe JSON, porque a página navegável do DRF está fora do escopo.
+- `OPTIONS` sem preflight devolve `{}`, e não a descrição da rota gerada pelo DRF.
+- O texto de erro para corpo que não é UTF-8 ou multipart inválido não repete o detalhe do Python.
+- O DRF remove das pontas do texto alguns caracteres de controle que o `trim` do JavaScript mantém, e o contrário vale para o BOM.
 
 Limites do catálogo: foi capturado com `DEBUG=True`, e corpos que não são JSON aparecem só como o tipo de conteúdo. O campo `antivirus` da máquina 1 é `true` porque a fixture tem registro de 2026; a partir de 2027 o valor real passa a `false`, e a comparação precisa fixar o relógio ou recapturar.
 
@@ -180,6 +191,20 @@ $env:ORACLE_URL = "http://localhost:8002"
 $env:DATABASE_URL = "postgresql://oracle:oracle@localhost:55432/oracle"
 npm run oracle:capture
 ```
+
+## Testes de integração do Node
+
+Recriam o banco `<DB_NAME>_test` a cada execução, a partir de `db/schema.sql`; o banco de `DB_NAME` não é alterado. Usam as variáveis `DB_*` do ambiente ou do `.env`. Fora do Docker, com o banco do oráculo:
+
+```powershell
+$env:DB_HOST = "localhost"; $env:DB_PORT = "55432"
+$env:DB_NAME = "oracle"; $env:DB_USER = "oracle"; $env:DB_PASSWORD = "oracle"
+npm run test
+```
+
+`test/integration/http/oracle-parity.test.ts` repete o catálogo contra o Node. Ao migrar uma rota, acrescente o prefixo dela em `MIGRATED`.
+
+Para a Fatia 5: a imagem `node:22-slim` não traz OpenSSL, e o Prisma avisa a cada início. O Dockerfile precisa instalar `openssl`.
 
 ## Comandos de referência
 

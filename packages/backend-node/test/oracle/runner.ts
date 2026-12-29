@@ -192,7 +192,7 @@ export class ScenarioRunner {
    * @returns Texto preenchido.
    */
   private fill(text: string): string {
-    return text.replace(/\{(refresh|collaborator|machine)\}/g, (marker, name: string) => {
+    return text.replace(/\{(refresh|access|collaborator|machine)\}/g, (marker, name: string) => {
       const value = this.variables.get(name);
       if (value === undefined) throw new Error(`Marcador ${marker} usado antes de existir um valor.`);
       return value;
@@ -207,7 +207,9 @@ export class ScenarioRunner {
    */
   private remember(scenario: Scenario, response: RawResponse): void {
     if (scenario.keepRefresh) {
-      this.variables.set('refresh', (JSON.parse(response.text) as { refresh: string }).refresh);
+      const tokens = JSON.parse(response.text) as { refresh: string; access: string };
+      this.variables.set('refresh', tokens.refresh);
+      this.variables.set('access', tokens.access);
     }
     const resource = /^\/api\/(collaborator|machine)s\/$/.exec(scenario.path)?.[1];
     if (scenario.method !== 'POST' || response.status !== 201 || !resource) return;

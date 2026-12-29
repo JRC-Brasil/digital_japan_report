@@ -1,3 +1,5 @@
+import { AUTH_DETAIL_SCENARIOS } from './auth-scenarios.js';
+
 /** Identidade usada no header Authorization de um cenário. */
 export type Identity = 'anonymous' | 'admin' | 'common' | 'invalid';
 
@@ -7,7 +9,7 @@ export interface Scenario {
   readonly method: string;
   readonly path: string;
   readonly identity?: Identity;
-  /** Corpo JSON. `{refresh}` é trocado pelo refresh token guardado. */
+  /** Corpo JSON. `{refresh}` e `{access}` são trocados pelos tokens guardados. */
   readonly body?: unknown;
   /** Corpo enviado sem serialização, para testar JSON inválido. */
   readonly rawBody?: string;
@@ -188,6 +190,7 @@ const WRITE_SCENARIOS: readonly Scenario[] = [
 export const SCENARIOS: readonly Scenario[] = [
   ...HTTP_SCENARIOS,
   ...AUTH_SCENARIOS,
+  ...AUTH_DETAIL_SCENARIOS,
   ...REPORT_SCENARIOS,
   ...LIST_SCENARIOS,
   ...WRITE_SCENARIOS,
