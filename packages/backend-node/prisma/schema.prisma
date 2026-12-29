@@ -1,0 +1,484 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AuthGroup {
+  id               Int                   @id @default(autoincrement())
+  name             String                @unique @db.VarChar(150)
+  groupPermissions AuthGroupPermission[]
+  userGroups       UserGroup[]
+
+  @@index([name], map: "auth_group_name_a6ea08ec_like")
+  @@map("auth_group")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model AuthGroupPermission {
+  id           BigInt         @id @default(autoincrement())
+  groupId      Int            @map("group_id")
+  permissionId Int            @map("permission_id")
+  permission   AuthPermission @relation(fields: [permissionId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "auth_group_permissio_permission_id_84c5c92e_fk_auth_perm")
+  group        AuthGroup      @relation(fields: [groupId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "auth_group_permissions_group_id_b120cbf9_fk_auth_group_id")
+
+  @@unique([groupId, permissionId], map: "auth_group_permissions_group_id_permission_id_0cd325b0_uniq")
+  @@index([groupId], map: "auth_group_permissions_group_id_b120cbf9")
+  @@index([permissionId], map: "auth_group_permissions_permission_id_84c5c92e")
+  @@map("auth_group_permissions")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model AuthPermission {
+  id               Int                   @id @default(autoincrement())
+  name             String                @db.VarChar(255)
+  contentTypeId    Int                   @map("content_type_id")
+  codename         String                @db.VarChar(100)
+  groupPermissions AuthGroupPermission[]
+  contentType      DjangoContentType     @relation(fields: [contentTypeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "auth_permission_content_type_id_2f476e4b_fk_django_co")
+  userPermissions  UserPermission[]
+
+  @@unique([contentTypeId, codename], map: "auth_permission_content_type_id_codename_01ab375a_uniq")
+  @@index([contentTypeId], map: "auth_permission_content_type_id_2f476e4b")
+  @@map("auth_permission")
+}
+
+model User {
+  id                Int                @id @default(autoincrement())
+  password          String             @db.VarChar(128)
+  lastLogin         DateTime?          @map("last_login") @db.Timestamptz(6)
+  isSuperuser       Boolean            @map("is_superuser")
+  username          String             @unique @db.VarChar(150)
+  firstName         String             @map("first_name") @db.VarChar(150)
+  lastName          String             @map("last_name") @db.VarChar(150)
+  email             String             @db.VarChar(254)
+  isStaff           Boolean            @map("is_staff")
+  isActive          Boolean            @map("is_active")
+  dateJoined        DateTime           @map("date_joined") @db.Timestamptz(6)
+  userGroups        UserGroup[]
+  userPermissions   UserPermission[]
+  adminLogs         DjangoAdminLog[]
+  outstandingTokens OutstandingToken[]
+
+  @@index([username], map: "auth_user_username_6821ab7c_like")
+  @@map("auth_user")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model UserGroup {
+  id      BigInt    @id @default(autoincrement())
+  userId  Int       @map("user_id")
+  groupId Int       @map("group_id")
+  group   AuthGroup @relation(fields: [groupId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "auth_user_groups_group_id_97559544_fk_auth_group_id")
+  user    User      @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "auth_user_groups_user_id_6a12ed8b_fk_auth_user_id")
+
+  @@unique([userId, groupId], map: "auth_user_groups_user_id_group_id_94350c0c_uniq")
+  @@index([groupId], map: "auth_user_groups_group_id_97559544")
+  @@index([userId], map: "auth_user_groups_user_id_6a12ed8b")
+  @@map("auth_user_groups")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model UserPermission {
+  id           BigInt         @id @default(autoincrement())
+  userId       Int            @map("user_id")
+  permissionId Int            @map("permission_id")
+  permission   AuthPermission @relation(fields: [permissionId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "auth_user_user_permi_permission_id_1fbb5f2c_fk_auth_perm")
+  user         User           @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "auth_user_user_permissions_user_id_a95ead1b_fk_auth_user_id")
+
+  @@unique([userId, permissionId], map: "auth_user_user_permissions_user_id_permission_id_14a6b632_uniq")
+  @@index([permissionId], map: "auth_user_user_permissions_permission_id_1fbb5f2c")
+  @@index([userId], map: "auth_user_user_permissions_user_id_a95ead1b")
+  @@map("auth_user_user_permissions")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model AntiVirus {
+  id               BigInt    @id @default(autoincrement())
+  createdAt        DateTime  @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime  @map("updated_at") @db.Timestamptz(6)
+  deletedAt        DateTime? @map("deleted_at") @db.Timestamptz(6)
+  januaryUpdated   Boolean   @map("january_updated")
+  februaryUpdated  Boolean   @map("february_updated")
+  marchUpdated     Boolean   @map("march_updated")
+  aprilUpdated     Boolean   @map("april_updated")
+  mayUpdated       Boolean   @map("may_updated")
+  juneUpdated      Boolean   @map("june_updated")
+  julyUpdated      Boolean   @map("july_updated")
+  augustUpdated    Boolean   @map("august_updated")
+  septemberUpdated Boolean   @map("september_updated")
+  octoberUpdated   Boolean   @map("october_updated")
+  novemberUpdated  Boolean   @map("november_updated")
+  decemberUpdated  Boolean   @map("december_updated")
+  januaryCheck     Boolean   @map("january_check")
+  februaryCheck    Boolean   @map("february_check")
+  marchCheck       Boolean   @map("march_check")
+  aprilCheck       Boolean   @map("april_check")
+  mayCheck         Boolean   @map("may_check")
+  juneCheck        Boolean   @map("june_check")
+  julyCheck        Boolean   @map("july_check")
+  augustCheck      Boolean   @map("august_check")
+  septemberCheck   Boolean   @map("september_check")
+  octoberCheck     Boolean   @map("october_check")
+  novemberCheck    Boolean   @map("november_check")
+  decemberCheck    Boolean   @map("december_check")
+  year             Int
+  machineId        BigInt    @map("machine_id")
+  machine          Machine   @relation(fields: [machineId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_antivirus_machine_id_9f9e1503_fk_core_machine_id")
+
+  @@index([machineId], map: "core_antivirus_machine_id_9f9e1503")
+  @@map("core_antivirus")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model Cellphone {
+  id                BigInt       @id @default(autoincrement())
+  createdAt         DateTime     @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime     @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  model             String       @db.VarChar(255)
+  operacionalSystem String       @map("operacional_system") @db.VarChar(100)
+  phoneNumber       String       @map("phone_number") @db.VarChar(20)
+  status            Boolean
+  approved          Boolean
+  havePassword      Boolean      @map("have_password")
+  firstSinc         String       @map("first_sinc") @db.VarChar(255)
+  deviceId          String       @map("device_id") @db.VarChar(255)
+  collaboratorId    BigInt       @map("collaborator_id")
+  collaborator      Collaborator @relation(fields: [collaboratorId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_cellphone_collaborator_id_1bf032f0_fk_core_collaborator_id")
+
+  @@index([collaboratorId], map: "core_cellphone_collaborator_id_1bf032f0")
+  @@map("core_cellphone")
+}
+
+model Collaborator {
+  id                   BigInt                 @id @default(autoincrement())
+  createdAt            DateTime               @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime               @map("updated_at") @db.Timestamptz(6)
+  deletedAt            DateTime?              @map("deleted_at") @db.Timestamptz(6)
+  fullName             String                 @unique @map("full_name") @db.VarChar(255)
+  domainUser           String                 @unique @map("domain_user") @db.VarChar(255)
+  status               Boolean
+  permAcessInternet    Boolean                @map("perm_acess_internet")
+  dateHired            DateTime               @map("date_hired") @db.Date
+  fired                Boolean
+  dateFired            DateTime?              @map("date_fired") @db.Date
+  acessWifi            Boolean                @map("acess_wifi")
+  adminPrivilege       Boolean                @map("admin_privilege")
+  office               String                 @db.VarChar(100)
+  cellphones           Cellphone[]
+  collaboratorMachines CollaboratorMachine[]
+  collaboratorSoftware CollaboratorSoftware[]
+  emails               Email[]
+  penDrives            PenDrive[]
+  serverAccesses       ServerAccess[]
+  erpAccesses          ServerErpAccess[]
+  wifiRecords          Wifi[]
+
+  @@index([domainUser], map: "core_collaborator_domain_user_c5aecaea_like")
+  @@index([fullName], map: "core_collaborator_full_name_cf527620_like")
+  @@map("core_collaborator")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model CollaboratorMachine {
+  id             BigInt       @id @default(autoincrement())
+  createdAt      DateTime     @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  collaboratorId BigInt       @map("collaborator_id")
+  machineId      BigInt       @map("machine_id")
+  collaborator   Collaborator @relation(fields: [collaboratorId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_collaboratormac_collaborator_id_30e93543_fk_core_coll")
+  machine        Machine      @relation(fields: [machineId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_collaboratormachine_machine_id_2abf6650_fk_core_machine_id")
+
+  @@index([collaboratorId], map: "core_collaboratormachine_collaborator_id_30e93543")
+  @@index([machineId], map: "core_collaboratormachine_machine_id_2abf6650")
+  @@map("core_collaboratormachine")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model CollaboratorSoftware {
+  id             BigInt       @id @default(autoincrement())
+  createdAt      DateTime     @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  collaboratorId BigInt       @map("collaborator_id")
+  softwareId     BigInt       @map("software_id")
+  collaborator   Collaborator @relation(fields: [collaboratorId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_collaboratorsof_collaborator_id_8adb4d3d_fk_core_coll")
+  software       Software     @relation(fields: [softwareId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_collaboratorsof_software_id_6c8f961b_fk_core_soft")
+
+  @@index([collaboratorId], map: "core_collaboratorsoftware_collaborator_id_8adb4d3d")
+  @@index([softwareId], map: "core_collaboratorsoftware_software_id_6c8f961b")
+  @@map("core_collaboratorsoftware")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model DataDestroyed {
+  id                  BigInt    @id @default(autoincrement())
+  createdAt           DateTime  @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime  @map("updated_at") @db.Timestamptz(6)
+  deletedAt           DateTime? @map("deleted_at") @db.Timestamptz(6)
+  whenDataIsDestroyed DateTime  @map("when_data_is_destroyed") @db.Timestamptz(6)
+  iCanDestroyData     Boolean   @map("i_can_destroy_data")
+  machineId           BigInt    @map("machine_id")
+  machine             Machine   @relation(fields: [machineId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_datadestroyed_machine_id_7d30b9c5_fk_core_machine_id")
+
+  @@index([machineId], map: "core_datadestroyed_machine_id_7d30b9c5")
+  @@map("core_datadestroyed")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model Email {
+  id             BigInt       @id @default(autoincrement())
+  createdAt      DateTime     @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  email          String       @db.VarChar(255)
+  remark         String       @db.VarChar(255)
+  emailCreation  DateTime     @map("email_creation") @db.Timestamptz(6)
+  until          DateTime?    @db.Timestamptz(6)
+  collaboratorId BigInt       @map("collaborator_id")
+  collaborator   Collaborator @relation(fields: [collaboratorId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_email_collaborator_id_1eaff022_fk_core_collaborator_id")
+
+  @@index([collaboratorId], map: "core_email_collaborator_id_1eaff022")
+  @@map("core_email")
+}
+
+model Machine {
+  id                   BigInt                @id @default(autoincrement())
+  createdAt            DateTime              @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime              @map("updated_at") @db.Timestamptz(6)
+  deletedAt            DateTime?             @map("deleted_at") @db.Timestamptz(6)
+  hostname             String                @db.VarChar(255)
+  model                String                @db.VarChar(255)
+  type                 String                @db.VarChar(50)
+  serviceTag           String                @unique @map("service_tag") @db.VarChar(100)
+  operacionalSystem    String                @map("operacional_system") @db.VarChar(100)
+  ramMemory            String                @map("ram_memory") @db.VarChar(50)
+  diskMemory           String                @map("disk_memory") @db.VarChar(50)
+  ip                   String                @unique @db.VarChar(45)
+  macAddress           String                @unique @map("mac_address") @db.VarChar(17)
+  administrator        String                @db.VarChar(255)
+  codJdb               String                @map("cod_jdb") @db.VarChar(50)
+  datePurchase         DateTime              @map("date_purchase") @db.Date
+  quantity             Int
+  cryptoDisk           Boolean               @map("crypto_disk")
+  cryptoUsb            Boolean               @map("crypto_usb")
+  cryptoMemoryCard     Boolean               @map("crypto_memory_card")
+  soldOut              Boolean               @map("sold_out")
+  dateSoldOut          DateTime?             @map("date_sold_out") @db.Date
+  antivirusRecords     AntiVirus[]
+  collaboratorMachines CollaboratorMachine[]
+  dataDestroyedRecords DataDestroyed[]
+  servers              Server[]
+
+  @@index([ip], map: "core_machine_ip_ce58bafd_like")
+  @@index([macAddress], map: "core_machine_mac_address_be64afbb_like")
+  @@index([serviceTag], map: "core_machine_service_tag_f43c5c99_like")
+  @@map("core_machine")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model PenDrive {
+  id             BigInt       @id @default(autoincrement())
+  createdAt      DateTime     @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  checkedDate    DateTime     @map("checked_date") @db.Timestamptz(6)
+  haveVirus      Boolean      @map("have_virus")
+  collaboratorId BigInt       @map("collaborator_id")
+  collaborator   Collaborator @relation(fields: [collaboratorId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_pendrive_collaborator_id_61659d67_fk_core_collaborator_id")
+
+  @@index([collaboratorId], map: "core_pendrive_collaborator_id_61659d67")
+  @@map("core_pendrive")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model Server {
+  id         BigInt    @id @default(autoincrement())
+  createdAt  DateTime  @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime  @map("updated_at") @db.Timestamptz(6)
+  deletedAt  DateTime? @map("deleted_at") @db.Timestamptz(6)
+  haveBackup Boolean   @map("have_backup")
+  backupDate DateTime? @map("backup_date") @db.Timestamptz(6)
+  machineId  BigInt    @map("machine_id")
+  machine    Machine   @relation(fields: [machineId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_server_machine_id_c8f295eb_fk_core_machine_id")
+
+  @@index([machineId], map: "core_server_machine_id_c8f295eb")
+  @@map("core_server")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model ServerAccess {
+  id             BigInt       @id @default(autoincrement())
+  createdAt      DateTime     @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  level01        Boolean
+  level02        Boolean
+  level03        Boolean
+  level04        Boolean
+  level05        Boolean
+  level06        Boolean
+  collaboratorId BigInt       @map("collaborator_id")
+  collaborator   Collaborator @relation(fields: [collaboratorId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_serveraccess_collaborator_id_cd13e0cf_fk_core_coll")
+
+  @@index([collaboratorId], map: "core_serveraccess_collaborator_id_cd13e0cf")
+  @@map("core_serveraccess")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model ServerErpAccess {
+  id                BigInt       @id @default(autoincrement())
+  createdAt         DateTime     @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime     @map("updated_at") @db.Timestamptz(6)
+  deletedAt         DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  purchase          Boolean
+  sale              Boolean
+  productionControl Boolean      @map("production_control")
+  service           Boolean
+  collaboratorId    BigInt       @map("collaborator_id")
+  collaborator      Collaborator @relation(fields: [collaboratorId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_servererpaccess_collaborator_id_e0d1ae5a_fk_core_coll")
+
+  @@index([collaboratorId], map: "core_servererpaccess_collaborator_id_e0d1ae5a")
+  @@map("core_servererpaccess")
+}
+
+model Software {
+  id                   BigInt                 @id @default(autoincrement())
+  createdAt            DateTime               @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime               @map("updated_at") @db.Timestamptz(6)
+  deletedAt            DateTime?              @map("deleted_at") @db.Timestamptz(6)
+  softwareName         String?                @map("software_name") @db.VarChar(255)
+  key                  String                 @db.VarChar(255)
+  quantity             Int
+  typeLicence          String                 @map("type_licence") @db.VarChar(50)
+  quantityPurchase     Int                    @map("quantity_purchase")
+  lastPurchaseDate     DateTime               @map("last_purchase_date") @db.Date
+  onUse                Int                    @map("on_use")
+  departament          String                 @db.VarChar(100)
+  observation          String
+  expiresAt            DateTime?              @map("expires_at") @db.Date
+  collaboratorSoftware CollaboratorSoftware[]
+
+  @@map("core_software")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model Wifi {
+  id             BigInt       @id @default(autoincrement())
+  createdAt      DateTime     @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime     @map("updated_at") @db.Timestamptz(6)
+  deletedAt      DateTime?    @map("deleted_at") @db.Timestamptz(6)
+  wifiName       String       @map("wifi_name") @db.VarChar(100)
+  protection     String       @db.VarChar(100)
+  january        Boolean
+  february       Boolean
+  march          Boolean
+  april          Boolean
+  may            Boolean
+  june           Boolean
+  july           Boolean
+  august         Boolean
+  september      Boolean
+  october        Boolean
+  november       Boolean
+  december       Boolean
+  year           Int
+  collaboratorId BigInt       @map("collaborator_id")
+  collaborator   Collaborator @relation(fields: [collaboratorId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "core_wifi_collaborator_id_55d5e298_fk_core_collaborator_id")
+
+  @@index([collaboratorId], map: "core_wifi_collaborator_id_55d5e298")
+  @@map("core_wifi")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model DjangoAdminLog {
+  id            Int                @id @default(autoincrement())
+  actionTime    DateTime           @map("action_time") @db.Timestamptz(6)
+  objectId      String?            @map("object_id")
+  objectRepr    String             @map("object_repr") @db.VarChar(200)
+  actionFlag    Int                @map("action_flag") @db.SmallInt
+  changeMessage String             @map("change_message")
+  contentTypeId Int?               @map("content_type_id")
+  userId        Int                @map("user_id")
+  contentType   DjangoContentType? @relation(fields: [contentTypeId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "django_admin_log_content_type_id_c4bce8eb_fk_django_co")
+  user          User               @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "django_admin_log_user_id_c564eba6_fk_auth_user_id")
+
+  @@index([contentTypeId], map: "django_admin_log_content_type_id_c4bce8eb")
+  @@index([userId], map: "django_admin_log_user_id_c564eba6")
+  @@map("django_admin_log")
+}
+
+model DjangoContentType {
+  id          Int              @id @default(autoincrement())
+  appLabel    String           @map("app_label") @db.VarChar(100)
+  model       String           @db.VarChar(100)
+  permissions AuthPermission[]
+  adminLogs   DjangoAdminLog[]
+
+  @@unique([appLabel, model], map: "django_content_type_app_label_model_76bd3d3b_uniq")
+  @@map("django_content_type")
+}
+
+model DjangoMigration {
+  id      BigInt   @id @default(autoincrement())
+  app     String   @db.VarChar(255)
+  name    String   @db.VarChar(255)
+  applied DateTime @db.Timestamptz(6)
+
+  @@map("django_migrations")
+}
+
+model DjangoSession {
+  sessionKey  String   @id @map("session_key") @db.VarChar(40)
+  sessionData String   @map("session_data")
+  expireDate  DateTime @map("expire_date") @db.Timestamptz(6)
+
+  @@index([expireDate], map: "django_session_expire_date_a5c62663")
+  @@index([sessionKey], map: "django_session_session_key_c0390e0f_like")
+  @@map("django_session")
+}
+
+model Report {
+  id            BigInt    @id @default(autoincrement())
+  number        String    @unique @db.VarChar(2)
+  name          String    @db.VarChar(200)
+  nameJp        String    @map("name_jp") @db.VarChar(200)
+  category      String    @db.VarChar(100)
+  status        String    @db.VarChar(20)
+  lastGenerated DateTime? @map("last_generated") @db.Timestamptz(6)
+
+  @@index([number], map: "reports_report_number_19a49922_like")
+  @@map("reports_report")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model BlacklistedToken {
+  id            BigInt           @id @default(autoincrement())
+  blacklistedAt DateTime         @map("blacklisted_at") @db.Timestamptz(6)
+  tokenId       BigInt           @unique @map("token_id")
+  token         OutstandingToken @relation(fields: [tokenId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "token_blacklist_blacklistedtoken_token_id_3cc7fe56_fk")
+
+  @@map("token_blacklist_blacklistedtoken")
+}
+
+/// This model has constraints using non-default deferring rules and requires additional setup for migrations. Visit https://pris.ly/d/constraint-deferring for more info.
+model OutstandingToken {
+  id               BigInt            @id @default(autoincrement())
+  token            String
+  createdAt        DateTime?         @map("created_at") @db.Timestamptz(6)
+  expiresAt        DateTime          @map("expires_at") @db.Timestamptz(6)
+  userId           Int?              @map("user_id")
+  jti              String            @unique(map: "token_blacklist_outstandingtoken_jti_hex_d9bdf6f7_uniq") @db.VarChar(255)
+  blacklistedToken BlacklistedToken?
+  user             User?             @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "token_blacklist_outs_user_id_83bc629a_fk_auth_user")
+
+  @@index([jti], map: "token_blacklist_outstandingtoken_jti_hex_d9bdf6f7_like")
+  @@index([userId], map: "token_blacklist_outstandingtoken_user_id_83bc629a")
+  @@map("token_blacklist_outstandingtoken")
+}

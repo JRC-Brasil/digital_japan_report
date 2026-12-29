@@ -1,0 +1,214 @@
+# Handoff — Migração do backend Django para Node.js
+
+> **Missão:** migrar `packages/backend` (Django) para Node.js/TypeScript mantendo paridade estrita do contrato HTTP observável da API.
+> **Ticket Jira:** `DJR-178` — Migrar backend Django para Node.js mantendo paridade da API (Em Progresso, 13 pts, sprint 33, fixVersion `0.5.0`).
+> **Branch:** `DJR-178_migracao_backend_django_para_node` (derivada de `develop` em `17341f1`).
+> **Plano detalhado (fora do repo, não versionado):** `C:\Users\gabriel.povoa\.opencode\plan\20261228-migracao-backend-django-para-node.md`.
+> **Sensores de contrato:** `specs/004-migration-test-sensors/contracts/api-surface.md` e `packages/backend/contract_tests/test_api_contract.py`.
+> **Atualizado em:** 2026-12-29.
+
+## Como retomar
+
+1. Ler este handoff inteiro e, quando disponível na máquina, o plano detalhado.
+2. Conferir estado real antes de agir:
+
+   ```powershell
+   git status --short
+   git branch --show-current
+   git log --oneline -3
+   ```
+
+3. Continuar pela primeira caixa `[ ]` da seção **Progresso por fatia**, respeitando as decisões fechadas.
+4. Antes de commitar: mostrar `git status` + diff, pedir confirmação e usar Conventional Commit com prefixo `DJR-178`.
+5. Nunca fazer `push`, PR ou merge sem pedido explícito.
+
+## Estado atual (o que já foi feito)
+
+- Spec 004 (sensores pytest + contract suite + docs + `graphify-out/`) commitada em `ddcd24e` na branch do ticket.
+- `develop` local limpa em `origin/develop` (`17341f1`); o commit da spec 004 vive apenas na branch `DJR-178_...`.
+- Ticket `DJR-178` criado no projeto `DJR` com descrição, sprint ativa (`Gerador de PDF`, id 33), 13 story points, `fixVersion 0.5.0` (id 10225), responsável `gabriel.povoa` e status `Em Progresso`.
+- Fatia 0 concluída, revisada e commitada. Próximo passo: Fatia 1.
+- Baseline Django de 2026-12-29: `pytest -q` com 218 aprovados e 53 pulados (47 do contrato, que exigem `API_BASE_URL`, e 6 de busca em recursos sem `search_fields`); `contract_tests` com 47 aprovados e nenhum pulado contra o Django isolado.
+- `packages/backend-node`: lint, typecheck, 18 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
+
+## Decisões fechadas (Q1–Q23 — não reabrir sem pedido)
+
+| ID | Decisão |
+|----|---------|
+| Q1 | Paridade estrita: preservar todos os quirks observáveis; correções só em ticket próprio. |
+| Q2 | Reutilizar schema PostgreSQL existente via Prisma introspectado (`db pull`, `@@map`/`@map`); sem `prisma migrate`; `django_migrations` intocada. |
+| Q3 | Auth compatível com simplejwt: HS256 com mesmo `SECRET_KEY`, claims `user_id`/`token_type`/`jti`/`iat`/`exp`, access 30 min, refresh 24 h, rotação + blacklist nas tabelas `token_blacklist_*`, senha `pbkdf2_sha256$` via `node:crypto`; JWT com `jose`. |
+| Q4 | Stack do `expiry_guardian`: TS strict, Express 5.2.1, Prisma 6.19.3, Zod 4.6.7, Pino 10.4.0, `jose` 6.2.12, Node 22 LTS; testes com **Vitest**. |
+| Q5 | Novo `packages/backend-node` coexistindo com Django até a paridade; swap e remoção do Django no último incremento. |
+| Q6 | Camadas `domain` / `application` / `infrastructure/{http,persistence}` com paridade 1:1 controller/service/repository. |
+| Q7 | Erros públicos no envelope DRF (`{"detail": ...}`, `{campo: ["msg"]}`); nada de `application/problem+json` nas rotas públicas. |
+| Q8 | `/admin/`, static/WhiteNoise e Django Admin fora do escopo; `/healthz/` mantido sem banco. |
+| Q9 | Versão `0.5.0` criada no Jira e usada como `fixVersion`. |
+| Q10 | `contract_tests` permanece em pytest, sem reescrita, como gate bloqueante de CI. |
+| Q11 | Vitest: unitários de domain/application com fakes + integração Postgres real; contract pytest black-box. |
+| Q12 | `db/schema.sql` versionado como snapshot para banco limpo de testes/CI; produção usa banco existente. |
+| Q13 | Manter nomes de env atuais (`DB_*`, `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `CORS_ALLOWED_ORIGINS`, lifetimes); montar `DATABASE_URL` internamente. |
+| Q14 | Preservar entrypoint/seed: aguardar Postgres, carregar fixture se tabelas vazias, admin/admin123 em dev; sem migrate no Node. |
+| Q15 | CI, Docker e CD no mesmo ticket, no último incremento. |
+| Q16 | Ordem: fundação → reports/dashboard → 9 dependentes → 3 principais → swap/remoção Django + infra/docs. |
+| Q17 | ADR 0002 + README, ROADMAP, docs/INFRA, docs/BACKEND e glossário no mesmo ticket. |
+| Q18 | Commitar `packages/backend/graphify-out/`; no swap regenerar o grafo do Node. |
+| Q19 | Remover Django no fim do mesmo ticket após paridade 82/82, CI verde e revisão. |
+| Q20 | `packages/backend-node` standalone (package.json/lock próprios), sem workspaces na raiz; frontend intocado. |
+| Q20.1 | ESLint flat config + `tsc --noEmit` + Vitest + contract pytest no CI. |
+| Q21 | Commit da spec 004 feito como primeiro commit; branch do ticket parte dele. |
+| Q22 | 500 não tratado (ex.: único após soft delete) mantém status 500 com JSON genérico `{detail: ...}` sem stack. |
+| Q23 | Schema congelado neste ticket; evolução futura decidida em ADR própria. |
+
+## Checklist DDD
+
+- [ ] **D1** Bounded contexts explícitos (`auth`, `core`, `reports`) sem mistura de regras.
+- [ ] **D2** Linguagem ubíqua consistente e registrada em `GLOSSARY.md`.
+- [ ] **D3** Dependência unidirecional: `domain` sem infra; `application` depende de portas; `infrastructure` implementa portas.
+- [ ] **D4** Invariantes no domínio: `fired⇒status=false`, vínculo de máquina, restore de relação soft-deleted, `encrypted`/`antivirus`, aliases.
+- [ ] **D5** Sem over-engineering: não criar agregados/eventos novos (sistema é CRUD de compliance; foco em paridade).
+- [ ] **D6** Repositórios como portas + Unit of Work (`$transaction`) para escritas múltiplas.
+- [ ] **D7** Anti-corruption layer: schema Django, PBKDF2 e tokens simplejwt isolados em `infrastructure`.
+- [ ] **D8** Erros de domínio/aplicação mapeados na borda HTTP para envelope DRF.
+- [ ] **D9** Transações explícitas em `CollaboratorService.create/update` e `MachineService.create/update`.
+- [ ] **D10** Decisões documentadas em ADR 0002, glossário e docs.
+
+## Checklist Kaizen
+
+- [ ] **K1** Fatias verticais pequenas e reversíveis; cada fatia compila, passa lint/tsc/testes.
+- [ ] **K2** PDCA por fatia: Plan → Do → Check (lint/tsc/Vitest/contract) → Act.
+- [ ] **K3** Gemba: medir Django real (baseline, respostas de oráculo) antes de supor.
+- [ ] **K4** Eliminar desperdício: não reescrever sensores, não criar workspaces/migrations/features sem uso.
+- [ ] **K5** Padronizar scripts, helpers DRF, `db/schema.sql`, ESLint/tsc/Vitest e JSDoc PT-BR.
+- [ ] **K6** Poka-yoke: contract gate bloqueante, ESLint de fronteira de camadas, integração Postgres real, CI Node 22.
+- [ ] **K7** Fatiar risco: coexistência Django/Node até 82/82; swap só no fim.
+- [ ] **K8** Confirmar antes de remover/limpar; nunca apagar sem confirmação.
+- [ ] **K9** Não refatorar código existente sem pedido explícito.
+- [ ] **K10** Registrar aprendizado: ADR 0002, docs/ROADMAP e resumo no Jira/KB.
+
+## Progresso por fatia
+
+### Fatia 0 — Preparação do git e fundação
+
+- [x] Abrir ticket `DJR-178`, criar versão `0.5.0`, aplicar campos e reler por REST.
+- [x] Commitar spec 004 + sensores + `graphify-out/` e mover o commit para a branch do ticket.
+- [x] Subir Django/Postgres via Docker, rodar `pytest -q` e `contract_tests` contra Django (baseline).
+- [x] Criar `packages/backend-node` standalone (package.json, tsconfig, ESLint, Vitest, Pino, `config.ts`, `app.ts`, `/healthz/`), scripts npm e validar lint/typecheck/build.
+- [x] Gerar `db/schema.sql`, validar `prisma db execute`, rodar `prisma db pull`, revisar `prisma/schema.prisma`, `prisma generate`; copiar `fixtures/sample_data.json`.
+- [x] Capturar do oráculo Django respostas de borda (shapes create/update, 401/404/405, `?format=`, `/api/`, trailing slash, JSON inválido, login/refresh/logout, mensagens de validação, linhas de blacklist).
+- [x] Check da fatia (lint, typecheck, testes, build, Node 22).
+- [x] Revisão do diff e commit.
+
+### Fatia 1 — Fundação HTTP + Auth/JWT
+
+- [ ] Middlewares HTTP (CORS, Host, content negotiation `?format=`, JSON parser, Bearer, 404/405, erro DRF) e Pino com redact.
+- [ ] `domain/auth`, portas, `AuthService`, `infrastructure/auth` (jose/PBKDF2/blacklist Prisma), rotas `/api/auth/{login,refresh,logout,me,register}/` e `/healthz/`.
+- [ ] Testes Vitest unit + integração portando `accounts/tests.py` e `config/tests.py`; subset de contrato HealthAndAuth.
+- [ ] Cross-compat JWT/PBKDF2 Django↔Node validada; check e commit.
+
+### Fatia 2 — Reports e Dashboard
+
+- [ ] `domain/reports`, `ReportService`, repositório Prisma, rotas de reports (quirks de export) e dashboard stats.
+- [ ] Testes Vitest portando `reports/tests.py` e `test_dashboard.py`; contract de dashboard/reports; check e commit.
+
+### Fatia 3 — Nove entidades dependentes + base CRUD
+
+- [ ] Base: soft delete, erros, `BaseService`, UnitOfWork, `BasePrismaRepository`, presenters DRF-like, router CRUD genérico, paginação/filtros/search/ordering.
+- [ ] Implementar `emails`, `cellphones`, `wifi`, `antivirus`, `servers`, `server-access`, `erp-access`, `data-destroyed`, `pen-drives`.
+- [ ] Testes Vitest portando `test_dependent_entities.py`, transversais aplicáveis e base de repositories; check e commit.
+
+### Fatia 4 — Três entidades principais + paridade 82/82
+
+- [ ] Collaborator, Machine e Software completos (serializers list/detail/write, transações, invariantes, unique ativos/soft-deleted, filtros, sem N+1, ano SP, datas).
+- [ ] Testes Vitest portando `test_controllers.py`, `test_services.py`, `test_repositories.py`, `test_date_fields.py` e restante de `test_transversals.py`.
+- [ ] Gate: `contract_tests` completo contra Django e Node, 0 failed/0 skipped; comparar catálogo de borda; check e commit.
+
+### Fatia 5 — Swap, infra, CI/CD e documentação
+
+- [ ] Mover `packages/backend-node` para `packages/backend`, preservar `contract_tests/` e fixtures, remover Django.
+- [ ] Dockerfiles dev/prod Node 22, entrypoint sem migrate, ajustar compose; validar ponta a ponta local.
+- [ ] CI com job Node + Postgres + schema.sql + Vitest + build + seed + contract pytest; CD sem `manage.py migrate`.
+- [ ] Regenerar e commitar `graphify-out/` do Node.
+- [ ] Criar ADR 0002, GLOSSARY e atualizar README, ROADMAP, docs/INFRA, docs/BACKEND; sincronizar Jira/KB (escrita no KB só com confirmação).
+- [ ] Check final e commit.
+
+## Quirks que não podem ser corrigidos (resumo)
+
+1. `GET /api/reports/<n>/?format=pdf|xlsx|csv` → 404 do content negotiation antes da auth; `?format=json` segue normal.
+2. Recriar campo único global após soft delete → 500 (não 400); duplicado ativo → 400.
+3. `PUT` de collaborator ignora `emails`; vínculos N:N só mudam se `software_ids`/`machine_ids` estiverem presentes.
+4. Machine `collaborator_id` omitido = no-op; `null` remove; create sem o campo não vincula.
+5. `ServerAccess`/`ServerErpAccess` sem ordering default.
+6. `fired=True` força `status=False`; PATCH só de `status` não reativa desligado.
+7. `soft_delete`/`restore` não alteram `updated_at`.
+8. Computeds e vínculos ignoram registros soft-deleted.
+9. Campos opcionais sem atributo no modelo são omitidos da saída do serializer de escrita.
+
+## Correções ao plano detalhado (medidas no Django em 2026-12-29)
+
+O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 118 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
+
+1. **Ano do antivírus é UTC**, não `America/Sao_Paulo`: o serializer usa `timezone.now().year`, e `timezone.now()` é UTC. Só muda o resultado entre 21h e 24h de 31/dez.
+2. **Timestamps saem com `-03:00`**, não `Z`. A exceção é `POST /api/reports/<n>/generate/`, que devolve `last_generated` com `Z`.
+3. **Microssegundos são devolvidos** (`.123456`). O `Date` do JavaScript guarda só milissegundos, então a Fatia 3 precisa tratar a leitura e a escrita desses campos.
+4. **Refresh rotacionado não grava linha** em `token_blacklist_outstandingtoken`; só o login grava. O token antigo é que entra na blacklist.
+5. **`software_ids` inexistente devolve 500**, por violação de chave estrangeira, e não 400.
+6. **Filtro booleano só entende `true`/`false`**: `1` ou texto inválido são ignorados. FK ou inteiro inválido devolve 400.
+7. `?page=last` funciona; `?format=api` com `Accept: application/json` devolve 406; `POST` sem barra final devolve 500 com `DEBUG=True`.
+8. `POST /healthz/` devolve 403 (CSRF do Django). O Node hoje responde 404; decidir na Fatia 1 se entra na paridade.
+
+Limites do catálogo: foi capturado com `DEBUG=True`, e corpos que não são JSON aparecem só como o tipo de conteúdo. O campo `antivirus` da máquina 1 é `true` porque a fixture tem registro de 2026; a partir de 2027 o valor real passa a `false`, e a comparação precisa fixar o relógio ou recapturar.
+
+O `onDelete` do Prisma ficou `NoAction`, como está no banco, e não `Restrict` como no plano. Assim `prisma db pull` não gera diferença.
+
+## Oráculo Django isolado
+
+Usa banco próprio, sem tocar no banco de desenvolvimento. Os contêineres `djr178-oracle-db` (porta 55432) e `djr178-oracle-api` (porta 8002) já existem na máquina, parados:
+
+```powershell
+docker start djr178-oracle-db djr178-oracle-api
+```
+
+A captura exige banco recém-semeado. Para recriar, em `packages/backend-node`:
+
+```powershell
+docker stop djr178-oracle-api
+docker exec djr178-oracle-db dropdb -U oracle oracle
+docker exec djr178-oracle-db createdb -U oracle oracle
+docker start djr178-oracle-api
+$env:ORACLE_URL = "http://localhost:8002"
+$env:DATABASE_URL = "postgresql://oracle:oracle@localhost:55432/oracle"
+npm run oracle:capture
+```
+
+## Comandos de referência
+
+```powershell
+# Baseline Django (Docker)
+docker compose up -d db backend
+docker compose exec backend pytest -q
+docker compose exec backend env API_BASE_URL=http://localhost:8000 pytest contract_tests -q
+
+# Node (em packages/backend-node)
+npm ci
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm run seed
+npm run start
+
+# Contract contra o Node
+docker compose exec backend env API_BASE_URL=http://host.docker.internal:8001 pytest contract_tests -q
+```
+
+## Critérios de pronto da missão
+
+- `contract_tests` roda contra o Node final com 0 failed/0 skipped e passou igual no Django baseline.
+- Vitest unit + integração verdes; todos os 129 testes Django mapeados; lint/typecheck/build limpos.
+- Cross-compat JWT/PBKDF2 validada bidirecionalmente antes do swap.
+- Quirks preservados, nenhuma rota nova, frontend inalterado.
+- Docker dev/prod Node 22 sem Python em runtime; `/healthz/` 200; seed idempotente.
+- Django removido; `contract_tests` e fixture preservados; CI/CD atualizados.
+- ADR 0002, GLOSSARY e docs atualizados; graphify regenerado; Jira/KB sincronizados.
+- Nada de push/PR/merge sem pedido; commits com prefixo `DJR-178` revisados.
