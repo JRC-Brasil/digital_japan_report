@@ -1,4 +1,5 @@
 import { AUTH_DETAIL_SCENARIOS } from './auth-scenarios.js';
+import { RESOURCE_SCENARIOS } from './resource-scenarios.js';
 
 /** Identidade usada no header Authorization de um cenário. */
 export type Identity = 'anonymous' | 'admin' | 'common' | 'invalid';
@@ -177,6 +178,12 @@ const LIST_SCENARIOS: readonly Scenario[] = [
 
 /** Escrita nas três entidades principais e em uma dependente. */
 const WRITE_SCENARIOS: readonly Scenario[] = [
+  { name: 'e-mail vazio', method: 'POST', path: '/api/emails/', identity: 'admin', body: {} },
+  { name: 'e-mail com FK inexistente', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 9999 } },
+  { name: 'e-mail com FK de tipo errado', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 'abc' } },
+  { name: 'e-mail com data e hora inválida', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 1, email_creation: 'ontem' } },
+  { name: 'e-mail com hora sem fuso', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 1, email_creation: '2024-03-10T12:00:00' } },
+  { name: 'e-mail com microssegundos', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 1, email_creation: '2024-03-10T12:00:00.123456Z' } },
   { name: 'colaborador vazio', method: 'POST', path: '/api/collaborators/', identity: 'admin', body: {} },
   { name: 'colaborador com corpo em lista', method: 'POST', path: '/api/collaborators/', identity: 'admin', body: [] },
   { name: 'colaborador com tipos inválidos', method: 'POST', path: '/api/collaborators/', identity: 'admin', body: { full_name: null, domain_user: '   ', date_hired: '2024-03-10T00:00:00Z', office: 'x'.repeat(101), status: 'talvez', fired: null, software_ids: ['a'], machine_ids: 'x', emails: [{ email: '' }] } },
@@ -203,12 +210,6 @@ const WRITE_SCENARIOS: readonly Scenario[] = [
   { name: 'software vazio', method: 'POST', path: '/api/software/', identity: 'admin', body: {} },
   { name: 'software criado', method: 'POST', path: '/api/software/', identity: 'admin', body: SOFTWARE },
   { name: 'software detalhado', method: 'GET', path: '/api/software/1/', identity: 'admin' },
-  { name: 'e-mail vazio', method: 'POST', path: '/api/emails/', identity: 'admin', body: {} },
-  { name: 'e-mail com FK inexistente', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 9999 } },
-  { name: 'e-mail com FK de tipo errado', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 'abc' } },
-  { name: 'e-mail com data e hora inválida', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 1, email_creation: 'ontem' } },
-  { name: 'e-mail com hora sem fuso', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 1, email_creation: '2024-03-10T12:00:00' } },
-  { name: 'e-mail com microssegundos', method: 'POST', path: '/api/emails/', identity: 'admin', body: { ...EMAIL, collaborator: 1, email_creation: '2024-03-10T12:00:00.123456Z' } },
   { name: 'colaborador removido', method: 'DELETE', path: '/api/collaborators/{collaborator}/', identity: 'admin' },
   { name: 'colaborador removido some do detalhe', method: 'GET', path: '/api/collaborators/{collaborator}/', identity: 'admin' },
   { name: 'colaborador recriado após remoção', method: 'POST', path: '/api/collaborators/', identity: 'admin', body: COLLABORATOR },
@@ -222,5 +223,6 @@ export const SCENARIOS: readonly Scenario[] = [
   ...AUTH_DETAIL_SCENARIOS,
   ...REPORT_SCENARIOS,
   ...LIST_SCENARIOS,
+  ...RESOURCE_SCENARIOS,
   ...WRITE_SCENARIOS,
 ];

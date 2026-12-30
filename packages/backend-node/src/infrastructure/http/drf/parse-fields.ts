@@ -1,18 +1,6 @@
 import type { z } from 'zod';
 import { validationError } from './errors.js';
-
-/**
- * Nomeia o tipo de um valor JSON como o Python.
- *
- * @param value - Valor recebido.
- * @returns Nome do tipo.
- */
-function pythonTypeName(value: unknown): string {
-  if (Array.isArray(value)) return 'list';
-  if (typeof value === 'string') return 'str';
-  if (typeof value === 'boolean') return 'bool';
-  return Number.isInteger(value) ? 'int' : 'float';
-}
+import { pythonTypeName } from './python-type.js';
 
 /**
  * Exige que o corpo seja um objeto.

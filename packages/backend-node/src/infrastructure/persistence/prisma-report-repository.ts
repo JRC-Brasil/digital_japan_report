@@ -3,6 +3,7 @@ import type { Slice } from '../../application/listing.js';
 import type { ReportRepository } from '../../application/ports/reports.js';
 import type { Report, ReportSortField } from '../../domain/reports/report.js';
 import { toTimestamp, type Timestamp } from '../../domain/shared/timestamp.js';
+import { readTimestamps } from './timestamp-reader.js';
 
 /** Código do Prisma para atualização de linha inexistente. */
 const ROW_NOT_FOUND = 'P2025';
@@ -46,8 +47,8 @@ export class PrismaReportRepository implements ReportRepository {
     const rows = await this.prisma.report.findMany({
       orderBy: orderBy.length > 0 ? orderBy : { number: 'asc' }, skip: offset, take: limit,
     });
-    const generatedAt = await this.readLastGenerated(rows.map(({ id }) => id));
-    return rows.map((row) => toReport(row, generatedAt.get(row.id) ?? null));
+    const generatedAt = await readTimestamps(this.prisma, 'reports_report', ['lastGenerated'], rows.map(({ id }) => id));
+    return rows.map((row) => toReport(row, generatedAt.get(row.id)?.lastGenerated ?? null));
   }
 
   /**
@@ -65,18 +66,5 @@ export class PrismaReportRepository implements ReportRepository {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === ROW_NOT_FOUND) return null;
       throw error;
     }
-  }
-
-  /**
-   * Lê `last_generated` com microssegundos, que o Prisma cortaria.
-   *
-   * @param ids - Ids dos relatórios.
-   * @returns Datas por id, sem os relatórios nunca gerados.
-   */
-  private async readLastGenerated(ids: readonly bigint[]): Promise<Map<bigint, Timestamp>> {
-    const rows = await this.prisma.$queryRaw<{ id: bigint; value: Timestamp }[]>`
-      SELECT id, to_char(last_generated AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS value
-      FROM reports_report WHERE id = ANY(${ids}) AND last_generated IS NOT NULL`;
-    return new Map(rows.map(({ id, value }) => [id, value]));
   }
 }

@@ -2,12 +2,14 @@ import express, { type Express } from 'express';
 import type { Logger } from 'pino';
 import type { AuthService } from '../../application/services/auth-service.js';
 import type { DashboardService } from '../../application/services/dashboard-service.js';
+import type { EntityService } from '../../application/services/entity-service.js';
 import type { ReportService } from '../../application/services/report-service.js';
 import type { AppConfig } from '../../config.js';
 import { createAuthEndpoints } from './auth/endpoints.js';
 import { createDashboardEndpoints } from './dashboard/endpoints.js';
 import { notFound } from './drf/errors.js';
 import { mountEndpoint } from './endpoint.js';
+import { createEntityEndpoints } from './entities/endpoints.js';
 import { respondHealthz } from './healthz.js';
 import { createSlashRedirect } from './middleware/append-slash.js';
 import { createCors } from './middleware/cors.js';
@@ -26,6 +28,7 @@ export interface AppDependencies {
   readonly auth: AuthService;
   readonly dashboard: DashboardService;
   readonly reports: ReportService;
+  readonly entities: readonly EntityService[];
 }
 
 /**
@@ -36,9 +39,10 @@ export interface AppDependencies {
  * @param dependencies - Configuração, logger e serviços.
  * @returns Aplicação com as rotas registradas.
  */
-export function createApp({ config, logger, auth, dashboard, reports }: AppDependencies): Express {
+export function createApp({ config, logger, auth, dashboard, reports, entities }: AppDependencies): Express {
   const endpoints = [
     ...createAuthEndpoints(auth), ...createDashboardEndpoints(dashboard), ...createReportEndpoints(reports),
+    ...entities.flatMap(createEntityEndpoints),
   ];
   const app = express();
   app.disable('x-powered-by');

@@ -10,10 +10,10 @@ import { sendJson } from './send-json.js';
 /** Quem pode usar a rota. */
 export type Access = 'public' | 'authenticated' | 'staff';
 
-/** Resposta de uma ação. */
+/** Resposta de uma ação. Sem `body`, a resposta sai vazia. */
 export interface Reply {
   readonly status: number;
-  readonly body: unknown;
+  readonly body?: unknown;
 }
 
 /** Ação de um método HTTP. `user` só é `null` em rota pública. */
@@ -79,6 +79,7 @@ function createHandler(endpoint: Endpoint, auth: AuthService): RequestHandler {
     const action = endpoint.actions[method as keyof Endpoint['actions']];
     if (!action) throw methodNotAllowed(request.method);
     const reply = await action(request, user);
+    if (reply.body === undefined) return void response.status(reply.status).end();
     sendJson(response, reply.status, reply.body);
   };
 }

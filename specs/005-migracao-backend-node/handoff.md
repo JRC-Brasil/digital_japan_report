@@ -27,10 +27,10 @@
 - Spec 004 (sensores pytest + contract suite + docs + `graphify-out/`) commitada em `ddcd24e` na branch do ticket.
 - `develop` local limpa em `origin/develop` (`17341f1`); o commit da spec 004 vive apenas na branch `DJR-178_...`.
 - Ticket `DJR-178` criado no projeto `DJR` com descrição, sprint ativa (`Gerador de PDF`, id 33), 13 story points, `fixVersion 0.5.0` (id 10225), responsável `gabriel.povoa` e status `Em Progresso`.
-- Fatia 0 commitada em `7f837b7` e Fatia 1 em `861c6fa`. Fatia 2 implementada e validada, aguardando revisão e commit. Próximo passo: Fatia 3.
+- Fatia 0 commitada em `7f837b7`, Fatia 1 em `861c6fa` e Fatia 2 em `700217e`. Fatia 3 implementada e validada, aguardando revisão e commit. Próximo passo: Fatia 4.
 - Baseline Django de 2026-12-29: `pytest -q` com 218 aprovados e 53 pulados (47 do contrato, que exigem `API_BASE_URL`, e 6 de busca em recursos sem `search_fields`); `contract_tests` com 47 aprovados e nenhum pulado contra o Django isolado.
-- `packages/backend-node`: lint, typecheck, 261 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
-- Os 183 cenários do catálogo que cobrem HTTP, auth, healthz, relatórios e dashboard dão o mesmo resultado no Node; os testes `HealthAndAuth` e `DashboardAndReports` do contrato passam contra o Node.
+- `packages/backend-node`: lint, typecheck, 709 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
+- Os 542 cenários do catálogo que não dependem de colaborador, máquina ou software dão o mesmo resultado no Node. Do `contract_tests`, 34 passam contra o Node e 13 falham, todos nessas três rotas da Fatia 4.
 - Compatibilidade Django↔Node medida com os dois no mesmo banco: tokens, senhas, rotação e blacklist valem nos dois sentidos.
 
 ## Decisões fechadas (Q1–Q23 — não reabrir sem pedido)
@@ -113,13 +113,14 @@
 
 - [x] `domain/reports`, `ReportService`, repositório Prisma, rotas de reports (quirks de export) e dashboard stats.
 - [x] Testes Vitest portando `reports/tests.py` e `test_dashboard.py`; contract de dashboard/reports; check da fatia.
-- [ ] Revisão do diff e commit.
+- [x] Revisão do diff e commit.
 
 ### Fatia 3 — Nove entidades dependentes + base CRUD
 
-- [ ] Base: soft delete, erros, `BaseService`, UnitOfWork, `BasePrismaRepository`, presenters DRF-like, router CRUD genérico, paginação/filtros/search/ordering.
-- [ ] Implementar `emails`, `cellphones`, `wifi`, `antivirus`, `servers`, `server-access`, `erp-access`, `data-destroyed`, `pen-drives`.
-- [ ] Testes Vitest portando `test_dependent_entities.py`, transversais aplicáveis e base de repositories; check e commit.
+- [x] Base orientada por metadados: `domain/core/entity.ts`, `EntityService`, `PrismaEntityRepository` e `http/entities/` (validação, filtros, busca, ordenação, serialização, soft delete).
+- [x] Implementar `emails`, `cellphones`, `wifi`, `antivirus`, `servers`, `server-access`, `erp-access`, `data-destroyed`, `pen-drives`.
+- [x] Testes Vitest portando `test_dependent_entities.py` e transversais aplicáveis; check da fatia.
+- [ ] Revisão do diff e commit.
 
 ### Fatia 4 — Três entidades principais + paridade 82/82
 
@@ -150,14 +151,14 @@
 
 ## Correções ao plano detalhado (medidas no Django em 2026-12-29)
 
-O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 259 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
+O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 589 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
 
 1. **Ano do antivírus é UTC**, não `America/Sao_Paulo`: o serializer usa `timezone.now().year`, e `timezone.now()` é UTC. Só muda o resultado entre 21h e 24h de 31/dez.
 2. **Timestamps saem com `-03:00`**, não `Z`. A exceção é `POST /api/reports/<n>/generate/`, que devolve `last_generated` com `Z`.
-3. **Microssegundos são devolvidos** (`.123456`). O `Date` do JavaScript guarda só milissegundos, então `domain/shared/timestamp.ts` trata o instante como texto. `PrismaReportRepository` lê `last_generated` com `to_char`; a Fatia 3 precisa generalizar isso para os campos dela e tratar a escrita.
+3. **Microssegundos são devolvidos** (`.123456`). O `Date` do JavaScript guarda só milissegundos, então `domain/shared/timestamp.ts` trata o instante como texto. O Prisma grava o texto sem perder precisão, mas corta na leitura; por isso `persistence/timestamp-reader.ts` lê as datas com `to_char`.
 4. **Refresh rotacionado não grava linha** em `token_blacklist_outstandingtoken`; só o login grava. O token antigo é que entra na blacklist.
 5. **`software_ids` inexistente devolve 500**, por violação de chave estrangeira, e não 400.
-6. **Filtro booleano só entende `true`/`false`**: `1` ou texto inválido são ignorados. FK ou inteiro inválido devolve 400.
+6. **Filtro booleano só entende `true`/`false`, `True`/`False` e `2`/`3`** (os valores do formulário HTML do Django): `1` ou texto inválido são ignorados. FK ou inteiro inválido devolve 400.
 7. `?page=last` funciona; `?format=api` com `Accept: application/json` devolve 406; `POST` sem barra final devolve 500 com `DEBUG=True`.
 8. `POST /healthz/` devolve 403 (CSRF do Django). O Node também responde 403, com corpo JSON.
 
@@ -168,7 +169,11 @@ O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 259
 - `OPTIONS` sem preflight devolve `{}`, e não a descrição da rota gerada pelo DRF.
 - O texto de erro para corpo que não é UTF-8 ou multipart inválido não repete o detalhe do Python.
 - Datas gravadas pelo Node têm precisão de milissegundos; saem com seis dígitos, os três últimos zerados.
-- `?page=` com dígitos de outros alfabetos (`١`) é aceito pelo Django e devolve 404 no Node.
+- Números com dígitos de outros alfabetos (`١`) são aceitos pelo Django e recusados pelo Node, em página, filtro, id e corpo.
+- Número JSON enviado em campo de texto pode mudar de forma: `1.0` vira `1` no Node e `1.0` no Django, e inteiro acima de 2^53 perde dígitos. O mesmo vale para o número citado na mensagem de vínculo inexistente. `1e400` em vínculo devolve 400 no Node e 500 no Django.
+- `?search=` com `ı` (i sem ponto) ou com caracteres de controle como separador não encontra os mesmos registros.
+- Data sem fuso nas últimas três horas de 9999 é recusada com 400. O Django aceita e depois não consegue ler o registro.
+- Em formulário (`multipart` ou `urlencoded`), o DRF grava `false` em booleano ausente; o Node usa o valor padrão do campo. O frontend só envia JSON.
 - Número de relatório com UTF-8 inválido na URL devolve 400 no Node e 404 no Django. Com `%0A`, só o header `Vary` muda.
 - O DRF remove das pontas do texto alguns caracteres de controle que o `trim` do JavaScript mantém, e o contrário vale para o BOM.
 
@@ -184,7 +189,20 @@ O `onDelete` do Prisma ficou `NoAction`, como está no banco, e não `Restrict` 
 4. Erro 500 sai sem o header `Allow`.
 5. O fuso de saída segue o horário de verão da data: em dezembro de 2018, por exemplo, é `-02:00`.
 
-`drf/pagination.ts` e `drf/ordering.ts` já servem às listas da Fatia 3.
+### Medido na Fatia 3
+
+1. Filtros e busca valem também em `GET`, `PUT`, `PATCH` e `DELETE` de um registro: fora do filtro dá 404, e filtro inválido dá 400.
+2. `?ordering=collaborator` ordena por `full_name` do colaborador, e `?ordering=machine` por `model` da máquina, não pelo id.
+3. `?year=2024.5` corta a parte decimal e encontra 2024; número fora da faixa do banco devolve lista vazia.
+4. `PUT` exige só os campos sem valor padrão e mantém o valor atual dos que faltam.
+5. Data e hora seguem o `fromisoformat` do Python 3.11 e, se ele recusar, a expressão do Django: aceitam `20240310T123000Z`, `2024-W10-7`, `2024-3-1 1:2` e data sem hora. Sem fuso, vale São Paulo. A versão em C do Python aceita mais do que a documentada, como `12.5`; `drf/iso-clock.ts` segue a versão em C. Foram comparados 27.007 textos.
+6. O Prisma não protege `%` e `_` em `contains`; o repositório faz isso.
+
+Para a Fatia 4:
+
+- `restore` e transação entre repositórios (UnitOfWork) não foram criados, porque só os vínculos N:N precisam deles.
+- Falta aceitar filtro de texto em `http/entities/criteria.ts` e tirar as três rotas de `PENDING`, em `oracle-parity.test.ts`. O cenário `e-mail com FK removida` também espera a rota de colaboradores.
+- O teste de paridade para o relógio em um milissegundo diferente de zero, porque a fração zerada some do texto.
 
 ## Oráculo Django isolado
 

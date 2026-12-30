@@ -2,10 +2,9 @@ import type { Request } from 'express';
 import type { Listing, Sort } from '../../../application/listing.js';
 import { HttpError } from './errors.js';
 import { readQueryParameter } from './negotiation.js';
+import { parsePythonInteger } from './python-integer.js';
 
 const PAGE_SIZE = 20;
-/** Inteiro aceito pelo `int()` do Python, já sem espaços nas pontas. */
-const PYTHON_INTEGER = /^[+-]?\d+(?:_\d+)*$/;
 
 /** Envelope paginado do DRF. */
 export interface PageBody {
@@ -26,8 +25,7 @@ export interface PageBody {
 function resolvePage(value: string | null, lastPage: number): number {
   if (value === null) return 1;
   if (value === 'last') return lastPage;
-  const text = value.trim();
-  const page = PYTHON_INTEGER.test(text) ? Number(text.replaceAll('_', '')) : 0;
+  const page = parsePythonInteger(value) ?? 0;
   if (page >= 1 && page <= lastPage) return page;
   throw new HttpError(404, { detail: 'Página inválida.' });
 }
