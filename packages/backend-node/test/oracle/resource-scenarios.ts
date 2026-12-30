@@ -107,7 +107,7 @@ const FIELD_VALUES: ReadonlyArray<readonly [string, string, readonly unknown[]]>
     2147483647, 2147483648, -2147483649, '1e3', 1e21, '9'.repeat(1001),
   ]],
   ['/api/wifi/1/', 'january', [
-    null, '', 0, 1, 2, 1.0, 0.5, '0', '1', 't', 'T', 'tRue', 'yes', 'YES', 'on', 'off', 'n', 'F', 'null', 'sim', [], {}, false,
+    null, '', 0, 1, 2, 0.5, '0', '1', 't', 'T', 'tRue', 'yes', 'YES', 'on', 'off', 'n', 'F', 'null', 'sim', [], {}, false,
   ]],
 ];
 

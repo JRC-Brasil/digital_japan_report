@@ -2,20 +2,22 @@ import type { PrismaClient } from '@prisma/client';
 import type { Express } from 'express';
 import type { Logger } from 'pino';
 import { AuthService } from './application/services/auth-service.js';
+import { CollaboratorService } from './application/services/collaborator-service.js';
 import { DashboardService } from './application/services/dashboard-service.js';
 import { EntityService } from './application/services/entity-service.js';
+import { MachineService } from './application/services/machine-service.js';
 import { ReportService } from './application/services/report-service.js';
 import { TokenService } from './application/services/token-service.js';
 import type { AppConfig } from './config.js';
 import { DEPENDENT_ENTITIES } from './domain/core/dependents.js';
+import { SOFTWARE } from './domain/core/principals.js';
 import { DjangoPasswordHasher } from './infrastructure/auth/django-password-hasher.js';
 import { JoseTokenSigner } from './infrastructure/auth/jose-token-signer.js';
 import { createApp } from './infrastructure/http/app.js';
 import { PrismaDashboardRepository } from './infrastructure/persistence/prisma-dashboard-repository.js';
-import { PrismaEntityRepository } from './infrastructure/persistence/prisma-entity-repository.js';
-import { PrismaParentRepository } from './infrastructure/persistence/prisma-parent-repository.js';
 import { PrismaReportRepository } from './infrastructure/persistence/prisma-report-repository.js';
 import { PrismaTokenLedger } from './infrastructure/persistence/prisma-token-ledger.js';
+import { PrismaUnitOfWork } from './infrastructure/persistence/prisma-unit-of-work.js';
 import { PrismaUserRepository } from './infrastructure/persistence/prisma-user-repository.js';
 
 const SECONDS_PER_MINUTE = 60;
@@ -35,15 +37,16 @@ export function composeApp(config: AppConfig, prisma: PrismaClient, logger: Logg
     refresh: config.refreshTokenLifetimeDays * SECONDS_PER_DAY,
   });
   const auth = new AuthService(new PrismaUserRepository(prisma), new DjangoPasswordHasher(), tokens);
-  const parents = new PrismaParentRepository(prisma);
+  const store = new PrismaUnitOfWork(prisma);
   return createApp({
     config,
     logger,
     auth,
     dashboard: new DashboardService(new PrismaDashboardRepository(prisma)),
     reports: new ReportService(new PrismaReportRepository(prisma)),
-    entities: DEPENDENT_ENTITIES.map((entity) => (
-      new EntityService(entity, new PrismaEntityRepository(prisma, entity), parents)
-    )),
+    collaborators: new CollaboratorService(store),
+    machines: new MachineService(store),
+    software: new EntityService(SOFTWARE, store),
+    dependents: DEPENDENT_ENTITIES.map((entity) => new EntityService(entity, store)),
   });
 }

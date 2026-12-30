@@ -5,7 +5,7 @@
 > **Branch:** `DJR-178_migracao_backend_django_para_node` (derivada de `develop` em `17341f1`).
 > **Plano detalhado (fora do repo, não versionado):** `C:\Users\gabriel.povoa\.opencode\plan\20261228-migracao-backend-django-para-node.md`.
 > **Sensores de contrato:** `specs/004-migration-test-sensors/contracts/api-surface.md` e `packages/backend/contract_tests/test_api_contract.py`.
-> **Atualizado em:** 2026-12-29.
+> **Atualizado em:** 2026-12-30.
 
 ## Como retomar
 
@@ -27,10 +27,10 @@
 - Spec 004 (sensores pytest + contract suite + docs + `graphify-out/`) commitada em `ddcd24e` na branch do ticket.
 - `develop` local limpa em `origin/develop` (`17341f1`); o commit da spec 004 vive apenas na branch `DJR-178_...`.
 - Ticket `DJR-178` criado no projeto `DJR` com descrição, sprint ativa (`Gerador de PDF`, id 33), 13 story points, `fixVersion 0.5.0` (id 10225), responsável `gabriel.povoa` e status `Em Progresso`.
-- Fatia 0 commitada em `7f837b7`, Fatia 1 em `861c6fa` e Fatia 2 em `700217e`. Fatia 3 implementada e validada, aguardando revisão e commit. Próximo passo: Fatia 4.
+- Fatia 0 commitada em `7f837b7`, Fatia 1 em `861c6fa`, Fatia 2 em `700217e` e Fatia 3 em `f6e5604`. Fatia 4 implementada e validada, aguardando revisão e commit. Próximo passo: Fatia 5.
 - Baseline Django de 2026-12-29: `pytest -q` com 218 aprovados e 53 pulados (47 do contrato, que exigem `API_BASE_URL`, e 6 de busca em recursos sem `search_fields`); `contract_tests` com 47 aprovados e nenhum pulado contra o Django isolado.
-- `packages/backend-node`: lint, typecheck, 709 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
-- Os 542 cenários do catálogo que não dependem de colaborador, máquina ou software dão o mesmo resultado no Node. Do `contract_tests`, 34 passam contra o Node e 13 falham, todos nessas três rotas da Fatia 4.
+- `packages/backend-node`: lint, typecheck, 949 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
+- Os 740 cenários do catálogo dão o mesmo resultado no Node e cobrem as 82 operações da API. Os 47 testes do `contract_tests` passam contra o Django e contra o Node, sem nenhum pulado.
 - Compatibilidade Django↔Node medida com os dois no mesmo banco: tokens, senhas, rotação e blacklist valem nos dois sentidos.
 
 ## Decisões fechadas (Q1–Q23 — não reabrir sem pedido)
@@ -120,13 +120,14 @@
 - [x] Base orientada por metadados: `domain/core/entity.ts`, `EntityService`, `PrismaEntityRepository` e `http/entities/` (validação, filtros, busca, ordenação, serialização, soft delete).
 - [x] Implementar `emails`, `cellphones`, `wifi`, `antivirus`, `servers`, `server-access`, `erp-access`, `data-destroyed`, `pen-drives`.
 - [x] Testes Vitest portando `test_dependent_entities.py` e transversais aplicáveis; check da fatia.
-- [ ] Revisão do diff e commit.
+- [x] Revisão do diff e commit.
 
 ### Fatia 4 — Três entidades principais + paridade 82/82
 
-- [ ] Collaborator, Machine e Software completos (serializers list/detail/write, transações, invariantes, unique ativos/soft-deleted, filtros, sem N+1, ano SP, datas).
-- [ ] Testes Vitest portando `test_controllers.py`, `test_services.py`, `test_repositories.py`, `test_date_fields.py` e restante de `test_transversals.py`.
-- [ ] Gate: `contract_tests` completo contra Django e Node, 0 failed/0 skipped; comparar catálogo de borda; check e commit.
+- [x] Collaborator, Machine e Software completos (list/detail/write, transações, invariantes, unique ativos/soft-deleted, filtros, sem N+1, ano UTC, datas) e a raiz `GET /api/`.
+- [x] Testes Vitest portando `test_controllers.py`, `test_services.py`, `test_repositories.py`, `test_date_fields.py` e restante de `test_transversals.py`.
+- [x] Gate: `contract_tests` completo contra Django e Node, 0 failed/0 skipped; catálogo de borda igual.
+- [ ] Revisão do diff e commit.
 
 ### Fatia 5 — Swap, infra, CI/CD e documentação
 
@@ -151,7 +152,7 @@
 
 ## Correções ao plano detalhado (medidas no Django em 2026-12-29)
 
-O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 589 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
+O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 740 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
 
 1. **Ano do antivírus é UTC**, não `America/Sao_Paulo`: o serializer usa `timezone.now().year`, e `timezone.now()` é UTC. Só muda o resultado entre 21h e 24h de 31/dez.
 2. **Timestamps saem com `-03:00`**, não `Z`. A exceção é `POST /api/reports/<n>/generate/`, que devolve `last_generated` com `Z`.
@@ -174,10 +175,11 @@ O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 589
 - `?search=` com `ı` (i sem ponto) ou com caracteres de controle como separador não encontra os mesmos registros.
 - Data sem fuso nas últimas três horas de 9999 é recusada com 400. O Django aceita e depois não consegue ler o registro.
 - Em formulário (`multipart` ou `urlencoded`), o DRF grava `false` em booleano ausente; o Node usa o valor padrão do campo. O frontend só envia JSON.
+- O sufixo `.json` nas rotas dos cadastros (`/api/collaborators.json`, `/api/.json`), que o roteador do DRF cria sozinho, não existe no Node. O frontend e o `contract_tests` não usam.
 - Número de relatório com UTF-8 inválido na URL devolve 400 no Node e 404 no Django. Com `%0A`, só o header `Vary` muda.
 - O DRF remove das pontas do texto alguns caracteres de controle que o `trim` do JavaScript mantém, e o contrário vale para o BOM.
 
-Limites do catálogo: foi capturado com `DEBUG=True`, e corpos que não são JSON aparecem só como o tipo de conteúdo. O campo `antivirus` da máquina 1 é `true` porque a fixture tem registro de 2026; a partir de 2027 o valor real passa a `false`, e a comparação precisa fixar o relógio ou recapturar.
+Limites do catálogo: foi capturado com `DEBUG=True`, e corpos que não são JSON aparecem só como o tipo de conteúdo. O campo `antivirus` da máquina 1 é `true` porque a fixture tem registro de 2026; a partir de 2027 o Django passa a devolver `false`. O teste de paridade roda com o relógio parado em 30/dez/2026; quem recapturar o catálogo depois disso precisa ajustar `CAPTURE_TIME`, em `oracle-parity.test.ts`.
 
 O `onDelete` do Prisma ficou `NoAction`, como está no banco, e não `Restrict` como no plano. Assim `prisma db pull` não gera diferença.
 
@@ -198,11 +200,21 @@ O `onDelete` do Prisma ficou `NoAction`, como está no banco, e não `Restrict` 
 5. Data e hora seguem o `fromisoformat` do Python 3.11 e, se ele recusar, a expressão do Django: aceitam `20240310T123000Z`, `2024-W10-7`, `2024-3-1 1:2` e data sem hora. Sem fuso, vale São Paulo. A versão em C do Python aceita mais do que a documentada, como `12.5`; `drf/iso-clock.ts` segue a versão em C. Foram comparados 27.007 textos.
 6. O Prisma não protege `%` e `_` em `contains`; o repositório faz isso.
 
-Para a Fatia 4:
+### Medido na Fatia 4
 
-- `restore` e transação entre repositórios (UnitOfWork) não foram criados, porque só os vínculos N:N precisam deles.
-- Falta aceitar filtro de texto em `http/entities/criteria.ts` e tirar as três rotas de `PENDING`, em `oracle-parity.test.ts`. O cenário `e-mail com FK removida` também espera a rota de colaboradores.
-- O teste de paridade para o relógio em um milissegundo diferente de zero, porque a fração zerada some do texto.
+1. O mesmo id repetido em `software_ids` ou `machine_ids` devolve 500 e desfaz tudo: os índices `unique_active_collaborator_*` só aceitam um vínculo ativo por par.
+2. A máquina continua mostrando o colaborador removido, porque a remoção não desfaz o vínculo e o Django lê o nome sem filtrar removidos. Vincular de novo esse colaborador é recusado com 400.
+3. `emails` é validado na alteração, embora seja ignorado: e-mail em branco devolve 400. Em `PATCH`, os campos que faltam dentro de cada e-mail são aceitos.
+4. Filtro de texto (`office`, `type`, `type_licence`, `departament`) compara o valor inteiro, sem espaços nas pontas, e recusa caractere nulo com 400.
+5. Nestes três cadastros a ordenação aceita só os campos configurados na view; outro campo é ignorado.
+6. A data aceita `20240310`, `2024-W10-7` e `2024-3-1`, e recusa qualquer hora. Foram comparados 20.000 textos com o `parse_date` do Django, todos iguais.
+7. A raiz `/api/` repete o `?format=` recebido em cada endereço.
+8. O primeiro e-mail e o primeiro colaborador da máquina saem na ordem do banco, sem ordenação definida, nos dois backends.
+
+Para a Fatia 5:
+
+- A transação (`PrismaUnitOfWork`) tem limite de 30 s, porque o padrão de 5 s do Prisma cortaria listas longas de vínculos.
+- O Prisma avisa que falta OpenSSL em `node:22-slim`; o Dockerfile precisa instalar o pacote.
 
 ## Oráculo Django isolado
 

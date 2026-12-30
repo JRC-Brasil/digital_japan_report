@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { FieldValue } from '../../../domain/core/entity.js';
+import { parseIsoDate } from './iso-date.js';
 import { parseIsoDatetime } from './iso-datetime.js';
 import { pythonTypeName } from './python-type.js';
 import { parsePythonInteger } from './python-integer.js';
@@ -7,10 +8,11 @@ import { parsePythonInteger } from './python-integer.js';
 type Parsed<T> = { readonly value: T } | { readonly error: string };
 
 const REQUIRED = 'Este campo é obrigatório.';
-const NOT_NULL = 'Este campo não pode ser nulo.';
+export const NOT_NULL = 'Este campo não pode ser nulo.';
 const INVALID_INTEGER = 'Um número inteiro válido é exigido.';
 const INVALID_DATETIME = 'Formato inválido para data e hora. Use um dos formatos a seguir: '
   + 'YYYY-MM-DDThh:mm[:ss[.uuuuuu]][+HH:MM|-HH:MM|Z].';
+const INVALID_DATE = 'Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD.';
 const MAX_INTEGER = 2_147_483_647;
 const MIN_INTEGER = -2_147_483_648;
 const MAX_INTEGER_TEXT = 1000;
@@ -45,20 +47,31 @@ export function booleanField(): z.ZodType<boolean> {
 }
 
 /**
- * Converte um valor em inteiro de 32 bits.
+ * Converte um valor em inteiro de qualquer tamanho.
  *
  * @param value - Valor recebido, já sem nulo.
- * @returns Inteiro ou mensagem de erro.
+ * @returns Inteiro, impreciso acima de 2^53, ou mensagem de erro.
  */
 function parseInteger(value: unknown): Parsed<number> {
   if (typeof value !== 'string' && typeof value !== 'number') return { error: INVALID_INTEGER };
   if (typeof value === 'string' && Array.from(value).length > MAX_INTEGER_TEXT) return { error: 'Valor da string é muito grande.' };
   const integer = parsePythonInteger(String(value).replace(/\.0*\s*$/, ''));
-  if (integer === null) return { error: INVALID_INTEGER };
-  if (integer > MAX_INTEGER) return { error: `Certifique-se de que este valor seja inferior ou igual a ${MAX_INTEGER}.` };
+  return integer === null ? { error: INVALID_INTEGER } : { value: integer };
+}
+
+/**
+ * Converte um valor em inteiro de 32 bits.
+ *
+ * @param value - Valor recebido, já sem nulo.
+ * @returns Inteiro ou mensagem de erro.
+ */
+function parseColumnInteger(value: unknown): Parsed<number> {
+  const parsed = parseInteger(value);
+  if ('error' in parsed) return parsed;
+  if (parsed.value > MAX_INTEGER) return { error: `Certifique-se de que este valor seja inferior ou igual a ${MAX_INTEGER}.` };
   // O erro de grafia existe na tradução do DRF.
-  if (integer < MIN_INTEGER) return { error: `Certifque-se de que este valor seja maior ou igual a ${MIN_INTEGER}.` };
-  return { value: integer };
+  if (parsed.value < MIN_INTEGER) return { error: `Certifque-se de que este valor seja maior ou igual a ${MIN_INTEGER}.` };
+  return parsed;
 }
 
 /**
@@ -67,7 +80,33 @@ function parseInteger(value: unknown): Parsed<number> {
  * @returns Esquema Zod do campo.
  */
 export function integerField(): z.ZodType<number> {
-  return field(parseInteger);
+  return field(parseColumnInteger);
+}
+
+/**
+ * Id recebido como inteiro solto, sem limite de tamanho.
+ *
+ * @param check - Verificação extra: devolve a mensagem de erro, ou `null`.
+ * @returns Esquema Zod do campo.
+ */
+export function idField(check: (id: number) => Promise<string | null> = async () => null): z.ZodType<number> {
+  return field<number>(async (value) => {
+    const parsed = parseInteger(value);
+    const error = 'value' in parsed ? await check(parsed.value) : null;
+    return error === null ? parsed : { error };
+  });
+}
+
+/**
+ * Campo com a semântica do `DateField` do DRF, que recusa data com hora.
+ *
+ * @returns Esquema Zod do campo.
+ */
+export function dateField(): z.ZodType<string> {
+  return field<string>((value) => {
+    const date = typeof value === 'string' ? parseIsoDate(value) : null;
+    return date === null ? { error: INVALID_DATE } : { value: date };
+  });
 }
 
 /**

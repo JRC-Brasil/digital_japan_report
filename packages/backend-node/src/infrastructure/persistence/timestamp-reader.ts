@@ -1,4 +1,4 @@
-import { Prisma, type PrismaClient } from '@prisma/client';
+import { Prisma } from '@prisma/client';
 import type { Timestamp } from '../../domain/shared/timestamp.js';
 import { toSnakeCase } from '../snake-case.js';
 
@@ -18,7 +18,7 @@ export type RowTimestamps = Readonly<Record<string, Timestamp | null>>;
  * @returns Instantes por id.
  */
 export async function readTimestamps(
-  prisma: PrismaClient,
+  prisma: Prisma.TransactionClient,
   table: string,
   fields: readonly string[],
   ids: readonly bigint[],

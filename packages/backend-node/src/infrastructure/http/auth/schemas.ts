@@ -1,10 +1,8 @@
 import { z } from 'zod';
 import type { Registration } from '../../../application/services/auth-service.js';
-import { charField, INVALID_EMAIL, validateEmail } from '../drf/fields.js';
+import { charField, INVALID_EMAIL, rejectTaken, validateEmail } from '../drf/fields.js';
 
 const USERNAME = /^[\p{L}\p{N}_.@+-]+$/u;
-/** Caractere nulo ou metade de par Unicode, que o PostgreSQL não grava. */
-const UNSTORABLE = /[\0\p{Surrogate}]/u;
 
 /** Corpo do login. */
 export const loginSchema = z.object({ username: charField(), password: charField() });
@@ -32,11 +30,7 @@ function validateUsername(value: string): string | null {
 export function createRegistrationSchema(
   isUsernameTaken: (username: string) => Promise<boolean>,
 ): z.ZodType<Registration> {
-  /** Recusa nome em uso; texto que o banco não grava fica para as outras regras. */
-  const validateUnique = async (value: string): Promise<string | null> => {
-    if (UNSTORABLE.test(value) || !(await isUsernameTaken(value))) return null;
-    return 'Um usuário com este nome de usuário já existe.';
-  };
+  const validateUnique = rejectTaken(isUsernameTaken, 'Um usuário com este nome de usuário já existe.');
   return z.object({
     username: charField({ maxLength: 150, before: [validateUsername], after: [validateUnique] }),
     email: charField({ maxLength: 254, allowBlank: true, invalidMessage: INVALID_EMAIL, after: [validateEmail] }).optional(),

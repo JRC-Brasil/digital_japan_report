@@ -1,15 +1,20 @@
 import express, { type Express } from 'express';
 import type { Logger } from 'pino';
 import type { AuthService } from '../../application/services/auth-service.js';
+import type { CollaboratorService } from '../../application/services/collaborator-service.js';
 import type { DashboardService } from '../../application/services/dashboard-service.js';
 import type { EntityService } from '../../application/services/entity-service.js';
+import type { MachineService } from '../../application/services/machine-service.js';
 import type { ReportService } from '../../application/services/report-service.js';
 import type { AppConfig } from '../../config.js';
 import { createAuthEndpoints } from './auth/endpoints.js';
 import { createDashboardEndpoints } from './dashboard/endpoints.js';
 import { notFound } from './drf/errors.js';
-import { mountEndpoint } from './endpoint.js';
+import { mountEndpoint, type Endpoint } from './endpoint.js';
+import { createCollaboratorEndpoints } from './entities/collaborators.js';
 import { createEntityEndpoints } from './entities/endpoints.js';
+import { createMachineEndpoints } from './entities/machines.js';
+import { createSoftwareEndpoints } from './entities/software.js';
 import { respondHealthz } from './healthz.js';
 import { createSlashRedirect } from './middleware/append-slash.js';
 import { createCors } from './middleware/cors.js';
@@ -18,6 +23,7 @@ import { createHostCheck } from './middleware/host.js';
 import { createRequestLog } from './middleware/request-log.js';
 import { denyFraming, setSecurityHeaders } from './middleware/security-headers.js';
 import { createReportEndpoints } from './reports/endpoints.js';
+import { ROOT_ENDPOINT } from './root.js';
 
 const BODY_LIMIT = '10mb';
 
@@ -28,7 +34,30 @@ export interface AppDependencies {
   readonly auth: AuthService;
   readonly dashboard: DashboardService;
   readonly reports: ReportService;
-  readonly entities: readonly EntityService[];
+  readonly collaborators: CollaboratorService;
+  readonly machines: MachineService;
+  readonly software: EntityService;
+  /** Cadastros dependentes. */
+  readonly dependents: readonly EntityService[];
+}
+
+/**
+ * Reúne as rotas da API.
+ *
+ * @param dependencies - Serviços.
+ * @returns Rotas de todos os recursos.
+ */
+function listEndpoints({ auth, dashboard, reports, ...services }: AppDependencies): Endpoint[] {
+  return [
+    ROOT_ENDPOINT,
+    ...createAuthEndpoints(auth),
+    ...createDashboardEndpoints(dashboard),
+    ...createReportEndpoints(reports),
+    ...createCollaboratorEndpoints(services.collaborators),
+    ...createMachineEndpoints(services.machines),
+    ...createSoftwareEndpoints(services.software),
+    ...services.dependents.flatMap((service) => createEntityEndpoints(service)),
+  ];
 }
 
 /**
@@ -39,11 +68,8 @@ export interface AppDependencies {
  * @param dependencies - Configuração, logger e serviços.
  * @returns Aplicação com as rotas registradas.
  */
-export function createApp({ config, logger, auth, dashboard, reports, entities }: AppDependencies): Express {
-  const endpoints = [
-    ...createAuthEndpoints(auth), ...createDashboardEndpoints(dashboard), ...createReportEndpoints(reports),
-    ...entities.flatMap(createEntityEndpoints),
-  ];
+export function createApp(dependencies: AppDependencies): Express {
+  const { config, logger, auth } = dependencies;
   const app = express();
   app.disable('x-powered-by');
   app.enable('strict routing');
@@ -56,7 +82,7 @@ export function createApp({ config, logger, auth, dashboard, reports, entities }
   app.all('/healthz/', respondHealthz);
   app.all('/healthz', createSlashRedirect(config.debug));
   app.use(express.raw({ type: () => true, limit: BODY_LIMIT }));
-  for (const endpoint of endpoints) mountEndpoint(app, endpoint, { auth, debug: config.debug });
+  for (const endpoint of listEndpoints(dependencies)) mountEndpoint(app, endpoint, { auth, debug: config.debug });
   app.use(() => { throw notFound(); });
   app.use(createErrorHandler(logger));
   return app;

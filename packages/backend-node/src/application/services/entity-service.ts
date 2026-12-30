@@ -1,8 +1,8 @@
-import { listDefaults, type EntityDefinition, type FieldValues, type ParentName } from '../../domain/core/entity.js';
+import { listDefaults, type EntityDefinition, type FieldValue, type FieldValues, type ParentName } from '../../domain/core/entity.js';
 import { toTimestamp } from '../../domain/shared/timestamp.js';
 import { NotFoundError } from '../errors.js';
 import type { Listing } from '../listing.js';
-import type { Criteria, EntityRepository, ParentRepository } from '../ports/entities.js';
+import type { Criteria, EntityRepository, EntityStore, ParentRepository } from '../ports/entities.js';
 
 /**
  * Exige que o registro exista.
@@ -16,18 +16,31 @@ function requireRecord(record: FieldValues | null): FieldValues {
   throw new NotFoundError('Não encontrado.');
 }
 
-/** Operações comuns aos cadastros dependentes. */
-export class EntityService {
+/** Operações que todo cadastro oferece. `Item` é o registro lido e `Input`, os dados gravados. */
+export interface ResourceService<Item, Input> {
+  readonly definition: EntityDefinition;
+  select(criteria: Criteria): Listing<Item, string>;
+  find(id: number, criteria: Criteria): Promise<Item>;
+  create(input: Input): Promise<Item>;
+  update(id: number, input: Input): Promise<Item>;
+  remove(id: number): Promise<void>;
+  hasParent(parent: ParentName, id: number): Promise<boolean>;
+  isTaken(field: string, value: FieldValue, exceptId: number | null): Promise<boolean>;
+}
+
+/** Operações de um cadastro sem regras próprias. */
+export class EntityService implements ResourceService<FieldValues, FieldValues> {
+  private readonly entities: EntityRepository;
+  private readonly parents: ParentRepository;
+
   /**
    * @param definition - Cadastro atendido.
-   * @param entities - Repositório do cadastro.
-   * @param parents - Repositório dos cadastros principais.
+   * @param store - Acesso aos cadastros.
    */
-  constructor(
-    readonly definition: EntityDefinition,
-    private readonly entities: EntityRepository,
-    private readonly parents: ParentRepository,
-  ) {}
+  constructor(readonly definition: EntityDefinition, store: EntityStore) {
+    this.entities = store.entities(definition);
+    this.parents = store.parents;
+  }
 
   /**
    * Seleciona registros para contar ou ler em trechos.
@@ -98,5 +111,17 @@ export class EntityService {
    */
   hasParent(parent: ParentName, id: number): Promise<boolean> {
     return this.parents.exists(parent, id);
+  }
+
+  /**
+   * Informa se outro registro não removido já usa o valor.
+   *
+   * @param field - Campo que não pode se repetir.
+   * @param value - Valor recebido.
+   * @param exceptId - Registro em alteração, ou `null` na criação.
+   * @returns `true` se o valor está em uso.
+   */
+  isTaken(field: string, value: FieldValue, exceptId: number | null): Promise<boolean> {
+    return this.entities.isTaken(field, value, exceptId);
   }
 }

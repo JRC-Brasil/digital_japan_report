@@ -23,9 +23,10 @@ export class TestServer {
    * Sobe o backend.
    *
    * @param overrides - Configurações trocadas para o teste.
+   * @param createClient - Criação do cliente do banco, para testes que o observam.
    * @returns Servidor pronto para receber chamadas.
    */
-  static async start(overrides: Partial<AppConfig> = {}): Promise<TestServer> {
+  static async start(overrides: Partial<AppConfig> = {}, createClient = createPrismaClient): Promise<TestServer> {
     const config: AppConfig = {
       ...loadTestConfig(),
       debug: true,
@@ -33,7 +34,7 @@ export class TestServer {
       corsAllowedOrigins: ['http://localhost:8080'],
       ...overrides,
     };
-    const prisma = createPrismaClient(config.database);
+    const prisma = createClient(config.database);
     const server = composeApp(config, prisma, createLogger('silent')).listen(0);
     await new Promise((resolve) => server.once('listening', resolve));
     return new TestServer(config, prisma, server);
@@ -56,7 +57,7 @@ export class TestServer {
    * @param method - Verbo HTTP.
    * @param path - Caminho da API.
    * @param options - Corpo e access token.
-   * @returns Resposta com o corpo interpretado.
+   * @returns Resposta com o corpo interpretado; vazio vira `{}`.
    */
   async call(method: string, path: string, options: { body?: unknown; token?: string } = {}): Promise<JsonResponse> {
     const response = await fetch(this.baseUrl + path, {
@@ -67,7 +68,9 @@ export class TestServer {
       },
       ...(options.body === undefined ? {} : { body: JSON.stringify(options.body) }),
     });
-    return { status: response.status, headers: response.headers, body: await response.json() as Record<string, unknown> };
+    const text = await response.text();
+    const body = (text === '' ? {} : JSON.parse(text)) as Record<string, unknown>;
+    return { status: response.status, headers: response.headers, body };
   }
 
   /**

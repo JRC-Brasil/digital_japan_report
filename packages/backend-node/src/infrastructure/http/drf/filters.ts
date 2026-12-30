@@ -3,7 +3,7 @@ import { readQueryParameter } from './negotiation.js';
 import { parsePythonInteger } from './python-integer.js';
 
 /** Resultado de um filtro: `undefined` quando ele não restringe a lista. */
-export type FilterResult = { readonly value: number | boolean | undefined } | { readonly error: string };
+export type FilterResult = { readonly value: string | number | boolean | undefined } | { readonly error: string };
 
 const DECIMAL = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
 const MAX_NUMBER = 1e50;
@@ -18,6 +18,18 @@ const BOOLEANS: Readonly<Record<string, boolean>> = { true: true, True: true, 2:
  */
 export function parseBooleanFilter(text: string): FilterResult {
   return { value: Object.hasOwn(BOOLEANS, text) ? BOOLEANS[text] : undefined };
+}
+
+/**
+ * Lê um filtro de texto, comparado por inteiro e sem espaços nas pontas.
+ *
+ * @param text - Valor da query string.
+ * @returns Valor do filtro ou mensagem de erro.
+ */
+export function parseTextFilter(text: string): FilterResult {
+  const value = text.trim();
+  if (value.includes('\0')) return { error: 'Caracteres nulos não são permitidos.' };
+  return { value: value === '' ? undefined : value };
 }
 
 /**

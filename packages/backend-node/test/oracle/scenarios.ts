@@ -1,4 +1,5 @@
 import { AUTH_DETAIL_SCENARIOS } from './auth-scenarios.js';
+import { PRINCIPAL_SCENARIOS } from './principal-scenarios.js';
 import { RESOURCE_SCENARIOS } from './resource-scenarios.js';
 
 /** Identidade usada no header Authorization de um cenário. */
@@ -225,4 +226,5 @@ export const SCENARIOS: readonly Scenario[] = [
   ...LIST_SCENARIOS,
   ...RESOURCE_SCENARIOS,
   ...WRITE_SCENARIOS,
+  ...PRINCIPAL_SCENARIOS,
 ];

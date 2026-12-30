@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@prisma/client';
+import type { Prisma } from '@prisma/client';
 import type { Slice, Sort } from '../../application/listing.js';
 import type { Criteria, EntityRepository } from '../../application/ports/entities.js';
 import { AUDIT_FIELDS, type EntityDefinition, type FieldValue, type FieldValues, type ParentName } from '../../domain/core/entity.js';
@@ -29,7 +29,17 @@ function escapeLike(term: string): string {
   return term.replace(/[\\%_]/g, '\\$&');
 }
 
-/** Um dos cadastros dependentes na sua tabela, com soft delete. */
+/**
+ * Converte uma data para o tipo que o Prisma grava em coluna `date`.
+ *
+ * @param value - Data, ou `null`.
+ * @returns Meia-noite UTC da data, ou `null`.
+ */
+function toDateColumn(value: FieldValue): Date | null {
+  return value === null ? null : new Date(`${String(value)}T00:00:00Z`);
+}
+
+/** Um cadastro na sua tabela, com soft delete. */
 export class PrismaEntityRepository implements EntityRepository {
   private readonly model: ModelDelegate;
   private readonly table: string;
@@ -39,7 +49,7 @@ export class PrismaEntityRepository implements EntityRepository {
    * @param prisma - Cliente Prisma.
    * @param definition - Cadastro atendido.
    */
-  constructor(private readonly prisma: PrismaClient, private readonly definition: EntityDefinition) {
+  constructor(private readonly prisma: Prisma.TransactionClient, private readonly definition: EntityDefinition) {
     // Cada modelo do Prisma tem tipos próprios, sem um tipo comum que os una.
     this.model = prisma[definition.name] as unknown as ModelDelegate;
     this.table = `core_${definition.name.toLowerCase()}`;
@@ -84,6 +94,32 @@ export class PrismaEntityRepository implements EntityRepository {
     if (!Number.isSafeInteger(id)) return null;
     const rows = await this.model.findMany({ where: { ...this.buildWhere(criteria), id: BigInt(id) } });
     return (await this.toRecords(rows))[0] ?? null;
+  }
+
+  /**
+   * Lê os registros não removidos de alguns cadastros principais, na ordem do
+   * banco, como as relações do Django.
+   *
+   * @param parent - Cadastro principal.
+   * @param ids - Ids dos cadastros principais.
+   * @returns Registros de todos eles.
+   */
+  async listByParent(parent: ParentName, ids: readonly number[]): Promise<FieldValues[]> {
+    const where = { deletedAt: null, [`${parent}Id`]: { in: ids.map(BigInt) } };
+    return this.toRecords(await this.model.findMany({ where }));
+  }
+
+  /**
+   * Informa se outro registro não removido já usa o valor.
+   *
+   * @param field - Campo consultado.
+   * @param value - Valor exato.
+   * @param exceptId - Registro ignorado na consulta, ou `null`.
+   * @returns `true` se o valor está em uso.
+   */
+  async isTaken(field: string, value: FieldValue, exceptId: number | null): Promise<boolean> {
+    const others = exceptId === null ? {} : { NOT: { id: BigInt(exceptId) } };
+    return await this.model.count({ where: { deletedAt: null, [field]: value, ...others } }) > 0;
   }
 
   /**
@@ -152,16 +188,17 @@ export class PrismaEntityRepository implements EntityRepository {
   }
 
   /**
-   * Troca cada vínculo pela coluna do id.
+   * Troca cada valor pela forma que o Prisma grava.
    *
    * @param values - Valores por campo.
    * @returns Valores nos nomes do Prisma.
    */
   private toColumns(values: FieldValues): Record<string, unknown> {
-    const columns = Object.entries(values).map(([name, value]) => (
-      this.definition.fields[name]?.type === 'reference' ? [`${name}Id`, BigInt(Number(value))] : [name, value]
-    ));
-    return Object.fromEntries(columns) as Record<string, unknown>;
+    return Object.fromEntries(Object.entries(values).map(([name, value]) => {
+      const type = this.definition.fields[name]?.type;
+      if (type === 'reference') return [`${name}Id`, BigInt(Number(value))];
+      return [name, type === 'date' ? toDateColumn(value) : value];
+    }));
   }
 
   /**
@@ -184,9 +221,11 @@ export class PrismaEntityRepository implements EntityRepository {
    * @returns Registro.
    */
   private toRecord(row: Row, timestamps: RowTimestamps): FieldValues {
-    const own = Object.entries(this.definition.fields).map(([name, { type }]) => (
-      [name, type === 'reference' ? Number(row[`${name}Id`]) : row[name] as FieldValue]
-    ));
+    const own = Object.entries(this.definition.fields).map(([name, { type }]) => {
+      if (type === 'reference') return [name, Number(row[`${name}Id`])];
+      const value = row[name];
+      return [name, value instanceof Date ? value.toISOString().slice(0, 10) : value];
+    });
     return { id: Number(row.id), ...Object.fromEntries(own) as FieldValues, ...timestamps };
   }
 }

@@ -1,4 +1,4 @@
-import type { PrismaClient } from '@prisma/client';
+import type { Prisma } from '@prisma/client';
 import type { ParentRepository } from '../../application/ports/entities.js';
 import type { ParentName } from '../../domain/core/entity.js';
 
@@ -7,7 +7,7 @@ export class PrismaParentRepository implements ParentRepository {
   /**
    * @param prisma - Cliente Prisma.
    */
-  constructor(private readonly prisma: PrismaClient) {}
+  constructor(private readonly prisma: Prisma.TransactionClient) {}
 
   /**
    * Informa se o registro existe e não foi removido.

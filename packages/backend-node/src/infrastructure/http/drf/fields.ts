@@ -22,6 +22,8 @@ export interface CharFieldOptions {
 /** Mensagem do DRF para e-mail inválido. */
 export const INVALID_EMAIL = 'Insira um endereço de email válido.';
 
+/** Caractere nulo ou metade de par Unicode, que o PostgreSQL não grava. */
+const UNSTORABLE = /[\0\p{Surrogate}]/u;
 const EMAIL_USER = /^(?:[-!#$%&'*+/=?^_`{}|~0-9A-Z]+(?:\.[-!#$%&'*+/=?^_`{}|~0-9A-Z]+)*|"(?:[\x01-\x08\x0b\x0c\x0e-\x1f!#-[\]-\x7f]|\\[\x01-\x09\x0b\x0c\x0e-\x7f])*")$/i; // eslint-disable-line no-control-regex
 const EMAIL_DOMAIN = /^(?:[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?\.)+[A-Z0-9-]{2,63}(?<!-)$/i;
 const EMAIL_LITERAL = /^\[([A-F0-9:.]+)\]$/i;
@@ -80,6 +82,19 @@ function rejectSurrogate(value: string): string | null {
   const found = Array.from(value).map((character) => character.codePointAt(0) ?? 0)
     .find((code) => code >= 0xd800 && code <= 0xdfff);
   return found === undefined ? null : `Surrogate characters are not allowed: U+${found.toString(16).toUpperCase()}.`;
+}
+
+/**
+ * Recusa valor já usado por outro registro.
+ *
+ * Texto que o PostgreSQL não grava não é consultado: outra regra o recusa.
+ *
+ * @param isTaken - Consulta se o valor está em uso.
+ * @param message - Mensagem de erro.
+ * @returns Verificação do campo.
+ */
+export function rejectTaken(isTaken: (value: string) => Promise<boolean>, message: string): Validator {
+  return async (value) => !UNSTORABLE.test(value) && await isTaken(value) ? message : null;
 }
 
 /**

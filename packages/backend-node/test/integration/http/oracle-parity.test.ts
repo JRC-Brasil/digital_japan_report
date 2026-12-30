@@ -5,13 +5,11 @@ import { TestServer } from '../../helpers/test-server.js';
 import { ScenarioRunner, type Observation } from '../../oracle/runner.js';
 import { SCENARIOS } from '../../oracle/scenarios.js';
 
-/** Rotas que ainda não foram migradas. */
-const PENDING = ['/api/collaborators', '/api/machines', '/api/software'];
-/** Usa o id de um colaborador criado pela API, que ainda não foi migrada. */
-const NEEDS_COLLABORATOR = 'e-mail com FK removida';
-const scenarios = SCENARIOS.filter(({ name, path }) => (
-  path !== '/api/' && name !== NEEDS_COLLABORATOR && !PENDING.some((prefix) => path.startsWith(prefix))
-));
+/**
+ * Relógio dos testes. O ano é o da captura, porque o antivírus da máquina depende
+ * dele, e o milissegundo não é zero, porque a fração zerada some do texto.
+ */
+const CAPTURE_TIME = Date.UTC(2026, 11, 30, 12, 0, 0, 123);
 
 /**
  * Prepara a resposta para comparação.
@@ -37,8 +35,7 @@ describe('paridade com o catálogo do Django', () => {
 
   /** Parte do mesmo estado do oráculo: a fixture e um único superusuário. */
   beforeAll(async () => {
-    // Relógio parado em um milissegundo diferente de zero: a fração zerada some do texto.
-    vi.useFakeTimers({ toFake: ['Date'], now: new Date().setMilliseconds(123) });
+    vi.useFakeTimers({ toFake: ['Date'], now: CAPTURE_TIME });
     server = await TestServer.start();
     await resetDatabase(server.prisma);
     await loadFixture(server.prisma);
@@ -54,7 +51,7 @@ describe('paridade com o catálogo do Django', () => {
   });
 
   /** Status, headers e corpo precisam ser iguais aos do Django. */
-  it.each(scenarios)('$method $path: $name', async (scenario) => {
+  it.each(SCENARIOS)('$method $path: $name', async (scenario) => {
     const expected = catalog.responses.find(({ name }) => name === scenario.name) as Observation | undefined;
     if (!expected) throw new Error(`Cenário "${scenario.name}" ausente do catálogo. Rode npm run oracle:capture.`);
     const actual = await runner.run(scenario);

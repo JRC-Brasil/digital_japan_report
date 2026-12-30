@@ -1,18 +1,22 @@
+import type { CalendarDate } from '../shared/calendar-date.js';
 import type { Timestamp } from '../shared/timestamp.js';
 
 /** Cadastros principais, dos quais os dependentes fazem parte. */
 export type ParentName = 'collaborator' | 'machine';
 
-/** Cadastros que pertencem a um colaborador ou a uma máquina. */
+/** Cadastros da API: os principais e os que pertencem a um colaborador ou a uma máquina. */
 export type EntityName =
+  | ParentName | 'software'
   | 'antiVirus' | 'cellphone' | 'dataDestroyed' | 'email' | 'penDrive'
   | 'server' | 'serverAccess' | 'serverErpAccess' | 'wifi';
 
-/** Texto com tamanho máximo. Com `default`, pode faltar e pode ser vazio. */
+/** Texto. Com `default`, pode faltar e pode ser vazio; se for `null`, também pode ser nulo. */
 export interface TextField {
   readonly type: 'text';
-  readonly maxLength: number;
-  readonly default?: '';
+  readonly maxLength?: number;
+  readonly default?: '' | null;
+  /** Recusa valor já usado por outro registro não removido. */
+  readonly unique?: true;
 }
 
 /** Verdadeiro ou falso, sempre com valor padrão. */
@@ -21,9 +25,16 @@ export interface BooleanField {
   readonly default: boolean;
 }
 
-/** Inteiro de 32 bits obrigatório. */
+/** Inteiro de 32 bits. Com `default`, pode faltar. */
 export interface IntegerField {
   readonly type: 'integer';
+  readonly default?: number;
+}
+
+/** Data de calendário. Com `default`, pode faltar e pode ser nula. */
+export interface DateField {
+  readonly type: 'date';
+  readonly default?: null;
 }
 
 /** Instante. Com `default`, pode faltar e pode ser nulo. */
@@ -39,10 +50,10 @@ export interface ReferenceField {
 }
 
 /** Campo de um cadastro. */
-export type Field = TextField | BooleanField | IntegerField | TimestampField | ReferenceField;
+export type Field = TextField | BooleanField | IntegerField | DateField | TimestampField | ReferenceField;
 
-/** Valor de um campo. Vínculo é o id; instante é o texto de `Timestamp`. */
-export type FieldValue = string | number | boolean | Timestamp | null;
+/** Valor de um campo. Vínculo é o id; data e instante são textos. */
+export type FieldValue = string | number | boolean | CalendarDate | Timestamp | null;
 
 /** Valores por nome de campo. */
 export type FieldValues = Readonly<Record<string, FieldValue>>;
@@ -54,6 +65,8 @@ export interface EntityDefinition {
   readonly fields: Readonly<Record<string, Field>>;
   readonly filters: readonly string[];
   readonly search: readonly string[];
+  /** Campos aceitos na ordenação; sem a lista, valem todos. */
+  readonly sort?: readonly string[];
   /** `null` deixa a ordem a critério do banco. */
   readonly defaultSort: string | null;
 }

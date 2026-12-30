@@ -2,6 +2,7 @@ import type { Request } from 'express';
 import type { Listing, Sort } from '../../../application/listing.js';
 import { HttpError } from './errors.js';
 import { readQueryParameter } from './negotiation.js';
+import { buildOrigin } from './origin.js';
 import { parsePythonInteger } from './python-integer.js';
 
 const PAGE_SIZE = 20;
@@ -44,9 +45,7 @@ function buildPageUrl(request: Request, page: number): string {
   if (page > 1) query.set('page', String(page));
   query.sort();
   const text = query.toString().replaceAll('*', '%2A').replaceAll('%7E', '~');
-  const forwarded = String(request.headers['x-forwarded-proto'] ?? '').split(',')[0]?.trim();
-  const origin = `${forwarded === 'https' ? 'https' : 'http'}://${request.headers.host}`;
-  return origin + path + (text === '' ? '' : `?${text}`);
+  return buildOrigin(request) + path + (text === '' ? '' : `?${text}`);
 }
 
 /**

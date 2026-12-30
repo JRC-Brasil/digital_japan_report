@@ -17787,42 +17787,6 @@
       }
     },
     {
-      "name": "/api/wifi/1/ january = 1",
-      "request": "PATCH /api/wifi/1/",
-      "status": 200,
-      "headers": {
-        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
-        "content-type": "application/json",
-        "cross-origin-opener-policy": "same-origin",
-        "referrer-policy": "same-origin",
-        "vary": "Accept, origin",
-        "x-content-type-options": "nosniff",
-        "x-frame-options": "DENY"
-      },
-      "body": {
-        "id": 1,
-        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
-        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
-        "deleted_at": null,
-        "wifi_name": "W",
-        "protection": "WPA3",
-        "january": true,
-        "february": false,
-        "march": false,
-        "april": false,
-        "may": false,
-        "june": false,
-        "july": false,
-        "august": false,
-        "september": false,
-        "october": false,
-        "november": false,
-        "december": false,
-        "year": 2147483647,
-        "collaborator": 1
-      }
-    },
-    {
       "name": "/api/wifi/1/ january = 0.5",
       "request": "PATCH /api/wifi/1/",
       "status": 400,
@@ -19315,6 +19279,5264 @@
           "Pk inválido \"7\" - objeto não existe."
         ]
       }
+    },
+    {
+      "name": "/api/collaborators/?office=TI",
+      "request": "GET /api/collaborators/?office=TI",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 2,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "name": "Carlos Tanaka",
+            "domain_user": "carlos.tanaka",
+            "department": "TI",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-03-15",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "min@jrc.test"
+          },
+          {
+            "id": 5,
+            "name": "Pedro Nakamura",
+            "domain_user": "pedro.nakamura",
+            "department": "TI",
+            "status": false,
+            "fired": true,
+            "date_hired": "2018-11-05",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?office=%20TI%20",
+      "request": "GET /api/collaborators/?office=%20TI%20",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 2,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "name": "Carlos Tanaka",
+            "domain_user": "carlos.tanaka",
+            "department": "TI",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-03-15",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "min@jrc.test"
+          },
+          {
+            "id": 5,
+            "name": "Pedro Nakamura",
+            "domain_user": "pedro.nakamura",
+            "department": "TI",
+            "status": false,
+            "fired": true,
+            "date_hired": "2018-11-05",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?office=ti",
+      "request": "GET /api/collaborators/?office=ti",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 0,
+        "next": null,
+        "previous": null,
+        "results": []
+      }
+    },
+    {
+      "name": "/api/collaborators/?office=%00",
+      "request": "GET /api/collaborators/?office=%00",
+      "status": 400,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "office": [
+          "Caracteres nulos não são permitidos."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?office=",
+      "request": "GET /api/collaborators/?office=",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 5,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 4,
+            "name": "Ana Kobayashi",
+            "domain_user": "ana.kobayashi",
+            "department": "Vendas",
+            "status": true,
+            "fired": false,
+            "date_hired": "2022-07-20",
+            "has_server_access": false,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": false,
+            "email": "ana.kobayashi@jrc.com"
+          },
+          {
+            "id": 1,
+            "name": "Carlos Tanaka",
+            "domain_user": "carlos.tanaka",
+            "department": "TI",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-03-15",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "min@jrc.test"
+          },
+          {
+            "id": 3,
+            "name": "João Yamamoto",
+            "domain_user": "joao.yamamoto",
+            "department": "Producao",
+            "status": true,
+            "fired": false,
+            "date_hired": "2021-01-10",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": "joao.yamamoto@jrc.com"
+          },
+          {
+            "id": 2,
+            "name": "Maria Silva",
+            "domain_user": "maria.silva",
+            "department": "Administrativo",
+            "status": true,
+            "fired": false,
+            "date_hired": "2019-06-01",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "maria.silva@jrc.com"
+          },
+          {
+            "id": 5,
+            "name": "Pedro Nakamura",
+            "domain_user": "pedro.nakamura",
+            "department": "TI",
+            "status": false,
+            "fired": true,
+            "date_hired": "2018-11-05",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?office=TI&office=Vendas",
+      "request": "GET /api/collaborators/?office=TI&office=Vendas",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 4,
+            "name": "Ana Kobayashi",
+            "domain_user": "ana.kobayashi",
+            "department": "Vendas",
+            "status": true,
+            "fired": false,
+            "date_hired": "2022-07-20",
+            "has_server_access": false,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": false,
+            "email": "ana.kobayashi@jrc.com"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?admin_privilege=true",
+      "request": "GET /api/collaborators/?admin_privilege=true",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 2,
+            "name": "Maria Silva",
+            "domain_user": "maria.silva",
+            "department": "Administrativo",
+            "status": true,
+            "fired": false,
+            "date_hired": "2019-06-01",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "maria.silva@jrc.com"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?status=false",
+      "request": "GET /api/collaborators/?status=false",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 5,
+            "name": "Pedro Nakamura",
+            "domain_user": "pedro.nakamura",
+            "department": "TI",
+            "status": false,
+            "fired": true,
+            "date_hired": "2018-11-05",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?ordering=date_hired",
+      "request": "GET /api/collaborators/?ordering=date_hired",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 5,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 5,
+            "name": "Pedro Nakamura",
+            "domain_user": "pedro.nakamura",
+            "department": "TI",
+            "status": false,
+            "fired": true,
+            "date_hired": "2018-11-05",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": null
+          },
+          {
+            "id": 2,
+            "name": "Maria Silva",
+            "domain_user": "maria.silva",
+            "department": "Administrativo",
+            "status": true,
+            "fired": false,
+            "date_hired": "2019-06-01",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "maria.silva@jrc.com"
+          },
+          {
+            "id": 1,
+            "name": "Carlos Tanaka",
+            "domain_user": "carlos.tanaka",
+            "department": "TI",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-03-15",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "min@jrc.test"
+          },
+          {
+            "id": 3,
+            "name": "João Yamamoto",
+            "domain_user": "joao.yamamoto",
+            "department": "Producao",
+            "status": true,
+            "fired": false,
+            "date_hired": "2021-01-10",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": "joao.yamamoto@jrc.com"
+          },
+          {
+            "id": 4,
+            "name": "Ana Kobayashi",
+            "domain_user": "ana.kobayashi",
+            "department": "Vendas",
+            "status": true,
+            "fired": false,
+            "date_hired": "2022-07-20",
+            "has_server_access": false,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": false,
+            "email": "ana.kobayashi@jrc.com"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?ordering=-date_hired,full_name",
+      "request": "GET /api/collaborators/?ordering=-date_hired,full_name",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 5,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 4,
+            "name": "Ana Kobayashi",
+            "domain_user": "ana.kobayashi",
+            "department": "Vendas",
+            "status": true,
+            "fired": false,
+            "date_hired": "2022-07-20",
+            "has_server_access": false,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": false,
+            "email": "ana.kobayashi@jrc.com"
+          },
+          {
+            "id": 3,
+            "name": "João Yamamoto",
+            "domain_user": "joao.yamamoto",
+            "department": "Producao",
+            "status": true,
+            "fired": false,
+            "date_hired": "2021-01-10",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": "joao.yamamoto@jrc.com"
+          },
+          {
+            "id": 1,
+            "name": "Carlos Tanaka",
+            "domain_user": "carlos.tanaka",
+            "department": "TI",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-03-15",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "min@jrc.test"
+          },
+          {
+            "id": 2,
+            "name": "Maria Silva",
+            "domain_user": "maria.silva",
+            "department": "Administrativo",
+            "status": true,
+            "fired": false,
+            "date_hired": "2019-06-01",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "maria.silva@jrc.com"
+          },
+          {
+            "id": 5,
+            "name": "Pedro Nakamura",
+            "domain_user": "pedro.nakamura",
+            "department": "TI",
+            "status": false,
+            "fired": true,
+            "date_hired": "2018-11-05",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?ordering=id",
+      "request": "GET /api/collaborators/?ordering=id",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 5,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 4,
+            "name": "Ana Kobayashi",
+            "domain_user": "ana.kobayashi",
+            "department": "Vendas",
+            "status": true,
+            "fired": false,
+            "date_hired": "2022-07-20",
+            "has_server_access": false,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": false,
+            "email": "ana.kobayashi@jrc.com"
+          },
+          {
+            "id": 1,
+            "name": "Carlos Tanaka",
+            "domain_user": "carlos.tanaka",
+            "department": "TI",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-03-15",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "min@jrc.test"
+          },
+          {
+            "id": 3,
+            "name": "João Yamamoto",
+            "domain_user": "joao.yamamoto",
+            "department": "Producao",
+            "status": true,
+            "fired": false,
+            "date_hired": "2021-01-10",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": "joao.yamamoto@jrc.com"
+          },
+          {
+            "id": 2,
+            "name": "Maria Silva",
+            "domain_user": "maria.silva",
+            "department": "Administrativo",
+            "status": true,
+            "fired": false,
+            "date_hired": "2019-06-01",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "maria.silva@jrc.com"
+          },
+          {
+            "id": 5,
+            "name": "Pedro Nakamura",
+            "domain_user": "pedro.nakamura",
+            "department": "TI",
+            "status": false,
+            "fired": true,
+            "date_hired": "2018-11-05",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?search=TANAKA&fired=false",
+      "request": "GET /api/collaborators/?search=TANAKA&fired=false",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "name": "Carlos Tanaka",
+            "domain_user": "carlos.tanaka",
+            "department": "TI",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-03-15",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "min@jrc.test"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?search=maria.silva",
+      "request": "GET /api/collaborators/?search=maria.silva",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 2,
+            "name": "Maria Silva",
+            "domain_user": "maria.silva",
+            "department": "Administrativo",
+            "status": true,
+            "fired": false,
+            "date_hired": "2019-06-01",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "maria.silva@jrc.com"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/?search=Vendas",
+      "request": "GET /api/collaborators/?search=Vendas",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 0,
+        "next": null,
+        "previous": null,
+        "results": []
+      }
+    },
+    {
+      "name": "/api/collaborators/?page=2",
+      "request": "GET /api/collaborators/?page=2",
+      "status": 404,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Página inválida."
+      }
+    },
+    {
+      "name": "/api/machines/?type=notebook",
+      "request": "GET /api/machines/?type=notebook",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 3,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "hostname": "PC-TI-001",
+            "model": "Dell Latitude 5520",
+            "service_tag": "ABC1234",
+            "ip": "192.168.1.100",
+            "mac_address": "AA:BB:CC:DD:EE:01",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": true,
+            "collaborator_id": 1,
+            "collaborator_name": "Carlos Tanaka",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 3,
+            "hostname": "PC-PROD-001",
+            "model": "Lenovo ThinkPad T14",
+            "service_tag": "GHI9012",
+            "ip": "192.168.1.102",
+            "mac_address": "AA:BB:CC:DD:EE:03",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 3,
+            "collaborator_name": "João Yamamoto",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 6,
+            "hostname": "",
+            "model": "Oraculo M1",
+            "service_tag": "ORACULO1",
+            "ip": "10.99.0.1",
+            "mac_address": "0A:99:00:00:00:01",
+            "operational_system": "Windows 11",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "notebook"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?type=%00&sold_out=x",
+      "request": "GET /api/machines/?type=%00&sold_out=x",
+      "status": 400,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "type": [
+          "Caracteres nulos não são permitidos."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?type=desktop&crypto_disk=true",
+      "request": "GET /api/machines/?type=desktop&crypto_disk=true",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 4,
+            "hostname": "PC-VND-001",
+            "model": "Dell OptiPlex 7090",
+            "service_tag": "JKL3456",
+            "ip": "192.168.1.103",
+            "mac_address": "AA:BB:CC:DD:EE:04",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 4,
+            "collaborator_name": "Ana Kobayashi",
+            "machine_type": "desktop"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?sold_out=false",
+      "request": "GET /api/machines/?sold_out=false",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "hostname": "PC-TI-001",
+            "model": "Dell Latitude 5520",
+            "service_tag": "ABC1234",
+            "ip": "192.168.1.100",
+            "mac_address": "AA:BB:CC:DD:EE:01",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": true,
+            "collaborator_id": 1,
+            "collaborator_name": "Carlos Tanaka",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 4,
+            "hostname": "PC-VND-001",
+            "model": "Dell OptiPlex 7090",
+            "service_tag": "JKL3456",
+            "ip": "192.168.1.103",
+            "mac_address": "AA:BB:CC:DD:EE:04",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 4,
+            "collaborator_name": "Ana Kobayashi",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 5,
+            "hostname": "SRV-MAIN-001",
+            "model": "Dell PowerEdge R740",
+            "service_tag": "MNO7890",
+            "ip": "192.168.1.10",
+            "mac_address": "AA:BB:CC:DD:EE:05",
+            "operational_system": "Windows Server 2019",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "desktop"
+          },
+          {
+            "id": 2,
+            "hostname": "PC-ADM-001",
+            "model": "HP ProDesk 400 G7",
+            "service_tag": "DEF5678",
+            "ip": "192.168.1.101",
+            "mac_address": "AA:BB:CC:DD:EE:02",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": 2,
+            "collaborator_name": "Maria Silva",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 3,
+            "hostname": "PC-PROD-001",
+            "model": "Lenovo ThinkPad T14",
+            "service_tag": "GHI9012",
+            "ip": "192.168.1.102",
+            "mac_address": "AA:BB:CC:DD:EE:03",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 3,
+            "collaborator_name": "João Yamamoto",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 6,
+            "hostname": "",
+            "model": "Oraculo M1",
+            "service_tag": "ORACULO1",
+            "ip": "10.99.0.1",
+            "mac_address": "0A:99:00:00:00:01",
+            "operational_system": "Windows 11",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "notebook"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?quantity=1",
+      "request": "GET /api/machines/?quantity=1",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "hostname": "PC-TI-001",
+            "model": "Dell Latitude 5520",
+            "service_tag": "ABC1234",
+            "ip": "192.168.1.100",
+            "mac_address": "AA:BB:CC:DD:EE:01",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": true,
+            "collaborator_id": 1,
+            "collaborator_name": "Carlos Tanaka",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 4,
+            "hostname": "PC-VND-001",
+            "model": "Dell OptiPlex 7090",
+            "service_tag": "JKL3456",
+            "ip": "192.168.1.103",
+            "mac_address": "AA:BB:CC:DD:EE:04",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 4,
+            "collaborator_name": "Ana Kobayashi",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 5,
+            "hostname": "SRV-MAIN-001",
+            "model": "Dell PowerEdge R740",
+            "service_tag": "MNO7890",
+            "ip": "192.168.1.10",
+            "mac_address": "AA:BB:CC:DD:EE:05",
+            "operational_system": "Windows Server 2019",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "desktop"
+          },
+          {
+            "id": 2,
+            "hostname": "PC-ADM-001",
+            "model": "HP ProDesk 400 G7",
+            "service_tag": "DEF5678",
+            "ip": "192.168.1.101",
+            "mac_address": "AA:BB:CC:DD:EE:02",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": 2,
+            "collaborator_name": "Maria Silva",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 3,
+            "hostname": "PC-PROD-001",
+            "model": "Lenovo ThinkPad T14",
+            "service_tag": "GHI9012",
+            "ip": "192.168.1.102",
+            "mac_address": "AA:BB:CC:DD:EE:03",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 3,
+            "collaborator_name": "João Yamamoto",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 6,
+            "hostname": "",
+            "model": "Oraculo M1",
+            "service_tag": "ORACULO1",
+            "ip": "10.99.0.1",
+            "mac_address": "0A:99:00:00:00:01",
+            "operational_system": "Windows 11",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "notebook"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?ordering=-date_purchase",
+      "request": "GET /api/machines/?ordering=-date_purchase",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 6,
+            "hostname": "",
+            "model": "Oraculo M1",
+            "service_tag": "ORACULO1",
+            "ip": "10.99.0.1",
+            "mac_address": "0A:99:00:00:00:01",
+            "operational_system": "Windows 11",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "notebook"
+          },
+          {
+            "id": 3,
+            "hostname": "PC-PROD-001",
+            "model": "Lenovo ThinkPad T14",
+            "service_tag": "GHI9012",
+            "ip": "192.168.1.102",
+            "mac_address": "AA:BB:CC:DD:EE:03",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 3,
+            "collaborator_name": "João Yamamoto",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 1,
+            "hostname": "PC-TI-001",
+            "model": "Dell Latitude 5520",
+            "service_tag": "ABC1234",
+            "ip": "192.168.1.100",
+            "mac_address": "AA:BB:CC:DD:EE:01",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": true,
+            "collaborator_id": 1,
+            "collaborator_name": "Carlos Tanaka",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 2,
+            "hostname": "PC-ADM-001",
+            "model": "HP ProDesk 400 G7",
+            "service_tag": "DEF5678",
+            "ip": "192.168.1.101",
+            "mac_address": "AA:BB:CC:DD:EE:02",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": 2,
+            "collaborator_name": "Maria Silva",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 4,
+            "hostname": "PC-VND-001",
+            "model": "Dell OptiPlex 7090",
+            "service_tag": "JKL3456",
+            "ip": "192.168.1.103",
+            "mac_address": "AA:BB:CC:DD:EE:04",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 4,
+            "collaborator_name": "Ana Kobayashi",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 5,
+            "hostname": "SRV-MAIN-001",
+            "model": "Dell PowerEdge R740",
+            "service_tag": "MNO7890",
+            "ip": "192.168.1.10",
+            "mac_address": "AA:BB:CC:DD:EE:05",
+            "operational_system": "Windows Server 2019",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "desktop"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?ordering=type",
+      "request": "GET /api/machines/?ordering=type",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "hostname": "PC-TI-001",
+            "model": "Dell Latitude 5520",
+            "service_tag": "ABC1234",
+            "ip": "192.168.1.100",
+            "mac_address": "AA:BB:CC:DD:EE:01",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": true,
+            "collaborator_id": 1,
+            "collaborator_name": "Carlos Tanaka",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 4,
+            "hostname": "PC-VND-001",
+            "model": "Dell OptiPlex 7090",
+            "service_tag": "JKL3456",
+            "ip": "192.168.1.103",
+            "mac_address": "AA:BB:CC:DD:EE:04",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 4,
+            "collaborator_name": "Ana Kobayashi",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 5,
+            "hostname": "SRV-MAIN-001",
+            "model": "Dell PowerEdge R740",
+            "service_tag": "MNO7890",
+            "ip": "192.168.1.10",
+            "mac_address": "AA:BB:CC:DD:EE:05",
+            "operational_system": "Windows Server 2019",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "desktop"
+          },
+          {
+            "id": 2,
+            "hostname": "PC-ADM-001",
+            "model": "HP ProDesk 400 G7",
+            "service_tag": "DEF5678",
+            "ip": "192.168.1.101",
+            "mac_address": "AA:BB:CC:DD:EE:02",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": 2,
+            "collaborator_name": "Maria Silva",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 3,
+            "hostname": "PC-PROD-001",
+            "model": "Lenovo ThinkPad T14",
+            "service_tag": "GHI9012",
+            "ip": "192.168.1.102",
+            "mac_address": "AA:BB:CC:DD:EE:03",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 3,
+            "collaborator_name": "João Yamamoto",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 6,
+            "hostname": "",
+            "model": "Oraculo M1",
+            "service_tag": "ORACULO1",
+            "ip": "10.99.0.1",
+            "mac_address": "0A:99:00:00:00:01",
+            "operational_system": "Windows 11",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "notebook"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?ordering=-model",
+      "request": "GET /api/machines/?ordering=-model",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 6,
+            "hostname": "",
+            "model": "Oraculo M1",
+            "service_tag": "ORACULO1",
+            "ip": "10.99.0.1",
+            "mac_address": "0A:99:00:00:00:01",
+            "operational_system": "Windows 11",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "notebook"
+          },
+          {
+            "id": 3,
+            "hostname": "PC-PROD-001",
+            "model": "Lenovo ThinkPad T14",
+            "service_tag": "GHI9012",
+            "ip": "192.168.1.102",
+            "mac_address": "AA:BB:CC:DD:EE:03",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 3,
+            "collaborator_name": "João Yamamoto",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 2,
+            "hostname": "PC-ADM-001",
+            "model": "HP ProDesk 400 G7",
+            "service_tag": "DEF5678",
+            "ip": "192.168.1.101",
+            "mac_address": "AA:BB:CC:DD:EE:02",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": 2,
+            "collaborator_name": "Maria Silva",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 5,
+            "hostname": "SRV-MAIN-001",
+            "model": "Dell PowerEdge R740",
+            "service_tag": "MNO7890",
+            "ip": "192.168.1.10",
+            "mac_address": "AA:BB:CC:DD:EE:05",
+            "operational_system": "Windows Server 2019",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "desktop"
+          },
+          {
+            "id": 4,
+            "hostname": "PC-VND-001",
+            "model": "Dell OptiPlex 7090",
+            "service_tag": "JKL3456",
+            "ip": "192.168.1.103",
+            "mac_address": "AA:BB:CC:DD:EE:04",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 4,
+            "collaborator_name": "Ana Kobayashi",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 1,
+            "hostname": "PC-TI-001",
+            "model": "Dell Latitude 5520",
+            "service_tag": "ABC1234",
+            "ip": "192.168.1.100",
+            "mac_address": "AA:BB:CC:DD:EE:01",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": true,
+            "collaborator_id": 1,
+            "collaborator_name": "Carlos Tanaka",
+            "machine_type": "notebook"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?search=192.168.1.101",
+      "request": "GET /api/machines/?search=192.168.1.101",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 2,
+            "hostname": "PC-ADM-001",
+            "model": "HP ProDesk 400 G7",
+            "service_tag": "DEF5678",
+            "ip": "192.168.1.101",
+            "mac_address": "AA:BB:CC:DD:EE:02",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": 2,
+            "collaborator_name": "Maria Silva",
+            "machine_type": "desktop"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?search=pc-ti",
+      "request": "GET /api/machines/?search=pc-ti",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "hostname": "PC-TI-001",
+            "model": "Dell Latitude 5520",
+            "service_tag": "ABC1234",
+            "ip": "192.168.1.100",
+            "mac_address": "AA:BB:CC:DD:EE:01",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": true,
+            "collaborator_id": 1,
+            "collaborator_name": "Carlos Tanaka",
+            "machine_type": "notebook"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/?search=GHI9012",
+      "request": "GET /api/machines/?search=GHI9012",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 3,
+            "hostname": "PC-PROD-001",
+            "model": "Lenovo ThinkPad T14",
+            "service_tag": "GHI9012",
+            "ip": "192.168.1.102",
+            "mac_address": "AA:BB:CC:DD:EE:03",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 3,
+            "collaborator_name": "João Yamamoto",
+            "machine_type": "notebook"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/software/?type_licence=oem",
+      "request": "GET /api/software/?type_licence=oem",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 3,
+            "software_name": "Windows 11 Pro",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+            "license_type": "oem",
+            "quantity": 30,
+            "in_use": 28,
+            "expires_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/software/?type_licence=oem%09",
+      "request": "GET /api/software/?type_licence=oem%09",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 3,
+            "software_name": "Windows 11 Pro",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+            "license_type": "oem",
+            "quantity": 30,
+            "in_use": 28,
+            "expires_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/software/?departament=TI",
+      "request": "GET /api/software/?departament=TI",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 3,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 4,
+            "software_name": "Kaspersky Endpoint Security",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-KAS01",
+            "license_type": "subscription",
+            "quantity": 50,
+            "in_use": 48,
+            "expires_at": "2026-09-15"
+          },
+          {
+            "id": 3,
+            "software_name": "Windows 11 Pro",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+            "license_type": "oem",
+            "quantity": 30,
+            "in_use": 28,
+            "expires_at": null
+          },
+          {
+            "id": 6,
+            "software_name": null,
+            "license_key": "ORACULO-KEY",
+            "license_type": "perpetual",
+            "quantity": 0,
+            "in_use": 0,
+            "expires_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/software/?search=office%20365",
+      "request": "GET /api/software/?search=office%20365",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "software_name": "Microsoft Office 365",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-OFF01",
+            "license_type": "subscription",
+            "quantity": 50,
+            "in_use": 45,
+            "expires_at": "2026-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/software/?search=XXXXX-SAP",
+      "request": "GET /api/software/?search=XXXXX-SAP",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 5,
+            "software_name": "SAP Business One",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-SAP01",
+            "license_type": "perpetual",
+            "quantity": 10,
+            "in_use": 8,
+            "expires_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/software/?ordering=-software_name",
+      "request": "GET /api/software/?ordering=-software_name",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 6,
+            "software_name": null,
+            "license_key": "ORACULO-KEY",
+            "license_type": "perpetual",
+            "quantity": 0,
+            "in_use": 0,
+            "expires_at": null
+          },
+          {
+            "id": 3,
+            "software_name": "Windows 11 Pro",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+            "license_type": "oem",
+            "quantity": 30,
+            "in_use": 28,
+            "expires_at": null
+          },
+          {
+            "id": 5,
+            "software_name": "SAP Business One",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-SAP01",
+            "license_type": "perpetual",
+            "quantity": 10,
+            "in_use": 8,
+            "expires_at": null
+          },
+          {
+            "id": 1,
+            "software_name": "Microsoft Office 365",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-OFF01",
+            "license_type": "subscription",
+            "quantity": 50,
+            "in_use": 45,
+            "expires_at": "2026-12-31"
+          },
+          {
+            "id": 4,
+            "software_name": "Kaspersky Endpoint Security",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-KAS01",
+            "license_type": "subscription",
+            "quantity": 50,
+            "in_use": 48,
+            "expires_at": "2026-09-15"
+          },
+          {
+            "id": 2,
+            "software_name": "AutoCAD 2024",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-CAD01",
+            "license_type": "subscription",
+            "quantity": 5,
+            "in_use": 3,
+            "expires_at": "2026-06-30"
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/software/?ordering=key",
+      "request": "GET /api/software/?ordering=key",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 2,
+            "software_name": "AutoCAD 2024",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-CAD01",
+            "license_type": "subscription",
+            "quantity": 5,
+            "in_use": 3,
+            "expires_at": "2026-06-30"
+          },
+          {
+            "id": 4,
+            "software_name": "Kaspersky Endpoint Security",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-KAS01",
+            "license_type": "subscription",
+            "quantity": 50,
+            "in_use": 48,
+            "expires_at": "2026-09-15"
+          },
+          {
+            "id": 1,
+            "software_name": "Microsoft Office 365",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-OFF01",
+            "license_type": "subscription",
+            "quantity": 50,
+            "in_use": 45,
+            "expires_at": "2026-12-31"
+          },
+          {
+            "id": 5,
+            "software_name": "SAP Business One",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-SAP01",
+            "license_type": "perpetual",
+            "quantity": 10,
+            "in_use": 8,
+            "expires_at": null
+          },
+          {
+            "id": 3,
+            "software_name": "Windows 11 Pro",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+            "license_type": "oem",
+            "quantity": 30,
+            "in_use": 28,
+            "expires_at": null
+          },
+          {
+            "id": 6,
+            "software_name": null,
+            "license_key": "ORACULO-KEY",
+            "license_type": "perpetual",
+            "quantity": 0,
+            "in_use": 0,
+            "expires_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = null",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Este campo não pode ser nulo."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = true",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = 20240310",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"20240310\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-10",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024-W10\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-04",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024-W10-7\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-10",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024W107\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-10",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024-3-1\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-01",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024-3-1\\n\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-01",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \" 2024-03-10\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024-03-10 \"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024-02-30\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024-02-29T\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2024-03-10T00:00:00Z\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"0001-01-01\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "0001-01-01",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"9999-12-31\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "9999-12-31",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"0000-01-01\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"1582-10-10\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "1582-10-10",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2020-W53\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"2021-W53\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_hired = \"10/03/2024\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_hired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_fired = null",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_fired = \"\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_fired": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ date_fired = \"2024-03-10\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ full_name = \" João Yamamoto \"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "João Yamamoto",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ full_name = \"Maria Silva\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "full_name": [
+          "collaborator com este full name já existe."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ full_name = \"maria silva\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ full_name = null",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "full_name": [
+          "Este campo não pode ser nulo."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ full_name = \"\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "full_name": [
+          "Este campo não pode ser em branco."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ full_name = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "full_name": [
+          "Certifique-se de que este campo não tenha mais de 255 caracteres."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ full_name = \"a\\u0000\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "full_name": [
+          "Caracteres nulos não são permitidos."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ full_name = \"\\ud800\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "full_name": [
+          "Surrogate characters are not allowed: U+D800."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ emails = null",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "emails": [
+          "Este campo não pode ser nulo."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ emails = \"x\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "emails": {
+          "non_field_errors": [
+            "Necessário uma lista de itens, mas recebeu tipo \"str\"."
+          ]
+        }
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ emails = {}",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "emails": {
+          "non_field_errors": [
+            "Necessário uma lista de itens, mas recebeu tipo \"dict\"."
+          ]
+        }
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ emails = []",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ emails = [{}]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ emails = [{\"email\":\"\"}]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "emails": [
+          {
+            "email": [
+              "Este campo não pode ser em branco."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ emails = [null,1,{\"email\":\"a\"},{\"email\":\"a\",\"email_creation\":\"2024-03",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "emails": [
+          [
+            "Este campo não pode ser nulo."
+          ],
+          {
+            "non_field_errors": [
+              "Dado inválido. Necessário um dicionário mas recebeu int."
+            ]
+          },
+          {},
+          {},
+          {
+            "non_field_errors": [
+              "Dado inválido. Necessário um dicionário mas recebeu list."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = null",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "software_ids": [
+          "Este campo não pode ser nulo."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = {}",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "software_ids": [
+          "Necessário uma lista de itens, mas recebeu tipo \"dict\"."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = 5",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "software_ids": [
+          "Necessário uma lista de itens, mas recebeu tipo \"int\"."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = [null,\"1\",1.5,true,\"x\",{}]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "software_ids": {
+          "0": [
+            "Este campo não pode ser nulo."
+          ],
+          "2": [
+            "Um número inteiro válido é exigido."
+          ],
+          "3": [
+            "Um número inteiro válido é exigido."
+          ],
+          "4": [
+            "Um número inteiro válido é exigido."
+          ],
+          "5": [
+            "Um número inteiro válido é exigido."
+          ]
+        }
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = [\"9999999999999999999999999999999999999999999999999999999999",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "software_ids": {
+          "0": [
+            "Valor da string é muito grande."
+          ]
+        }
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = [9999]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/plain; charset=utf-8>"
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = [2,2]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/plain; charset=utf-8>"
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = [1,2]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = [2]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = [1,3]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ software_ids = []",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ machine_ids = \"x\"",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "machine_ids": [
+          "Necessário uma lista de itens, mas recebeu tipo \"str\"."
+        ]
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ machine_ids = [9999]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/plain; charset=utf-8>"
+    },
+    {
+      "name": "/api/collaborators/3/ machine_ids = [1,2]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ machine_ids = [2,1]",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/collaborators/3/ machine_ids = []",
+      "request": "PATCH /api/collaborators/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "emails": [
+          {
+            "id": 3,
+            "email": "joao.yamamoto@jrc.com",
+            "remark": "",
+            "email_creation": "2021-01-10T05:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "maria silva",
+        "domain_user": "joao.yamamoto",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2020-12-28",
+        "fired": false,
+        "date_fired": "2024-03-10",
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "Producao"
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = \"\"",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "collaborator_id": [
+          "Um número inteiro válido é exigido."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = true",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "collaborator_id": [
+          "Um número inteiro válido é exigido."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = 1.5",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "collaborator_id": [
+          "Um número inteiro válido é exigido."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = []",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "collaborator_id": [
+          "Um número inteiro válido é exigido."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = 9999",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "collaborator_id": [
+          "Colaborador nao encontrado."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = \"1\"",
+      "request": "PATCH /api/machines/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "PC-PROD-001",
+        "model": "Lenovo ThinkPad T14",
+        "type": "notebook",
+        "service_tag": "GHI9012",
+        "operacional_system": "Windows 11 Pro",
+        "ram_memory": "16GB",
+        "disk_memory": "1TB SSD",
+        "ip": "192.168.1.102",
+        "mac_address": "AA:BB:CC:DD:EE:03",
+        "administrator": "Carlos Tanaka",
+        "cod_jdb": "JDB003",
+        "date_purchase": "2023-03-10",
+        "quantity": 1,
+        "crypto_disk": true,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = 2",
+      "request": "PATCH /api/machines/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "PC-PROD-001",
+        "model": "Lenovo ThinkPad T14",
+        "type": "notebook",
+        "service_tag": "GHI9012",
+        "operacional_system": "Windows 11 Pro",
+        "ram_memory": "16GB",
+        "disk_memory": "1TB SSD",
+        "ip": "192.168.1.102",
+        "mac_address": "AA:BB:CC:DD:EE:03",
+        "administrator": "Carlos Tanaka",
+        "cod_jdb": "JDB003",
+        "date_purchase": "2023-03-10",
+        "quantity": 1,
+        "crypto_disk": true,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = null",
+      "request": "PATCH /api/machines/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "PC-PROD-001",
+        "model": "Lenovo ThinkPad T14",
+        "type": "notebook",
+        "service_tag": "GHI9012",
+        "operacional_system": "Windows 11 Pro",
+        "ram_memory": "16GB",
+        "disk_memory": "1TB SSD",
+        "ip": "192.168.1.102",
+        "mac_address": "AA:BB:CC:DD:EE:03",
+        "administrator": "Carlos Tanaka",
+        "cod_jdb": "JDB003",
+        "date_purchase": "2023-03-10",
+        "quantity": 1,
+        "crypto_disk": true,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "/api/machines/3/ collaborator_id = 3",
+      "request": "PATCH /api/machines/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "PC-PROD-001",
+        "model": "Lenovo ThinkPad T14",
+        "type": "notebook",
+        "service_tag": "GHI9012",
+        "operacional_system": "Windows 11 Pro",
+        "ram_memory": "16GB",
+        "disk_memory": "1TB SSD",
+        "ip": "192.168.1.102",
+        "mac_address": "AA:BB:CC:DD:EE:03",
+        "administrator": "Carlos Tanaka",
+        "cod_jdb": "JDB003",
+        "date_purchase": "2023-03-10",
+        "quantity": 1,
+        "crypto_disk": true,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "/api/machines/3/ hostname = null",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "hostname": [
+          "Este campo não pode ser nulo."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ hostname = \"\"",
+      "request": "PATCH /api/machines/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "",
+        "model": "Lenovo ThinkPad T14",
+        "type": "notebook",
+        "service_tag": "GHI9012",
+        "operacional_system": "Windows 11 Pro",
+        "ram_memory": "16GB",
+        "disk_memory": "1TB SSD",
+        "ip": "192.168.1.102",
+        "mac_address": "AA:BB:CC:DD:EE:03",
+        "administrator": "Carlos Tanaka",
+        "cod_jdb": "JDB003",
+        "date_purchase": "2023-03-10",
+        "quantity": 1,
+        "crypto_disk": true,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "/api/machines/3/ hostname = \"  novo  \"",
+      "request": "PATCH /api/machines/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "novo",
+        "model": "Lenovo ThinkPad T14",
+        "type": "notebook",
+        "service_tag": "GHI9012",
+        "operacional_system": "Windows 11 Pro",
+        "ram_memory": "16GB",
+        "disk_memory": "1TB SSD",
+        "ip": "192.168.1.102",
+        "mac_address": "AA:BB:CC:DD:EE:03",
+        "administrator": "Carlos Tanaka",
+        "cod_jdb": "JDB003",
+        "date_purchase": "2023-03-10",
+        "quantity": 1,
+        "crypto_disk": true,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "/api/machines/3/ mac_address = \"AA:BB:CC:DD:EE:01\"",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "mac_address": [
+          "machine com este mac address já existe."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ mac_address = \"xxxxxxxxxxxxxxxxxx\"",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "mac_address": [
+          "Certifique-se de que este campo não tenha mais de 17 caracteres."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ date_sold_out = \"2024-01-01T10:00\"",
+      "request": "PATCH /api/machines/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "date_sold_out": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/machines/3/ date_sold_out = \"2024-01-01\"",
+      "request": "PATCH /api/machines/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "novo",
+        "model": "Lenovo ThinkPad T14",
+        "type": "notebook",
+        "service_tag": "GHI9012",
+        "operacional_system": "Windows 11 Pro",
+        "ram_memory": "16GB",
+        "disk_memory": "1TB SSD",
+        "ip": "192.168.1.102",
+        "mac_address": "AA:BB:CC:DD:EE:03",
+        "administrator": "Carlos Tanaka",
+        "cod_jdb": "JDB003",
+        "date_purchase": "2023-03-10",
+        "quantity": 1,
+        "crypto_disk": true,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": "2024-01-01"
+      }
+    },
+    {
+      "name": "/api/machines/3/ date_sold_out = null",
+      "request": "PATCH /api/machines/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "novo",
+        "model": "Lenovo ThinkPad T14",
+        "type": "notebook",
+        "service_tag": "GHI9012",
+        "operacional_system": "Windows 11 Pro",
+        "ram_memory": "16GB",
+        "disk_memory": "1TB SSD",
+        "ip": "192.168.1.102",
+        "mac_address": "AA:BB:CC:DD:EE:03",
+        "administrator": "Carlos Tanaka",
+        "cod_jdb": "JDB003",
+        "date_purchase": "2023-03-10",
+        "quantity": 1,
+        "crypto_disk": true,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "/api/software/3/ software_name = \"\"",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "OEM pre-instalado",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ software_name = null",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": null,
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "OEM pre-instalado",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ software_name = \"  \"",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "OEM pre-instalado",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ software_name = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "request": "PATCH /api/software/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "software_name": [
+          "Certifique-se de que este campo não tenha mais de 255 caracteres."
+        ]
+      }
+    },
+    {
+      "name": "/api/software/3/ software_name = \"Windows 11 Pro\"",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Windows 11 Pro",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "OEM pre-instalado",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ observation = null",
+      "request": "PATCH /api/software/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "observation": [
+          "Este campo não pode ser nulo."
+        ]
+      }
+    },
+    {
+      "name": "/api/software/3/ observation = \"\"",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Windows 11 Pro",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ observation = \"  a\\n\"",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Windows 11 Pro",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "a",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ observation = \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Windows 11 Pro",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ on_use = null",
+      "request": "PATCH /api/software/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "on_use": [
+          "Este campo não pode ser nulo."
+        ]
+      }
+    },
+    {
+      "name": "/api/software/3/ on_use = -1",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Windows 11 Pro",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": -1,
+        "departament": "TI",
+        "observation": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ on_use = \"28\"",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Windows 11 Pro",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "/api/software/3/ on_use = 2147483648",
+      "request": "PATCH /api/software/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "on_use": [
+          "Certifique-se de que este valor seja inferior ou igual a 2147483647."
+        ]
+      }
+    },
+    {
+      "name": "/api/software/3/ expires_at = \"\"",
+      "request": "PATCH /api/software/3/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "expires_at": [
+          "Formato inválido para data. Use um dos formatos a seguir: YYYY-MM-DD."
+        ]
+      }
+    },
+    {
+      "name": "/api/software/3/ expires_at = \"2027-01-01\"",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Windows 11 Pro",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "expires_at": "2027-01-01"
+      }
+    },
+    {
+      "name": "/api/software/3/ expires_at = null",
+      "request": "PATCH /api/software/3/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 3,
+        "created_at": "dddd-dd-ddTdd:dd:dd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Windows 11 Pro",
+        "key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+        "quantity": 30,
+        "type_licence": "oem",
+        "quantity_purchase": 30,
+        "last_purchase_date": "2022-01-01",
+        "on_use": 28,
+        "departament": "TI",
+        "observation": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "expires_at": null
+      }
+    },
+    {
+      "name": "criação com todos os vínculos",
+      "request": "POST /api/collaborators/",
+      "status": 201,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 9,
+        "emails": [
+          {
+            "id": 10,
+            "email": "b@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null
+          },
+          {
+            "id": 11,
+            "email": "a@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "Principal Um",
+        "domain_user": "principal.um",
+        "status": false,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-10",
+        "fired": true,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "TI"
+      }
+    },
+    {
+      "name": "e-mails criados",
+      "request": "GET /api/collaborators/{collaborator}/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 9,
+        "emails": [
+          {
+            "id": 10,
+            "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "deleted_at": null,
+            "email": "b@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null,
+            "collaborator": 9
+          },
+          {
+            "id": 11,
+            "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "deleted_at": null,
+            "email": "a@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null,
+            "collaborator": 9
+          }
+        ],
+        "cellphones": [],
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "Principal Um",
+        "domain_user": "principal.um",
+        "status": false,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-10",
+        "fired": true,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "TI"
+      }
+    },
+    {
+      "name": "criação com vínculo repetido",
+      "request": "POST /api/collaborators/",
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/plain; charset=utf-8>"
+    },
+    {
+      "name": "criação desfeita não aparece",
+      "request": "GET /api/collaborators/?search=p2",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 0,
+        "next": null,
+        "previous": null,
+        "results": []
+      }
+    },
+    {
+      "name": "criação com e-mail inválido",
+      "request": "POST /api/collaborators/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "emails": [
+          {
+            "email": [
+              "Este campo é obrigatório."
+            ],
+            "email_creation": [
+              "Este campo é obrigatório."
+            ]
+          }
+        ],
+        "full_name": [
+          "collaborator com este full name já existe."
+        ],
+        "domain_user": [
+          "collaborator com este domain user já existe."
+        ]
+      }
+    },
+    {
+      "name": "PATCH desfaz desligamento",
+      "request": "PATCH /api/collaborators/{collaborator}/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 9,
+        "emails": [
+          {
+            "id": 10,
+            "email": "b@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null
+          },
+          {
+            "id": 11,
+            "email": "a@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "Principal Um",
+        "domain_user": "principal.um",
+        "status": false,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-10",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "TI"
+      }
+    },
+    {
+      "name": "PATCH reativa após desfazer",
+      "request": "PATCH /api/collaborators/{collaborator}/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 9,
+        "emails": [
+          {
+            "id": 10,
+            "email": "b@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null
+          },
+          {
+            "id": 11,
+            "email": "a@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null
+          }
+        ],
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "full_name": "Principal Um",
+        "domain_user": "principal.um",
+        "status": true,
+        "perm_acess_internet": false,
+        "date_hired": "2024-03-10",
+        "fired": false,
+        "date_fired": null,
+        "acess_wifi": false,
+        "admin_privilege": false,
+        "office": "TI"
+      }
+    },
+    {
+      "name": "máquina do colaborador",
+      "request": "POST /api/machines/",
+      "status": 201,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 7,
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "",
+        "model": "Principal M1",
+        "type": "notebook",
+        "service_tag": "PRINCIPAL1",
+        "operacional_system": "Windows 11",
+        "ram_memory": "16GB",
+        "disk_memory": "512GB",
+        "ip": "10.98.0.1",
+        "mac_address": "0A:98:00:00:00:01",
+        "administrator": "TI",
+        "cod_jdb": "JDB2",
+        "date_purchase": "2024-01-15",
+        "quantity": 1,
+        "crypto_disk": false,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "PATCH vazio mantém vínculo",
+      "request": "PATCH /api/machines/{machine}/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 7,
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "",
+        "model": "Principal M1",
+        "type": "notebook",
+        "service_tag": "PRINCIPAL1",
+        "operacional_system": "Windows 11",
+        "ram_memory": "16GB",
+        "disk_memory": "512GB",
+        "ip": "10.98.0.1",
+        "mac_address": "0A:98:00:00:00:01",
+        "administrator": "TI",
+        "cod_jdb": "JDB2",
+        "date_purchase": "2024-01-15",
+        "quantity": 1,
+        "crypto_disk": false,
+        "crypto_usb": false,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "máquina por PUT sem vínculo no corpo",
+      "request": "PUT /api/machines/{machine}/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 7,
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "",
+        "model": "Principal M1",
+        "type": "notebook",
+        "service_tag": "PRINCIPAL1",
+        "operacional_system": "Windows 11",
+        "ram_memory": "16GB",
+        "disk_memory": "512GB",
+        "ip": "10.98.0.1",
+        "mac_address": "0A:98:00:00:00:01",
+        "administrator": "TI",
+        "cod_jdb": "JDB2",
+        "date_purchase": "2024-01-15",
+        "quantity": 3,
+        "crypto_disk": false,
+        "crypto_usb": true,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "máquina por PUT incompleto",
+      "request": "PUT /api/machines/{machine}/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "type": [
+          "Este campo é obrigatório."
+        ],
+        "service_tag": [
+          "Este campo é obrigatório."
+        ],
+        "operacional_system": [
+          "Este campo é obrigatório."
+        ],
+        "ram_memory": [
+          "Este campo é obrigatório."
+        ],
+        "disk_memory": [
+          "Este campo é obrigatório."
+        ],
+        "ip": [
+          "Este campo é obrigatório."
+        ],
+        "mac_address": [
+          "Este campo é obrigatório."
+        ],
+        "administrator": [
+          "Este campo é obrigatório."
+        ],
+        "cod_jdb": [
+          "Este campo é obrigatório."
+        ],
+        "date_purchase": [
+          "Este campo é obrigatório."
+        ]
+      }
+    },
+    {
+      "name": "remoção do colaborador",
+      "request": "DELETE /api/collaborators/{collaborator}/",
+      "status": 204,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": null
+    },
+    {
+      "name": "máquina mostra colaborador removido",
+      "request": "GET /api/machines/{machine}/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 7,
+        "collaborator_id": 9,
+        "collaborator_name": "Principal Um",
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "hostname": "",
+        "model": "Principal M1",
+        "type": "notebook",
+        "service_tag": "PRINCIPAL1",
+        "operacional_system": "Windows 11",
+        "ram_memory": "16GB",
+        "disk_memory": "512GB",
+        "ip": "10.98.0.1",
+        "mac_address": "0A:98:00:00:00:01",
+        "administrator": "TI",
+        "cod_jdb": "JDB2",
+        "date_purchase": "2024-01-15",
+        "quantity": 3,
+        "crypto_disk": false,
+        "crypto_usb": true,
+        "crypto_memory_card": false,
+        "sold_out": false,
+        "date_sold_out": null
+      }
+    },
+    {
+      "name": "máquina recusa colaborador removido",
+      "request": "PATCH /api/machines/{machine}/",
+      "status": 400,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "collaborator_id": [
+          "Colaborador nao encontrado."
+        ]
+      }
+    },
+    {
+      "name": "e-mail de colaborador removido continua",
+      "request": "GET /api/emails/?search=b@x",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 1,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 10,
+            "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+            "deleted_at": null,
+            "email": "b@x",
+            "remark": "",
+            "email_creation": "2024-03-10T09:00:00-03:00",
+            "until": null,
+            "collaborator": 9
+          }
+        ]
+      }
+    },
+    {
+      "name": "remoção de máquina",
+      "request": "DELETE /api/machines/{machine}/",
+      "status": 204,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": null
+    },
+    {
+      "name": "máquina recriada após remoção",
+      "request": "POST /api/machines/",
+      "status": 500,
+      "headers": {
+        "content-type": "text/plain; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": "<text/plain; charset=utf-8>"
+    },
+    {
+      "name": "licença completa",
+      "request": "POST /api/software/",
+      "status": 201,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 7,
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Suite",
+        "key": "PRINCIPAL-KEY",
+        "quantity": 5,
+        "type_licence": "oem",
+        "quantity_purchase": 0,
+        "last_purchase_date": "2024-02-01",
+        "on_use": 2,
+        "departament": "TI",
+        "observation": "nota",
+        "expires_at": "2027-01-01"
+      }
+    },
+    {
+      "name": "licença por PUT mínimo",
+      "request": "PUT /api/software/{created}/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "id": 7,
+        "created_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "updated_at": "dddd-dd-ddTdd:dd:dd.dddddd-03:00",
+        "deleted_at": null,
+        "software_name": "Suite",
+        "key": "PRINCIPAL-KEY",
+        "quantity": 5,
+        "type_licence": "oem",
+        "quantity_purchase": 0,
+        "last_purchase_date": "2024-02-01",
+        "on_use": 2,
+        "departament": "TI",
+        "observation": "nota",
+        "expires_at": "2027-01-01"
+      }
+    },
+    {
+      "name": "licença removida",
+      "request": "DELETE /api/software/{created}/",
+      "status": 204,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": null
+    },
+    {
+      "name": "licença removida some",
+      "request": "GET /api/software/{created}/",
+      "status": 404,
+      "headers": {
+        "allow": "GET, PUT, PATCH, DELETE, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Não encontrado."
+      }
+    },
+    {
+      "name": "colaboradores no fim",
+      "request": "GET /api/collaborators/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 5,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 4,
+            "name": "Ana Kobayashi",
+            "domain_user": "ana.kobayashi",
+            "department": "Vendas",
+            "status": true,
+            "fired": false,
+            "date_hired": "2022-07-20",
+            "has_server_access": false,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": false,
+            "email": "ana.kobayashi@jrc.com"
+          },
+          {
+            "id": 1,
+            "name": "Carlos Tanaka",
+            "domain_user": "carlos.tanaka",
+            "department": "TI",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-03-15",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "min@jrc.test"
+          },
+          {
+            "id": 3,
+            "name": "maria silva",
+            "domain_user": "joao.yamamoto",
+            "department": "Producao",
+            "status": true,
+            "fired": false,
+            "date_hired": "2020-12-28",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": "joao.yamamoto@jrc.com"
+          },
+          {
+            "id": 2,
+            "name": "Maria Silva",
+            "domain_user": "maria.silva",
+            "department": "Administrativo",
+            "status": true,
+            "fired": false,
+            "date_hired": "2019-06-01",
+            "has_server_access": true,
+            "has_erp_access": true,
+            "has_internet_access": true,
+            "has_cellphone": true,
+            "email": "maria.silva@jrc.com"
+          },
+          {
+            "id": 5,
+            "name": "Pedro Nakamura",
+            "domain_user": "pedro.nakamura",
+            "department": "TI",
+            "status": false,
+            "fired": true,
+            "date_hired": "2018-11-05",
+            "has_server_access": false,
+            "has_erp_access": false,
+            "has_internet_access": false,
+            "has_cellphone": false,
+            "email": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "máquinas no fim",
+      "request": "GET /api/machines/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 1,
+            "hostname": "PC-TI-001",
+            "model": "Dell Latitude 5520",
+            "service_tag": "ABC1234",
+            "ip": "192.168.1.100",
+            "mac_address": "AA:BB:CC:DD:EE:01",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": true,
+            "collaborator_id": 1,
+            "collaborator_name": "Carlos Tanaka",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 4,
+            "hostname": "PC-VND-001",
+            "model": "Dell OptiPlex 7090",
+            "service_tag": "JKL3456",
+            "ip": "192.168.1.103",
+            "mac_address": "AA:BB:CC:DD:EE:04",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 4,
+            "collaborator_name": "Ana Kobayashi",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 5,
+            "hostname": "SRV-MAIN-001",
+            "model": "Dell PowerEdge R740",
+            "service_tag": "MNO7890",
+            "ip": "192.168.1.10",
+            "mac_address": "AA:BB:CC:DD:EE:05",
+            "operational_system": "Windows Server 2019",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "desktop"
+          },
+          {
+            "id": 2,
+            "hostname": "PC-ADM-001",
+            "model": "HP ProDesk 400 G7",
+            "service_tag": "DEF5678",
+            "ip": "192.168.1.101",
+            "mac_address": "AA:BB:CC:DD:EE:02",
+            "operational_system": "Windows 10 Pro",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": 2,
+            "collaborator_name": "Maria Silva",
+            "machine_type": "desktop"
+          },
+          {
+            "id": 3,
+            "hostname": "novo",
+            "model": "Lenovo ThinkPad T14",
+            "service_tag": "GHI9012",
+            "ip": "192.168.1.102",
+            "mac_address": "AA:BB:CC:DD:EE:03",
+            "operational_system": "Windows 11 Pro",
+            "encrypted": true,
+            "antivirus": false,
+            "collaborator_id": 3,
+            "collaborator_name": "maria silva",
+            "machine_type": "notebook"
+          },
+          {
+            "id": 6,
+            "hostname": "",
+            "model": "Oraculo M1",
+            "service_tag": "ORACULO1",
+            "ip": "10.99.0.1",
+            "mac_address": "0A:99:00:00:00:01",
+            "operational_system": "Windows 11",
+            "encrypted": false,
+            "antivirus": false,
+            "collaborator_id": null,
+            "collaborator_name": null,
+            "machine_type": "notebook"
+          }
+        ]
+      }
+    },
+    {
+      "name": "licenças no fim",
+      "request": "GET /api/software/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, POST, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "count": 6,
+        "next": null,
+        "previous": null,
+        "results": [
+          {
+            "id": 2,
+            "software_name": "AutoCAD 2024",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-CAD01",
+            "license_type": "subscription",
+            "quantity": 5,
+            "in_use": 3,
+            "expires_at": "2026-06-30"
+          },
+          {
+            "id": 4,
+            "software_name": "Kaspersky Endpoint Security",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-KAS01",
+            "license_type": "subscription",
+            "quantity": 50,
+            "in_use": 48,
+            "expires_at": "2026-09-15"
+          },
+          {
+            "id": 1,
+            "software_name": "Microsoft Office 365",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-OFF01",
+            "license_type": "subscription",
+            "quantity": 50,
+            "in_use": 45,
+            "expires_at": "2026-12-31"
+          },
+          {
+            "id": 5,
+            "software_name": "SAP Business One",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-SAP01",
+            "license_type": "perpetual",
+            "quantity": 10,
+            "in_use": 8,
+            "expires_at": null
+          },
+          {
+            "id": 3,
+            "software_name": "Windows 11 Pro",
+            "license_key": "XXXXX-XXXXX-XXXXX-XXXXX-WIN01",
+            "license_type": "oem",
+            "quantity": 30,
+            "in_use": 28,
+            "expires_at": null
+          },
+          {
+            "id": 6,
+            "software_name": null,
+            "license_key": "ORACULO-KEY",
+            "license_type": "perpetual",
+            "quantity": 0,
+            "in_use": 0,
+            "expires_at": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "raiz com format",
+      "request": "GET /api/?format=json",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "collaborators": "<base>/api/collaborators/?format=json",
+        "machines": "<base>/api/machines/?format=json",
+        "software": "<base>/api/software/?format=json",
+        "emails": "<base>/api/emails/?format=json",
+        "cellphones": "<base>/api/cellphones/?format=json",
+        "wifi": "<base>/api/wifi/?format=json",
+        "antivirus": "<base>/api/antivirus/?format=json",
+        "servers": "<base>/api/servers/?format=json",
+        "server-access": "<base>/api/server-access/?format=json",
+        "erp-access": "<base>/api/erp-access/?format=json",
+        "data-destroyed": "<base>/api/data-destroyed/?format=json",
+        "pen-drives": "<base>/api/pen-drives/?format=json"
+      }
+    },
+    {
+      "name": "raiz com format vazio",
+      "request": "GET /api/?format=",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "collaborators": "<base>/api/collaborators/?format=",
+        "machines": "<base>/api/machines/?format=",
+        "software": "<base>/api/software/?format=",
+        "emails": "<base>/api/emails/?format=",
+        "cellphones": "<base>/api/cellphones/?format=",
+        "wifi": "<base>/api/wifi/?format=",
+        "antivirus": "<base>/api/antivirus/?format=",
+        "servers": "<base>/api/servers/?format=",
+        "server-access": "<base>/api/server-access/?format=",
+        "erp-access": "<base>/api/erp-access/?format=",
+        "data-destroyed": "<base>/api/data-destroyed/?format=",
+        "pen-drives": "<base>/api/pen-drives/?format="
+      }
+    },
+    {
+      "name": "raiz com format inválido",
+      "request": "GET /api/?format=xml",
+      "status": 404,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Não encontrado."
+      }
+    },
+    {
+      "name": "raiz sem barra final",
+      "request": "GET /api",
+      "status": 301,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-opener-policy": "same-origin",
+        "location": "/api/",
+        "referrer-policy": "same-origin",
+        "vary": "origin",
+        "x-content-type-options": "nosniff"
+      },
+      "body": null
+    },
+    {
+      "name": "raiz por POST",
+      "request": "POST /api/",
+      "status": 405,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": {
+        "detail": "Método \"POST\" não é permitido."
+      }
+    },
+    {
+      "name": "raiz por HEAD",
+      "request": "HEAD /api/",
+      "status": 200,
+      "headers": {
+        "allow": "GET, HEAD, OPTIONS",
+        "content-type": "application/json",
+        "cross-origin-opener-policy": "same-origin",
+        "referrer-policy": "same-origin",
+        "vary": "Accept, origin",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "body": null
     }
   ],
   "persistence": {
