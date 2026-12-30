@@ -27,9 +27,9 @@
 - Spec 004 (sensores pytest + contract suite + docs + `graphify-out/`) commitada em `ddcd24e` na branch do ticket.
 - `develop` local limpa em `origin/develop` (`17341f1`); o commit da spec 004 vive apenas na branch `DJR-178_...`.
 - Ticket `DJR-178` criado no projeto `DJR` com descrição, sprint ativa (`Gerador de PDF`, id 33), 13 story points, `fixVersion 0.5.0` (id 10225), responsável `gabriel.povoa` e status `Em Progresso`.
-- Fatia 0 commitada em `7f837b7`, Fatia 1 em `861c6fa`, Fatia 2 em `700217e` e Fatia 3 em `f6e5604`. Fatia 4 implementada e validada, aguardando revisão e commit. Próximo passo: Fatia 5.
+- Fatia 0 commitada em `7f837b7`, Fatia 1 em `861c6fa`, Fatia 2 em `700217e`, Fatia 3 em `f6e5604` e Fatia 4 em `479cff2`. Fatia 5 implementada e validada, aguardando revisão e commit.
 - Baseline Django de 2026-12-29: `pytest -q` com 218 aprovados e 53 pulados (47 do contrato, que exigem `API_BASE_URL`, e 6 de busca em recursos sem `search_fields`); `contract_tests` com 47 aprovados e nenhum pulado contra o Django isolado.
-- `packages/backend-node`: lint, typecheck, 949 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
+- `packages/backend`: lint, typecheck, 953 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
 - Os 740 cenários do catálogo dão o mesmo resultado no Node e cobrem as 82 operações da API. Os 47 testes do `contract_tests` passam contra o Django e contra o Node, sem nenhum pulado.
 - Compatibilidade Django↔Node medida com os dois no mesmo banco: tokens, senhas, rotação e blacklist valem nos dois sentidos.
 
@@ -127,15 +127,16 @@
 - [x] Collaborator, Machine e Software completos (list/detail/write, transações, invariantes, unique ativos/soft-deleted, filtros, sem N+1, ano UTC, datas) e a raiz `GET /api/`.
 - [x] Testes Vitest portando `test_controllers.py`, `test_services.py`, `test_repositories.py`, `test_date_fields.py` e restante de `test_transversals.py`.
 - [x] Gate: `contract_tests` completo contra Django e Node, 0 failed/0 skipped; catálogo de borda igual.
-- [ ] Revisão do diff e commit.
+- [x] Revisão do diff e commit.
 
 ### Fatia 5 — Swap, infra, CI/CD e documentação
 
-- [ ] Mover `packages/backend-node` para `packages/backend`, preservar `contract_tests/` e fixtures, remover Django.
-- [ ] Dockerfiles dev/prod Node 22, entrypoint sem migrate, ajustar compose; validar ponta a ponta local.
-- [ ] CI com job Node + Postgres + schema.sql + Vitest + build + seed + contract pytest; CD sem `manage.py migrate`.
-- [ ] Regenerar e commitar `graphify-out/` do Node.
-- [ ] Criar ADR 0002, GLOSSARY e atualizar README, ROADMAP, docs/INFRA, docs/BACKEND; sincronizar Jira/KB (escrita no KB só com confirmação).
+- [x] Mover `packages/backend-node` para `packages/backend`, preservar `contract_tests/` e fixtures, remover Django.
+- [x] Dockerfiles dev/prod Node 22, entrypoint sem migrate, ajustar compose; validar ponta a ponta local.
+- [x] CI com job Node + Postgres + schema.sql + Vitest + build + seed + contract pytest; CD sem `manage.py migrate`.
+- [x] Regenerar `graphify-out/` do Node.
+- [x] Criar ADR 0002, GLOSSARY e atualizar README, ROADMAP, docs/INFRA, docs/BACKEND e os fatos do CLAUDE.md.
+- [ ] Sincronizar Jira/KB (escrita no KB só com confirmação).
 - [ ] Check final e commit.
 
 ## Quirks que não podem ser corrigidos (resumo)
@@ -152,7 +153,7 @@
 
 ## Correções ao plano detalhado (medidas no Django em 2026-12-29)
 
-O catálogo `packages/backend-node/test/fixtures/oracle-catalog.json` guarda 740 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
+O catálogo `packages/backend/test/fixtures/oracle-catalog.json` guarda 740 respostas reais. Onde ele diverge do plano, vale o catálogo (Q1, paridade estrita):
 
 1. **Ano do antivírus é UTC**, não `America/Sao_Paulo`: o serializer usa `timezone.now().year`, e `timezone.now()` é UTC. Só muda o resultado entre 21h e 24h de 31/dez.
 2. **Timestamps saem com `-03:00`**, não `Z`. A exceção é `POST /api/reports/<n>/generate/`, que devolve `last_generated` com `Z`.
@@ -211,10 +212,17 @@ O `onDelete` do Prisma ficou `NoAction`, como está no banco, e não `Restrict` 
 7. A raiz `/api/` repete o `?format=` recebido em cada endereço.
 8. O primeiro e-mail e o primeiro colaborador da máquina saem na ordem do banco, sem ordenação definida, nos dois backends.
 
-Para a Fatia 5:
+### Medido na Fatia 5
 
-- A transação (`PrismaUnitOfWork`) tem limite de 30 s, porque o padrão de 5 s do Prisma cortaria listas longas de vínculos.
-- O Prisma avisa que falta OpenSSL em `node:22-slim`; o Dockerfile precisa instalar o pacote.
+1. A ordem de texto muda com a `libc` do PostgreSQL: 12 cenários do catálogo falham em `postgres:16-alpine`, que é a imagem do staging, e passam em `postgres:16`. O CI passou a usar a imagem Debian.
+2. Recarga automática em pasta montada do Windows só funciona com `CHOKIDAR_USEPOLLING=true`.
+3. As primeiras conexões levaram 2 s só com o Node no Windows e `DB_HOST=localhost`. Em Docker, a requisição mais lenta do contrato levou menos de 0,3 s.
+4. A transação (`PrismaUnitOfWork`) tem limite de 30 s, porque o padrão de 5 s do Prisma cortaria listas longas de vínculos.
+
+### Antes do primeiro deploy
+
+- Conferir se o banco do staging tem a migração `core.0003` do Django ([passo a passo](../../infra/staging/README.md#troca-do-django-pelo-node)).
+- `/admin/` deixa de existir. Era a única tela dos nove cadastros dependentes e da administração de usuários.
 
 ## Oráculo Django isolado
 
@@ -224,7 +232,7 @@ Usa banco próprio, sem tocar no banco de desenvolvimento. Os contêineres `djr1
 docker start djr178-oracle-db djr178-oracle-api
 ```
 
-A captura exige banco recém-semeado. Para recriar, em `packages/backend-node`:
+A captura exige banco recém-semeado. Para recriar, em `packages/backend`:
 
 ```powershell
 docker stop djr178-oracle-api
@@ -246,29 +254,21 @@ $env:DB_NAME = "oracle"; $env:DB_USER = "oracle"; $env:DB_PASSWORD = "oracle"
 npm run test
 ```
 
-`test/integration/http/oracle-parity.test.ts` repete o catálogo contra o Node. Ao migrar uma rota, acrescente o prefixo dela em `MIGRATED`.
-
-Para a Fatia 5: a imagem `node:22-slim` não traz OpenSSL, e o Prisma avisa a cada início. O Dockerfile precisa instalar `openssl`.
+`test/integration/http/oracle-parity.test.ts` repete o catálogo contra o Node.
 
 ## Comandos de referência
 
 ```powershell
-# Baseline Django (Docker)
-docker compose up -d db backend
-docker compose exec backend pytest -q
-docker compose exec backend env API_BASE_URL=http://localhost:8000 pytest contract_tests -q
-
-# Node (em packages/backend-node)
+# em packages/backend
 npm ci
 npm run lint
 npm run typecheck
 npm run test
 npm run build
-npm run seed
-npm run start
 
-# Contract contra o Node
-docker compose exec backend env API_BASE_URL=http://host.docker.internal:8001 pytest contract_tests -q
+# contrato, com o backend no ar
+$env:API_BASE_URL = "http://localhost:8000"
+pytest contract_tests -q
 ```
 
 ## Critérios de pronto da missão

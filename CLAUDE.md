@@ -357,36 +357,36 @@ Para a lista completa de anti-patterns a evitar, ver secao [Anti-patterns (NAO F
 
 - [ANALISE.md](ANALISE.md) - Analise das 2 versoes originais (Node.js + Django), modelos, relatorios
 - [PLANO_IMPLEMENTACAO.md](PLANO_IMPLEMENTACAO.md) - 7 fases de implementacao, endpoints, checklists
-- [docs/BACKEND.md](docs/BACKEND.md) - Referencia profunda Django/DRF
+- [docs/BACKEND.md](docs/BACKEND.md) - Referencia do backend Node.js
 - [docs/FRONTEND.md](docs/FRONTEND.md) - Referencia profunda React SPA
 - [docs/INFRA.md](docs/INFRA.md) - Docker, deploy, troubleshooting
+- [docs/adr/](docs/adr/) - Decisoes de arquitetura
+- [GLOSSARY.md](GLOSSARY.md) - Termos do dominio
 
 ## Arquitetura
 
 ```
-React SPA (:8080)  <-->  Django REST API (:8000)  <-->  PostgreSQL (:5432)
+React SPA (:8080)  <-->  Node REST API (:8000)  <-->  PostgreSQL (:5432)
 ```
 
 **Backend em camadas:**
 
 ```
-Request → urls.py (Route) → Controller → Service → Repository → Model/DB
-                                |
-                           Serializer (validacao/formatacao)
+HTTP → infrastructure/http → application/services → application/ports ← infrastructure/persistence
+                                      ↓
+                                    domain
 ```
 
-| Camada | Arquivo | Responsabilidade |
-|--------|---------|-----------------|
-| Route | `urls.py` | Mapeamento URL → Controller |
-| Controller | `controllers.py` | HTTP request/response, permissoes, chama service |
-| Service | `services.py` | Logica de negocio, orquestracao entre repositories |
-| Repository | `repositories.py` | Acesso a dados (ORM), soft delete, queries |
-| Entity/Model | `models.py` | Definicao de campos, BaseModel |
-| Serializer | `serializers.py` | Validacao de input, formatacao de output |
+| Camada | Pasta em `packages/backend/src` | Responsabilidade |
+|--------|---------------------------------|-----------------|
+| Dominio | `domain/` | Definicao dos cadastros e regras puras |
+| Aplicacao | `application/` | Servicos, transacoes e portas (interfaces) |
+| HTTP | `infrastructure/http/` | Rotas, permissoes, validacao de input, formatacao de output |
+| Persistencia | `infrastructure/persistence/` | Acesso a dados com Prisma, soft delete, queries |
 
-- **Backend:** Django 4.2 + DRF + PostgreSQL
+- **Backend:** Node.js 22 + TypeScript + Express + Prisma + PostgreSQL (ver [docs/BACKEND.md](docs/BACKEND.md))
 - **Frontend:** React 18 + React Router + Axios + Tailwind CSS + shadcn/ui + React Query (ver [docs/FRONTEND.md](docs/FRONTEND.md))
-- **Auth:** JWT via djangorestframework-simplejwt
+- **Auth:** JWT via `jose`, compativel com os tokens e as senhas criados pelo Django
 - **Deploy:** Docker Compose (3 containers: db, backend, frontend)
 
 ## Frontend Stack
@@ -415,7 +415,7 @@ Request → urls.py (Route) → Controller → Service → Repository → Model/
 - **Opt-in, DESLIGADO por padrão.** Só liga em desenvolvimento E com `VITE_ENABLE_MSW=true`.
 - Os handlers guardam dados **apenas em memória** (somem ao recarregar); deixá-lo ligado por
   engano contra o backend real faz parecer que os dados não persistem no banco.
-- Usado para desenvolver a UI sem backend (simula a API Django).
+- Usado para desenvolver a UI sem backend (simula a API).
 - Handlers em `packages/frontend/src/mocks/handlers/`.
 - Bootstrap condicional em `main.tsx` (`import.meta.env.DEV && VITE_ENABLE_MSW === 'true'`) — zero impacto no build de produção.
 
@@ -439,12 +439,13 @@ relatorio_japao/
 └── packages/
     ├── backend/
     │   ├── Dockerfile
-    │   ├── requirements.txt
-    │   ├── manage.py
-    │   ├── config/          (settings, urls, wsgi, asgi)
-    │   ├── accounts/        (auth JWT: controllers, services)
-    │   ├── core/            (14 modelos + controllers/services/repositories)
-    │   └── reports/         (19 relatorios: controllers/services/repositories/exporters)
+    │   ├── package.json
+    │   ├── src/             (domain, application, infrastructure)
+    │   ├── prisma/          (schema do Prisma, gerado do banco)
+    │   ├── db/              (schema.sql para banco novo)
+    │   ├── fixtures/        (dados de exemplo)
+    │   ├── test/            (Vitest)
+    │   └── contract_tests/  (pytest, contrato HTTP)
     └── frontend/
         ├── vite.config.ts
         ├── package.json
@@ -468,11 +469,10 @@ docker-compose up --build
 
 # Backend (sem Docker)
 cd packages/backend
-python -m venv venv && source venv/bin/activate  # Linux/Mac
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
+npm ci
+npm run build
+npm run seed   # precisa das tabelas; em banco novo, aplique db/schema.sql antes
+npm run dev
 
 # Frontend (sem Docker)
 cd packages/frontend
@@ -480,14 +480,9 @@ npm install
 npm run dev
 
 # Testes
-cd packages/backend && pytest
+cd packages/backend && npm run lint && npm run typecheck && npm run test
+cd packages/backend && API_BASE_URL=http://localhost:8000 pytest contract_tests -q
 cd packages/frontend && npm run test
-
-# Banco
-python manage.py makemigrations
-python manage.py migrate
-python manage.py loaddata fixtures/sample_data.json
-python manage.py shell
 ```
 
 ## Convencoes

@@ -1,454 +1,126 @@
-# Backend - Django REST Framework
+# Backend - Node.js + TypeScript
 
-> Referencia profunda para trabalho no backend. Para visao geral, ver [../CLAUDE.md](../CLAUDE.md).
+> Referencia para trabalho no backend. Para visao geral, ver [../CLAUDE.md](../CLAUDE.md).
+> A API foi migrada do Django com paridade estrita do contrato HTTP. O motivo e as consequencias
+> estao no [ADR 0002](adr/0002-migracao-backend-node.md).
 
 ## Stack
 
 | Pacote | Versao | Uso |
 |--------|--------|-----|
-| Django | 4.2.7 | Framework web |
-| djangorestframework | 3.14.0 | API REST |
-| djangorestframework-simplejwt | 5.3.0 | Auth JWT |
-| django-cors-headers | 4.3.1 | CORS para SPA |
-| django-filter | 23.3 | Filtros na API |
-| psycopg2-binary | 2.9.9 | Driver PostgreSQL |
-| python-decouple | 3.8 | Variaveis de ambiente |
-| gunicorn | 21.2.0 | Server WSGI (producao) |
-| reportlab | 4.0.8 | Geracao de PDF |
-| openpyxl | 3.1.2 | Exportacao Excel |
-| pytest | - | Testes |
-| pytest-django | - | Testes Django |
+| Node.js | 22 LTS | Runtime |
+| TypeScript | 5.9 | Linguagem, em modo `strict` |
+| Express | 5.2 | HTTP |
+| Prisma | 6.19 | Acesso ao PostgreSQL (so cliente, sem migracoes) |
+| Zod | 4.6 | Validacao de entrada |
+| jose | 6.2 | JWT |
+| Pino | 10.4 | Log em JSON |
+| Vitest | 5.1 | Testes unitarios e de integracao |
+| pytest | 7.4 | So a suite `contract_tests/`, que fala HTTP puro |
 
-## Apps Django
+As versoes exatas estao em `packages/backend/package.json`.
 
-| App | Responsabilidade | Arquivos Principais |
-|-----|-----------------|---------------------|
-| `config` | Projeto Django (settings, urls, wsgi) | `settings.py`, `urls.py` |
-| `accounts` | Autenticacao JWT (login, register, refresh) | `models.py`, `serializers.py`, `controllers.py`, `services.py`, `urls.py` |
-| `core` | 14 modelos de negocio + CRUD completo | `models.py`, `serializers.py`, `controllers.py`, `services.py`, `repositories.py`, `urls.py`, `filters.py`, `admin.py` |
-| `reports` | 19 relatorios de compliance + exportacao | `serializers.py`, `controllers.py`, `services.py`, `repositories.py`, `urls.py`, `exporters.py` |
+## Estrutura
 
-## BaseModel (Soft Delete)
-
-```python
-from django.db import models
-from django.utils import timezone
-
-
-class SoftDeleteManager(models.Manager):
-    def get_queryset(self):
-        return super().get_queryset().filter(deleted_at__isnull=True)
-
-
-class BaseModel(models.Model):
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-    deleted_at = models.DateTimeField(null=True, blank=True)
-
-    objects = SoftDeleteManager()
-    all_objects = models.Manager()
-
-    class Meta:
-        abstract = True
-
-    def soft_delete(self):
-        self.deleted_at = timezone.now()
-        self.save(update_fields=['deleted_at'])
-
-    def restore(self):
-        self.deleted_at = None
-        self.save(update_fields=['deleted_at'])
+```text
+packages/backend/
+├── src/
+│   ├── index.ts            # abre a porta e encerra com SIGTERM
+│   ├── composition.ts      # liga as implementacoes aos servicos
+│   ├── config.ts           # le e valida as variaveis de ambiente
+│   ├── domain/             # regras e definicao dos cadastros, sem dependencias
+│   ├── application/        # servicos e portas (interfaces)
+│   ├── infrastructure/
+│   │   ├── http/           # rotas, validacao, formato das respostas
+│   │   │   └── drf/        # regras de formato herdadas do Django REST Framework
+│   │   ├── persistence/    # repositorios Prisma, transacoes, carga inicial
+│   │   ├── auth/           # hash de senha e assinatura JWT
+│   │   └── logging/
+│   └── scripts/seed.ts     # carga inicial de desenvolvimento
+├── prisma/schema.prisma    # gerado do banco existente
+├── db/schema.sql           # tabelas para banco novo (desenvolvimento, testes e CI)
+├── fixtures/               # dados de exemplo
+├── test/                   # Vitest: unit, integration, helpers, oracle
+└── contract_tests/         # pytest, caixa-preta
 ```
 
-## 14 Modelos
+## Camadas
 
-### 3 Entidades Principais
-
-| # | Modelo | Campos | Unique |
-|---|--------|--------|--------|
-| 1 | **Collaborator** | full_name, domain_user, status (Bool), perm_acess_internet (Bool), date_hired (Date), fired (Bool), date_fired (Date?), acess_wifi (Bool), admin_privilege (Bool), office | full_name, domain_user |
-| 2 | **Machine** | hostname (?), model, type, service_tag, operacional_system, ram_memory, disk_memory, ip, mac_address, administrator, cod_jdb, date_purchase (Date), quantity (Int), crypto_disk (Bool), crypto_usb (Bool), crypto_memory_card (Bool), sold_out (Bool), date_sold_out (Date?) | service_tag, ip, mac_address |
-| 3 | **Software** | software_name (?), key, quantity (Int), type_licence, quantity_purchase (Int), last_purchase_date (Date), on_use (Int), departament, observation (Text), expires_at (Date?) | - |
-
-### 9 Entidades Dependentes
-
-| # | Modelo | Campos | FK |
-|---|--------|--------|----|
-| 4 | **Email** | email, remark, email_creation (DateTime), until (DateTime?) | Collaborator |
-| 5 | **Cellphone** | model, operacional_system, phone_number, status (Bool), approved (Bool), have_password (Bool), first_sinc, device_id | Collaborator |
-| 6 | **Wifi** | wifi_name, protection, january..december (Bool x12), year (Int) | Collaborator |
-| 7 | **AntiVirus** | january_updated..december_updated (Bool x12), january_check..december_check (Bool x12), year (Int) | Machine |
-| 8 | **Server** | have_backup (Bool), backup_date (DateTime?) | Machine |
-| 9 | **ServerAccess** | level01..level06 (Bool x6) | Collaborator |
-| 10 | **ServerErpAccess** | purchase (Bool), sale (Bool), production_control (Bool), service (Bool) | Collaborator |
-| 11 | **DataDestroyed** | when_data_is_destroyed (DateTime), i_can_destroy_data (Bool) | Machine |
-| 12 | **PenDrive** | checked_date (DateTime), have_virus (Bool) | Collaborator |
-
-### 2 Tabelas de Juncao (N:N)
-
-| # | Modelo | FKs |
-|---|--------|-----|
-| 13 | **CollaboratorSoftware** | Collaborator, Software |
-| 14 | **CollaboratorMachine** | Collaborator, Machine |
-
-### Relacoes
-
-```
-Collaborator -1:N-> Email, Cellphone, Wifi, ServerAccess, ServerErpAccess, PenDrive
-Collaborator -N:N-> Software (via CollaboratorSoftware)
-Collaborator -N:N-> Machine (via CollaboratorMachine)
-Machine      -1:N-> AntiVirus, Server, DataDestroyed
+```text
+HTTP → infrastructure/http → application/services → application/ports ← infrastructure/persistence
+                                      ↓
+                                    domain
 ```
 
-## Mapeamento Frontend ↔ Model (Serializer Aliases)
-
-O frontend usa nomes diferentes dos campos do modelo. Serializers mapeiam via `source=`:
-
-### Collaborator
-
-| Campo frontend (snake_case) | Campo model | Serializer strategy |
-|-----------------------------|-------------|---------------------|
-| `name` | `full_name` | `CharField(source='full_name')` |
-| `department` | `office` | `CharField(source='office')` |
-| `has_internet_access` | `perm_acess_internet` | `BooleanField(source='perm_acess_internet')` |
-| `has_server_access` | — (relacao ServerAccess) | `SerializerMethodField()` |
-| `has_erp_access` | — (relacao ServerErpAccess) | `SerializerMethodField()` |
-| `has_cellphone` | — (relacao Cellphone) | `SerializerMethodField()` |
-| `email` | — (relacao Email) | `SerializerMethodField()` → primeiro email |
+| Camada | Responsabilidade | Nao pode importar |
+|--------|------------------|-------------------|
+| `domain` | Definicao dos cadastros e regras puras | qualquer outra camada, Express, Prisma, Zod |
+| `application` | Casos de uso, portas, transacoes | `infrastructure`, Express, Prisma |
+| `infrastructure` | HTTP, banco, senha, token e log | - |
 
-### Machine
-
-| Campo frontend | Campo model | Serializer strategy |
-|----------------|-------------|---------------------|
-| `hostname` | `hostname` | Direto (campo novo no model) |
-| `operational_system` | `operacional_system` | `CharField(source='operacional_system')` |
-| `encrypted` | — (derivado) | `SerializerMethodField()` → `crypto_disk OR crypto_usb OR crypto_memory_card` |
-| `antivirus` | — (relacao AntiVirus) | `SerializerMethodField()` → exists com year=current |
-| `collaborator_id` | — (via CollaboratorMachine) | `SerializerMethodField()` (List/Detail) |
-| `collaborator_name` | — (via CollaboratorMachine) | `SerializerMethodField()` (List/Detail) |
-| `machine_type` | `type` | `CharField(source='type')` |
+O ESLint bloqueia o import proibido (`eslint.config.js`).
 
-> **CRITICO N+1**: MachineController.get_queryset() DEVE usar `prefetch_related('collaborator_machines__collaborator', 'antivirus_records')`.
-
-> **Atribuicao de usuario (escrita)**: `MachineCreateSerializer` aceita `collaborator_id`
-> (write-only, opcional, nullable) para vincular **um unico** colaborador a maquina.
-> `MachineService.create/update` gerencia a relacao N:N `CollaboratorMachine` em uma
-> `@transaction.atomic`: no update, substitui o vinculo atual (soft-delete dos ativos +
-> restore-or-create do novo), tratando a relacao como 1:1 na tela. `collaborator_id: null`
-> remove o vinculo. Espelha o padrao de escrita N:N de `CollaboratorService`.
+## Cadastros
 
-### Software
+Cada cadastro e um objeto `EntityDefinition` (`domain/core/entity.ts`) com campos, filtros, busca e
+ordenacao. `EntityService`, `PrismaEntityRepository` e `infrastructure/http/entities/` atendem todos a
+partir dessa definicao.
 
-| Campo frontend | Campo model | Serializer strategy |
-|----------------|-------------|---------------------|
-| `license_key` | `key` | `CharField(source='key')` |
-| `license_type` | `type_licence` | `CharField(source='type_licence')` |
-| `in_use` | `on_use` | `IntegerField(source='on_use')` |
-| `expires_at` | `expires_at` | Direto (campo NOVO — distinto de `last_purchase_date`) |
+| Arquivo | Cadastros |
+|---------|-----------|
+| `domain/core/principals.ts` | `Collaborator`, `Machine`, `Software` |
+| `domain/core/dependents.ts` | `Email`, `Cellphone`, `Wifi`, `AntiVirus`, `Server`, `ServerAccess`, `ServerErpAccess`, `DataDestroyed`, `PenDrive` |
 
-> **Nota**: `expires_at` (data de expiracao da licenca) e `last_purchase_date` (data da ultima compra) sao campos semanticamente distintos. `expires_at` e null para licencas perpetual/OEM.
+As relacoes N:N `CollaboratorSoftware` e `CollaboratorMachine` nao tem rota propria: sao alteradas por
+`software_ids` e `machine_ids` do colaborador e por `collaborator_id` da maquina.
 
-## Padroes de Serializers
+### Soft delete
 
-### Base Serializer
+`DELETE` grava `deleted_at` e nao apaga a linha. Os repositorios filtram os removidos. O valor de um campo
+unico continua ocupado depois da remocao: recriar o registro com o mesmo valor devolve 500.
 
-```python
-class BaseSerializer(serializers.ModelSerializer):
-    class Meta:
-        fields = '__all__'
-        read_only_fields = ['id', 'created_at', 'updated_at', 'deleted_at']
-```
+### Nomes na API e no banco
 
-### Nested Serializer (leitura)
+A lista usa nomes diferentes dos da escrita. O detalhe e a resposta de escrita usam os nomes do banco:
 
-```python
-class CollaboratorDetailSerializer(BaseSerializer):
-    emails = EmailSerializer(many=True, read_only=True, source='email_set')
-    cellphones = CellphoneSerializer(many=True, read_only=True, source='cellphone_set')
-    software = SoftwareSerializer(many=True, read_only=True, source='collaboratorsoftware_set')
+| Cadastro | Campo na lista | Origem |
+|----------|-------------------|--------|
+| Collaborator | `name`, `department`, `has_internet_access` | `full_name`, `office`, `perm_acess_internet` |
+| Collaborator | `has_server_access`, `has_erp_access`, `has_cellphone`, `email` | existencia ou primeiro registro ativo da relacao |
+| Machine | `machine_type`, `operational_system` | `type`, `operacional_system` |
+| Machine | `encrypted` | `crypto_disk`, `crypto_usb` ou `crypto_memory_card` |
+| Machine | `antivirus` | existe registro de antivirus do ano corrente, em UTC |
+| Machine | `collaborator_id`, `collaborator_name` | vinculo ativo; tambem no detalhe |
+| Software | `license_key`, `license_type`, `in_use` | `key`, `type_licence`, `on_use` |
 
-    class Meta(BaseSerializer.Meta):
-        model = Collaborator
-```
+### Regras com mais de uma tabela
 
-### Nested Create (escrita)
+- `CollaboratorService` cria colaborador, e-mails e vinculos em uma transacao. Na alteracao, `emails` e
+  validado e ignorado; os vinculos so mudam quando a lista e enviada.
+- Colaborador com `fired` verdadeiro fica sempre com `status` falso.
+- `MachineService` trata o vinculo como 1:1: `collaborator_id` troca, `null` remove e campo ausente nao altera.
+- Vinculo removido e reativado em vez de duplicado.
 
-```python
-# Serializer apenas valida — logica de criacao fica no service
-class CollaboratorCreateSerializer(BaseSerializer):
-    emails = EmailSerializer(many=True, required=False)
+## Autenticacao
 
-    class Meta(BaseSerializer.Meta):
-        model = Collaborator
-```
+| Endpoint | Metodo | Acesso |
+|----------|--------|--------|
+| `/api/auth/login/` | POST | publico |
+| `/api/auth/refresh/` | POST | publico |
+| `/api/auth/logout/` | POST | publico |
+| `/api/auth/me/` | GET | autenticado |
+| `/api/auth/register/` | POST | `is_staff` |
 
-## Arquitetura em Camadas
+JWT HS256 assinado com `SECRET_KEY`: acesso de 30 minutos e refresh de 1 dia, com rotacao e blacklist nas
+tabelas `token_blacklist_*`. As senhas usam `pbkdf2_sha256`, no formato do Django. Tokens e senhas criados
+pelo Django continuam validos.
 
-```
-Request → urls.py (Route) → Controller → Service → Repository → Model/DB
-                                |
-                           Serializer (validacao/formatacao)
-```
+Nao ha tela de administracao de usuarios. Alterar `is_staff`, `is_active` ou senha exige acesso ao banco.
 
-| Camada | Arquivo | Responsabilidade |
-|--------|---------|-----------------|
-| Route | `urls.py` | Mapeamento URL → Controller |
-| Controller | `controllers.py` | HTTP request/response, permissoes, chama service |
-| Service | `services.py` | Logica de negocio, orquestracao entre repositories |
-| Repository | `repositories.py` | Acesso a dados (ORM), soft delete, queries |
-| Entity/Model | `models.py` | Definicao de campos, BaseModel |
-| Serializer | `serializers.py` | Validacao de input, formatacao de output |
+## Relatorios
 
-### BaseRepository
-
-```python
-# core/repositories.py
-from django.utils import timezone
-
-
-class BaseRepository:
-    model = None
-
-    def get_all(self):
-        return self.model.objects.all()
-
-    def get_by_id(self, pk):
-        return self.model.objects.get(pk=pk)
-
-    def create(self, **data):
-        return self.model.objects.create(**data)
-
-    def update(self, instance, **data):
-        for field, value in data.items():
-            setattr(instance, field, value)
-        instance.save(update_fields=list(data.keys()) + ['updated_at'])
-        return instance
-
-    def soft_delete(self, instance):
-        instance.soft_delete()
-
-    def filter(self, **kwargs):
-        return self.model.objects.filter(**kwargs)
-```
-
-### Repository Especifico
-
-```python
-class CollaboratorRepository(BaseRepository):
-    model = Collaborator
-
-    def get_active(self):
-        return self.model.objects.filter(status=True, fired=False)
-
-    def get_with_emails(self, pk):
-        return self.model.objects.prefetch_related('email_set').get(pk=pk)
-
-    def get_domain_users(self):
-        return self.model.objects.values('full_name', 'domain_user', 'status')
-```
-
-### BaseService
-
-```python
-# core/services.py
-
-class BaseService:
-    repository = None
-
-    def list(self):
-        return self.repository.get_all()
-
-    def get(self, pk):
-        return self.repository.get_by_id(pk)
-
-    def create(self, data):
-        return self.repository.create(**data)
-
-    def update(self, pk, data):
-        instance = self.repository.get_by_id(pk)
-        return self.repository.update(instance, **data)
-
-    def delete(self, pk):
-        instance = self.repository.get_by_id(pk)
-        self.repository.soft_delete(instance)
-```
-
-### Service com Logica de Negocio
-
-```python
-class CollaboratorService(BaseService):
-    repository = CollaboratorRepository()
-    email_repository = EmailRepository()
-
-    def create(self, data):
-        """Nested creation: Collaborator + Emails em uma transacao."""
-        emails_data = data.pop('emails', [])
-        collaborator = self.repository.create(**data)
-        for email_data in emails_data:
-            self.email_repository.create(collaborator=collaborator, **email_data)
-        return collaborator
-```
-
-### BaseController
-
-```python
-# core/controllers.py
-from rest_framework import viewsets
-from rest_framework.permissions import IsAuthenticated
-
-
-class BaseController(viewsets.ModelViewSet):
-    permission_classes = [IsAuthenticated]
-    service = None
-
-    def perform_create(self, serializer):
-        self.service.create(serializer.validated_data)
-
-    def perform_update(self, serializer):
-        self.service.update(self.get_object().pk, serializer.validated_data)
-
-    def perform_destroy(self, instance):
-        self.service.delete(instance.pk)
-```
-
-### Controller com Filtros
-
-```python
-class CollaboratorController(BaseController):
-    queryset = Collaborator.objects.all()
-    serializer_class = CollaboratorSerializer
-    service = CollaboratorService()
-    filterset_fields = ['status', 'fired', 'office', 'admin_privilege']
-    search_fields = ['full_name', 'domain_user']
-    ordering_fields = ['full_name', 'date_hired']
-    ordering = ['full_name']
-
-    def get_serializer_class(self):
-        if self.action == 'retrieve':
-            return CollaboratorDetailSerializer
-        if self.action in ['create', 'update', 'partial_update']:
-            return CollaboratorCreateSerializer
-        return CollaboratorSerializer
-```
-
-## Endpoints de Auth (app `accounts`)
-
-| Metodo | Rota | View | Descricao |
-|--------|------|------|-----------|
-| POST | `/api/auth/login/` | simplejwt `TokenObtainPairView` | Retorna {access, refresh} |
-| POST | `/api/auth/refresh/` | simplejwt `TokenRefreshView` | Retorna {access} |
-| POST | `/api/auth/register/` | Custom `RegisterView` (IsAdminUser) | Cria usuario (staff only) |
-| GET | `/api/auth/me/` | Custom `UserView` | Retorna dados do usuario |
-| POST | `/api/auth/logout/` | simplejwt `TokenBlacklistView` | Blacklist do refresh token (retorna 200) |
-
-## Dashboard Stats
-
-Endpoint agregado que alimenta o dashboard do frontend.
-
-**GET `/api/dashboard/stats/`** (IsAuthenticated)
-
-```python
-# Resposta esperada:
-{
-    "active_collaborators": 8,       # Collaborator(status=True, fired=False).count()
-    "total_collaborators": 10,       # Collaborator.objects.count()
-    "total_machines": 5,             # Machine.objects.count()
-    "total_software": 6,             # Software.objects.count()
-    "pending_reports": 16,           # Report(status='pending').count()
-    "total_reports": 19,             # Report.objects.count()
-    "machines_without_encryption": [  # Machine(crypto_disk=False, crypto_usb=False,
-        "PC-TI-001", "PC-ADM-003"   #   crypto_memory_card=False).values_list('hostname')
-    ]
-}
-```
-
-> **Nota**: `machines_without_encryption` retorna lista de `hostname` (alinhado com MSW mock do frontend).
-
-## 19 Relatorios
-
-### Padrao de Implementacao (Arquitetura em Camadas)
-
-```
-Request → urls.py → ReportController → ReportService → ReportRepository → Model/DB
-                          |                  |
-                     Serializer          Exporters (PDF/Excel)
-```
-
-#### ReportBaseRepository
-
-```python
-# reports/repositories.py
-
-class ReportBaseRepository:
-    """Queries otimizadas para cada relatorio."""
-    base_queryset = None
-
-    def get_data(self, year=None, month=None):
-        qs = self.base_queryset
-        if year:
-            qs = qs.filter(year=int(year))
-        if month:
-            qs = qs.filter(month=int(month))
-        return qs
-
-
-class Report08Repository(ReportBaseRepository):
-    """Lista de Contatos Internos."""
-    base_queryset = Collaborator.objects.prefetch_related('email_set', 'cellphone_set')
-```
-
-#### ReportBaseService
-
-```python
-# reports/services.py
-from .exporters import render_pdf, render_excel
-
-
-class ReportBaseService:
-    repository = None
-    serializer_class = None
-    report_title = ''
-    report_columns = []
-
-    def get_data(self, year=None, month=None):
-        return self.repository.get_data(year=year, month=month)
-
-    def export_pdf(self, queryset):
-        return render_pdf(queryset, self.report_title, self.report_columns)
-
-    def export_excel(self, queryset):
-        return render_excel(queryset, self.report_title, self.report_columns)
-```
-
-#### ReportBaseController
-
-```python
-# reports/controllers.py
-from rest_framework.views import APIView
-from rest_framework.permissions import IsAuthenticated
-from rest_framework.response import Response
-
-
-class ReportBaseController(APIView):
-    permission_classes = [IsAuthenticated]
-    service = None
-
-    def get(self, request, *args, **kwargs):
-        year = request.query_params.get('year')
-        month = request.query_params.get('month')
-        queryset = self.service.get_data(year=year, month=month)
-
-        format_type = request.query_params.get('format', 'json')
-        if format_type == 'pdf':
-            return self.service.export_pdf(queryset)
-        elif format_type == 'xlsx':
-            return self.service.export_excel(queryset)
-
-        serializer = self.service.serializer_class(queryset, many=True)
-        return Response(serializer.data)
-```
-
-### Tabela dos 19 Relatorios
+`GET /api/reports/` lista os relatorios e `POST /api/reports/<numero>/generate/` marca a geracao. A
+exportacao em PDF e XLSX ainda nao existe: `?format=pdf` devolve 404.
 
 | Rota | # | Nome | Query Principal |
 |------|---|------|-----------------|
@@ -473,193 +145,46 @@ class ReportBaseController(APIView):
 | `/api/reports/35/` | 35 | Backup de Servidores | Server + Machine (backup_date) |
 | `/api/reports/37/` | 37 | Usuarios de Dominio (detalhado) | Collaborator.domain_user |
 
-### Exportacao PDF/Excel (`exporters.py`)
+## Configuracao
 
-```python
-# reports/exporters.py
+| Variavel | Padrao com `DEBUG=True` | Com `DEBUG=False` |
+|----------|-------------------------|-------------------|
+| `DEBUG` | `True` | - |
+| `SECRET_KEY` | chave de desenvolvimento | obrigatoria |
+| `DB_USER`, `DB_PASSWORD` | `admin` | obrigatorias |
+| `DB_NAME`, `DB_HOST`, `DB_PORT` | `relatoriojapao`, `localhost`, `5432` | igual |
+| `ALLOWED_HOSTS` | `localhost,127.0.0.1,backend` | igual |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:8080` | igual |
+| `ACCESS_TOKEN_LIFETIME_MINUTES`, `REFRESH_TOKEN_LIFETIME_DAYS` | `30`, `1` | igual |
+| `PORT`, `LOG_LEVEL` | `8000`, `info` | igual |
 
-# PDF com ReportLab
-from reportlab.lib.pagesizes import A4, landscape
-from reportlab.platypus import SimpleDocTemplate, Table, TableStyle
+## Banco de dados
 
-def render_pdf(queryset, title, columns):
-    buffer = BytesIO()
-    doc = SimpleDocTemplate(buffer, pagesize=landscape(A4))
-    # ... montar tabela com dados
-    doc.build(elements)
-    return FileResponse(buffer, as_attachment=True, filename=f'{title}.pdf')
+O schema esta congelado no estado da ultima migracao do Django (`core.0003`). O backend nao cria nem altera
+tabelas, e `prisma migrate` nao deve ser usado. A forma de evoluir o schema sera decidida em outro ADR.
 
-# Excel com openpyxl
-from openpyxl import Workbook
+Em banco novo, as tabelas vem de `db/schema.sql`. O `docker-compose.yml` da raiz faz isso ao criar o volume.
 
-def render_excel(queryset, title, columns):
-    wb = Workbook()
-    ws = wb.active
-    ws.title = title
-    # ... preencher linhas
-    buffer = BytesIO()
-    wb.save(buffer)
-    return FileResponse(buffer, as_attachment=True, filename=f'{title}.xlsx')
-```
+`npm run seed` carrega `fixtures/sample_data.json` se as tabelas estiverem vazias e cria o usuario de
+desenvolvimento se ele faltar. Com `DEBUG=False`, o comando recusa rodar.
 
-## Configuracao settings.py
-
-### Database
-
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DB_NAME', default='relatoriojapao'),
-        'USER': config('DB_USER', default='admin'),
-        'PASSWORD': config('DB_PASSWORD', default='admin'),
-        'HOST': config('DB_HOST', default='localhost'),
-        'PORT': config('DB_PORT', default='5432'),
-    }
-}
-```
-
-### CORS
-
-```python
-INSTALLED_APPS = [
-    # ...
-    'corsheaders',
-]
-
-MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',  # DEVE ser antes de CommonMiddleware
-    # ...
-]
-
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost:3000',
-]
-```
-
-### DRF
-
-```python
-REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': [
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-    ],
-    'DEFAULT_PERMISSION_CLASSES': [
-        'rest_framework.permissions.IsAuthenticated',
-    ],
-    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
-    'PAGE_SIZE': 20,
-    'DEFAULT_FILTER_BACKENDS': [
-        'django_filters.rest_framework.DjangoFilterBackend',
-        'rest_framework.filters.SearchFilter',
-        'rest_framework.filters.OrderingFilter',
-    ],
-}
-```
-
-### JWT
-
-```python
-from datetime import timedelta
-
-SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=30),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
-    'ROTATE_REFRESH_TOKENS': True,        # OBRIGATORIO: cada refresh gera novo token
-    'BLACKLIST_AFTER_ROTATION': True,      # OBRIGATORIO: invalida refresh antigo (default e False!)
-}
-# ATENCAO: BLACKLIST_AFTER_ROTATION default do simplejwt e False.
-# Sem essa config, refresh tokens antigos continuam validos apos rotation.
-# Requer 'rest_framework_simplejwt.token_blacklist' em INSTALLED_APPS.
-```
-
-## Testes Backend
-
-Testes sao organizados por camada (repository, service, controller) em cada app.
+## Testes
 
 ```bash
-# Rodar todos os testes
-cd packages/backend && pytest
+cd packages/backend
+npm run lint
+npm run typecheck
+npm run test               # unitarios e integracao; precisa do PostgreSQL
+npm run test:unit          # sem banco
 
-# Testes por camada
-pytest core/tests/test_repositories.py
-pytest core/tests/test_services.py
-pytest core/tests/test_controllers.py
-pytest reports/tests/
-
-# Com cobertura
-pytest --cov=. --cov-report=html
+# contrato, com o backend no ar e o banco semeado
+pip install pytest==7.4.3
+API_BASE_URL=http://localhost:8000 pytest contract_tests -q
 ```
 
-### Teste de Repository
-
-```python
-# core/tests/test_repositories.py
-import pytest
-from core.repositories import CollaboratorRepository
-
-repo = CollaboratorRepository()
-
-@pytest.mark.django_db
-def test_create_collaborator():
-    collab = repo.create(
-        full_name='Test User', domain_user='test.user',
-        status=True, date_hired=timezone.now(),
-    )
-    assert collab.pk is not None
-
-@pytest.mark.django_db
-def test_soft_delete(collaborator):
-    repo.soft_delete(collaborator)
-    collaborator.refresh_from_db()
-    assert collaborator.deleted_at is not None
-    assert repo.get_all().count() == 0
-```
-
-### Teste de Service
-
-```python
-# core/tests/test_services.py
-import pytest
-from core.services import CollaboratorService
-
-service = CollaboratorService()
-
-@pytest.mark.django_db
-def test_create_with_emails():
-    data = {
-        'full_name': 'Test User', 'domain_user': 'test.user',
-        'status': True, 'date_hired': timezone.now(),
-        'emails': [{'email': 'test@jrc.com', 'remark': '', 'email_creation': timezone.now()}],
-    }
-    collab = service.create(data)
-    assert collab.email_set.count() == 1
-```
-
-### Teste de Controller (integracao)
-
-```python
-# core/tests/test_controllers.py
-import pytest
-from rest_framework.test import APIClient
-
-@pytest.fixture
-def api_client():
-    user = User.objects.create_user(username='test', password='test123')
-    client = APIClient()
-    client.force_authenticate(user=user)
-    return client
-
-@pytest.mark.django_db
-def test_list_collaborators(api_client, collaborator):
-    response = api_client.get('/api/collaborators/')
-    assert response.status_code == 200
-    assert len(response.data['results']) == 1
-
-@pytest.mark.django_db
-def test_soft_delete_via_api(api_client, collaborator):
-    response = api_client.delete(f'/api/collaborators/{collaborator.id}/')
-    assert response.status_code == 204
-    collaborator.refresh_from_db()
-    assert collaborator.deleted_at is not None
-```
+- A integracao recria o banco `<DB_NAME>_test` a cada execucao. O banco de `DB_NAME` nao e alterado.
+- `test/integration/http/oracle-parity.test.ts` repete 740 respostas gravadas do Django
+  (`test/fixtures/oracle-catalog.json`) e exige o mesmo resultado. O arquivo nao pode mais ser recapturado
+  sem o backend Django, que esta no historico do Git.
+- A ordem de texto depende da `libc` do PostgreSQL. Use a imagem Debian (`postgres:16`), e nao a Alpine,
+  para rodar os testes.

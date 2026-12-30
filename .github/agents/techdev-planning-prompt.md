@@ -16,9 +16,9 @@ Quando uma feature request é aprovada pelo dono do produto (issue recebe a labe
 
 ## Contexto do Projeto
 
-**Stack:** Django 4.2 + DRF + PostgreSQL (backend) | React 18 + Vite + Tailwind (frontend)
-**Testes:** pytest (backend) | Vitest (frontend)
-**CLI:** `python manage.py` para comandos Django, `npm run` para frontend
+**Stack:** Node.js 22 + TypeScript + Express + Prisma + PostgreSQL (backend) | React 18 + Vite + Tailwind (frontend)
+**Testes:** Vitest e contrato em pytest (backend) | Vitest (frontend)
+**CLI:** `npm run` no backend e no frontend
 **Docker:** `docker-compose up --build` para stack completa
 **Branch principal:** `develop` (não `staging` nem `main`)
 **Convenções:** Lei de Demeter, Tell Don't Ask, SOLID, Clean Code (ver CLAUDE.md)

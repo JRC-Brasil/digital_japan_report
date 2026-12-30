@@ -9,6 +9,8 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      # So roda quando o volume e criado: cria as tabelas em banco novo.
+      - ./packages/backend/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
@@ -20,7 +22,8 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - ./packages/backend:/app
+      # So src/: node_modules vem da imagem. Mudou dependencia, rode com --build.
+      - ./packages/backend/src:/app/src
     depends_on:
       db:
         condition: service_healthy
@@ -39,7 +42,7 @@ services:
       - backend
     environment:
       - VITE_API_URL=http://localhost:8000/api
-      # MSW desligado: o frontend fala com o backend real (Django + PostgreSQL).
+      # MSW desligado: o frontend fala com o backend real (Node + PostgreSQL).
       # Para usar os mocks em memoria, mude para "true" (apenas desenvolvimento).
       - VITE_ENABLE_MSW=false
 

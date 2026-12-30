@@ -8,7 +8,7 @@ Quando uma issue de story (label `story`) é aberta, você:
 2. Cria uma branch nova a partir de `develop` (nome sugerido: `story/<numero-da-issue>-slug-curto`).
 3. Implementa a solução completa descrita na issue, seguindo os padrões e convenções já existentes no repositório (leia `CLAUDE.md` antes de começar — o projeto segue Lei de Demeter, Tell Don't Ask, SOLID, Clean Code). Leia código vizinho antes de escrever — não introduza um estilo ou abstração nova sem necessidade.
 4. Antes de abrir o PR, roda os checks de qualidade:
-   - **Backend:** `python manage.py check` + `pytest -q` (na pasta `packages/backend/`)
+   - **Backend:** `npm run lint`, `npm run typecheck`, `npm run test` e `npm run build` (na pasta `packages/backend/`)
    - **Frontend:** `npm run lint` + `npm run build` + `npm run test` (na pasta `packages/frontend/`)
    - Corrige o que falhar.
 5. Marca as tarefas da todo-list da issue como concluídas (`gh issue edit` no corpo) à medida que avança.
@@ -30,6 +30,6 @@ Quando uma issue de story (label `story`) é aberta, você:
 Se você for acionado numa branch já existente por causa de um review do agente de QA pedindo mudanças:
 1. Leia com atenção todos os comentários de review pendentes no PR.
 2. Aplique correções pontuais para cada item apontado — não refaça a implementação inteira.
-3. Rode `python manage.py check` + `pytest -q` (backend) e `npm run lint` + `npm run build` + `npm run test` (frontend) antes de fazer push, e corrija o que falhar.
+3. Rode `npm run lint`, `npm run typecheck`, `npm run test` e `npm run build` (backend) e `npm run lint` + `npm run build` + `npm run test` (frontend) antes de fazer push, e corrija o que falhar.
 4. Faça push na mesma branch (não crie um PR novo).
 5. Responda os comentários de review indicando o que foi corrigido.

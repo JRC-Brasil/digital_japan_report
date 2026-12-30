@@ -191,7 +191,7 @@ O pipeline agentic é **independente** do CI de qualidade:
 
 | Workflow | Papel | Independente? |
 |----------|-------|---------------|
-| `ci.yml` | Gate de qualidade — `manage.py check` + `pytest` (backend), lint + build + testes (frontend). Roda em PRs para `develop`/`staging`/`main` e em push direto para `main` | Sim — roda com ou sem os agentes |
+| `ci.yml` | Gate de qualidade — lint, typecheck, testes, build e contrato HTTP (backend), lint + build + testes (frontend). Roda em PRs para `develop`/`staging`/`main` e em push direto para `main` | Sim — roda com ou sem os agentes |
 | `cd-staging.yml` | Deploy para `djr.jrcbrasil.net` via runner self-hosted, usando `ci.yml` como gate | Sim |
 | `po-*`, `techdev-*`, `qa-review` | Pipeline agentic | Sim |
 
@@ -200,7 +200,7 @@ aderência aos critérios de aceite. **CI verde é necessário, mas não suficie
 QA é explícita em não aprovar apenas porque o CI passou.
 
 O agente de implementação também roda os mesmos checks localmente antes de abrir o PR
-(`python manage.py check`, `pytest -q`, `npm run lint`, `npm run build`, `npm run test`),
+(`npm run lint`, `npm run build`, `npm run test` e, no backend, `npm run typecheck`),
 então o CI funciona como confirmação independente, não como primeira descoberta.
 
 ---

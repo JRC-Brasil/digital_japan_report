@@ -1,21 +1,9 @@
-# Contexto de build enxuto — backend Django.
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-venv/
-.venv/
-env/
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-staticfiles/
-*.sqlite3
-db.sqlite3
+# Contexto de build enxuto do backend Node.
+node_modules/
+dist/
+test/
+contract_tests/
+graphify-out/
 .env
 .env.*
-.git/
-.gitignore
 *.md

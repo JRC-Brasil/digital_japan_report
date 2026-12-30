@@ -12,8 +12,8 @@ atras do **nginx-proxy + acme-companion** compartilhado (TLS Let's Encrypt autom
 
 ## Pipeline
 
-- **CI** (`.github/workflows/ci.yml`): PR para `develop`/`staging`/`main` e push para `main` — lint, build e testes (backend pytest + frontend vitest).
-- **CD** (`.github/workflows/cd-staging.yml`): push para `staging` (na pratica, o merge do PR `develop -> staging`) — gate (CI) -> build/push GHCR -> deploy no runner self-hosted (migracao one-off, smoke, rollback).
+- **CI** (`.github/workflows/ci.yml`): PR para `develop`/`staging`/`main` e push para `main` — lint, build e testes (Vitest e contrato HTTP no backend, Vitest no frontend).
+- **CD** (`.github/workflows/cd-staging.yml`): push para `staging` (na pratica, o merge do PR `develop -> staging`) — gate (CI) -> build/push GHCR -> deploy no runner self-hosted (smoke, rollback).
 
 ## Pre-requisitos (uma vez)
 
@@ -34,7 +34,7 @@ cat > .env <<'EOF'
 IMAGE_TAG=latest
 NGINX_PROXY_NETWORK=nginx-proxy_default
 POSTGRES_DJR_PASSWORD=<senha-do-banco>
-DJANGO_SECRET_KEY=<secret-key-django>
+DJANGO_SECRET_KEY=<secret-key>   # nome mantido da epoca do Django
 RUNNER_ACCESS_TOKEN=<PAT>
 EOF
 chmod 600 .env
@@ -51,11 +51,20 @@ gh api repos/JRC-Brasil/digital_service_report/actions/runners --jq '.runners[]|
 ```bash
 cd /opt/jrc/relatorio_japao/infra/staging
 
-# Seed inicial (rodar UMA vez apos o 1o deploy): admin + fixtures
-docker compose --env-file .env run --rm -e VIRTUAL_HOST= -e LETSENCRYPT_HOST= backend \
-  sh -c "python manage.py loaddata fixtures/sample_data.json --ignorenonexistent; \
-         python manage.py createsuperuser --noinput --username admin --email it@jrcbrasil.com || true"
-# (defina DJANGO_SUPERUSER_PASSWORD no ambiente do comando para a senha do admin)
+# Banco novo (so se o volume djr-pgdata for recriado): criar as tabelas
+docker compose --env-file .env exec -T postgres-djr psql -U relatorio_japao -d relatorio_japao \
+  < ../../packages/backend/db/schema.sql
+
+# Banco novo: primeiro usuario administrador (os demais, por POST /api/auth/register/)
+read -rs ADMIN_PASSWORD && export ADMIN_PASSWORD
+HASH=$(docker compose --env-file .env exec -T -e ADMIN_PASSWORD backend node -e "
+  import('/app/dist/infrastructure/auth/django-password-hasher.js')
+    .then(({ DjangoPasswordHasher }) => new DjangoPasswordHasher().hash(process.env.ADMIN_PASSWORD))
+    .then(console.log)")
+docker compose --env-file .env exec -T postgres-djr psql -U relatorio_japao -d relatorio_japao -v hash="$HASH" <<'SQL'
+INSERT INTO auth_user (username, email, password, first_name, last_name, is_active, is_staff, is_superuser, date_joined)
+VALUES ('admin', '', :'hash', '', '', true, true, true, now());
+SQL
 
 # Logs / estado
 docker compose --env-file .env ps
@@ -65,6 +74,15 @@ docker logs --tail 50 jrc-staging-djr-backend
 export IMAGE_TAG=sha-<sha7-anterior>
 docker compose --env-file .env pull backend frontend && docker compose --env-file .env up -d backend frontend
 ```
+
+## Troca do Django pelo Node
+
+- O CD nao roda mais `migrate`. Antes do primeiro deploy do Node, o banco precisa ter todas as migracoes do
+  Django: `SELECT name FROM django_migrations WHERE app = 'core' ORDER BY id DESC LIMIT 1` deve devolver
+  `0003_alter_collaborator_date_fired_and_more`.
+- Tokens e senhas existentes continuam validos, porque a chave e as tabelas sao as mesmas.
+- O rollback automatico para a imagem Django funciona: o schema nao muda.
+- `/admin/` deixa de existir.
 
 ## Migracao para JRC-Brasil (feita)
 

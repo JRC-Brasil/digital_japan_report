@@ -145,18 +145,6 @@ jobs:
       - name: Pull das imagens
         run: docker compose -f "$COMPOSE" --env-file infra/staging/.env pull backend frontend postgres-djr
 
-      - name: Migrar banco (one-off)
-        run: |
-          docker compose -f "$COMPOSE" --env-file infra/staging/.env run --rm \
-            -e VIRTUAL_HOST= -e LETSENCRYPT_HOST= \
-            backend python manage.py migrate --noinput
-
-      - name: Limpar orfaos de one-off (cicd §34)
-        run: |
-          docker ps -aq \
-            --filter "label=com.docker.compose.project=jrc-staging-djr" \
-            --filter "label=com.docker.compose.oneoff=True" | xargs -r docker rm -f
-
       - name: Subir stack (escopado — sem runner)
         run: docker compose -f "$COMPOSE" --env-file infra/staging/.env up -d backend frontend postgres-djr
 

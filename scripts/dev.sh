@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runner de desenvolvimento do projeto Relatorio JRC Brasil.
 #
-# Sobe o stack completo via Docker Compose (db PostgreSQL + backend Django + frontend React/Vite)
+# Sobe o stack completo via Docker Compose (db PostgreSQL + backend Node + frontend React/Vite)
 # com um unico comando, espera cada servico ficar pronto e mostra as URLs de acesso.
 #
 # Uso:
@@ -104,7 +104,7 @@ usage() {
   cat <<'EOF'
 Runner de desenvolvimento do projeto Relatorio JRC Brasil.
 
-Sobe o stack completo via Docker Compose (db PostgreSQL + backend Django + frontend React/Vite)
+Sobe o stack completo via Docker Compose (db PostgreSQL + backend Node + frontend React/Vite)
 com um unico comando, espera cada servico ficar pronto e mostra as URLs de acesso.
 
 Uso:
@@ -129,13 +129,12 @@ do_up() {
   # shellcheck disable=SC2086
   compose up $build -d
   wait_for_db
-  wait_for_http "http://localhost:8000/api/" "Backend Django"
+  wait_for_http "http://localhost:8000/api/" "Backend Node"
   wait_for_http "http://localhost:8080/"     "Frontend React"
   echo
   ok "Stack no ar:"
   printf "    Frontend : %s\n" "http://localhost:8080"
   printf "    Backend  : %s\n" "http://localhost:8000/api/"
-  printf "    Admin    : %s\n" "http://localhost:8000/admin/"
   echo
   log "Seguindo os logs (Ctrl+C apenas desanexa; o stack continua rodando). Para parar: scripts/dev.sh --down"
   exec compose logs -f --tail=20

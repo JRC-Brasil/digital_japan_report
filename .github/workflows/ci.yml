@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   backend:
-    name: Backend (Django) — check + pytest
+    name: Backend (Node) — lint + typecheck + test + build + contrato
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -32,7 +32,9 @@ jobs:
       DB_PORT: "5432"
     services:
       postgres:
-        image: postgres:16-alpine
+        # Debian, e nao Alpine: a ordem de texto depende da libc, e o catalogo do
+        # Django foi gravado com a ordem da glibc.
+        image: postgres:16
         env:
           POSTGRES_USER: relatorio_japao
           POSTGRES_PASSWORD: relatorio_japao
@@ -46,17 +48,43 @@ jobs:
           --health-retries 5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: packages/backend/package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: packages/backend/requirements.txt
       - name: Instalar dependencias
-        run: pip install -r requirements.txt
-      - name: Django system check
-        run: python manage.py check
-      - name: Testes (pytest)
-        run: pytest -q
+        run: npm ci
+      - name: Build (Prisma + tsc)
+        run: npm run build
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Testes (Vitest)
+        run: npm run test
+      - name: Criar as tabelas
+        run: npx prisma db execute --file db/schema.sql --schema prisma/schema.prisma
+        env:
+          DATABASE_URL: postgresql://relatorio_japao:relatorio_japao@localhost:5432/relatorio_japao
+      - name: Carga inicial
+        run: npm run seed
+        env:
+          DEBUG: "True"
+      # Os testes de contrato sao pulados sem API_BASE_URL, entao o passo falha se algum for pulado.
+      - name: Contrato HTTP (pytest)
+        env:
+          API_BASE_URL: http://localhost:8000
+        run: |
+          pip install pytest==7.4.3
+          node dist/index.js > server.log 2>&1 &
+          curl -fsS --retry 30 --retry-delay 1 --retry-connrefused "$API_BASE_URL/healthz/"
+          pytest contract_tests -q -rs > contract.log || { cat contract.log server.log; exit 1; }
+          cat contract.log
+          if grep -q skipped contract.log; then echo "::error::teste de contrato pulado"; exit 1; fi
 
   frontend:
     name: Frontend (React/Vite) — lint + build + test

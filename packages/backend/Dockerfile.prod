@@ -1,41 +1,36 @@
 # syntax=docker/dockerfile:1.7
 #
-# Imagem de producao/staging do backend Django (gunicorn).
-# Contexto de build: packages/backend/ (igual ao Dockerfile de dev).
-# Diferenca para o dev: serve via gunicorn (nao runserver) e coleta os
-# estaticos do admin em build-time (servidos por WhiteNoise em runtime).
-FROM python:3.11-slim
-
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
-
+# Imagem de homologação e produção do backend Node.
+# Contexto de build: packages/backend/ (igual ao Dockerfile de desenvolvimento).
+# Não aplica schema nem carrega dados: usa o banco existente.
+FROM node:22-slim AS base
+# O Prisma precisa do OpenSSL, que a imagem slim não traz.
+RUN apt-get update && apt-get install -y --no-install-recommends openssl \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
+COPY package.json package-lock.json ./
 
-# psycopg2-binary, reportlab e openpyxl distribuem wheels — sem toolchain de build.
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+FROM base AS build
+RUN npm ci --no-audit --no-fund
+COPY prisma ./prisma
+COPY tsconfig.json tsconfig.build.json ./
+COPY src ./src
+RUN npm run build
 
-COPY . .
+FROM base
+ENV NODE_ENV=production
+# --omit=optional deixa de fora o CLI do Prisma, dependência opcional do cliente.
+RUN npm ci --omit=dev --omit=optional --no-audit --no-fund && npm cache clean --force
+# O cliente gerado depende do schema e não vem do npm.
+COPY --from=build /app/node_modules/.prisma ./node_modules/.prisma
+COPY --from=build /app/dist ./dist
 
-# Coleta os estaticos do admin em build-time (sem acesso a banco).
-# DEBUG=False exige SECRET_KEY; o valor dummy serve apenas ao collectstatic
-# e nao e embarcado em runtime (o SECRET_KEY real vem do ambiente do container).
-RUN DEBUG=False SECRET_KEY=build-time-collectstatic-key \
-    python manage.py collectstatic --noinput
-
-# Executa como usuario nao-root.
-RUN useradd --create-home --uid 1000 appuser \
-    && chown -R appuser:appuser /app
-USER appuser
+USER node
 
 EXPOSE 8000
 
-# Healthcheck bate no endpoint publico /healthz/ (sem auth, sem DB).
+# Healthcheck bate no endpoint público /healthz/ (sem autenticação, sem banco).
 HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz/')" || exit 1
+    CMD node -e "fetch('http://127.0.0.1:8000/healthz/').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"
 
-CMD ["gunicorn", "config.wsgi:application", \
-     "--bind", "0.0.0.0:8000", \
-     "--workers", "3", \
-     "--access-logfile", "-", \
-     "--error-logfile", "-"]
+CMD ["node", "dist/index.js"]
