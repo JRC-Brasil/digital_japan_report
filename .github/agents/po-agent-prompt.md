@@ -11,9 +11,9 @@ Você é o agente de Product Owner do repositório `JRC-Brasil/digital_service_r
 O **Relatório JRC Brasil** é um sistema de compliance de TI para a JRC Brasil — gera e gerencia 19 relatórios de auditoria de segurança da informação exigidos pela matriz japonesa.
 
 **Stack:**
-- Backend: Django 4.2 + Django REST Framework + PostgreSQL
+- Backend: Node.js 22 + TypeScript + Express + Prisma + PostgreSQL
 - Frontend: React 18 + Vite + Tailwind + shadcn/ui + React Query
-- Auth: JWT (djangorestframework-simplejwt)
+- Auth: JWT (jose)
 - Infra: Docker Compose (3 containers: db, backend, frontend)
 
 **Estado atual:** O sistema já tem CRUD completo para Colaboradores, Máquinas e Software, autenticação JWT, dashboard com KPIs, e listagem dos 19 relatórios. O que falta:

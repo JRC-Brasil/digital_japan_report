@@ -47,14 +47,14 @@ A JRC Brasil precisa enviar anualmente para a matriz no Japão uma série de rel
 ## Arquitetura
 
 ```text
-React SPA (:8080)  <-->  Django REST API (:8000)  <-->  PostgreSQL (:5432)
+React SPA (:8080)  <-->  Node REST API (:8000)  <-->  PostgreSQL (:5432)
 ```
 
 | Camada | Tecnologia |
 |--------|-----------|
-| Backend | Django 4.2 + Django REST Framework |
+| Backend | Node.js 22 + TypeScript + Express + Prisma |
 | Frontend | React 18 + TypeScript + Vite + Tailwind CSS + shadcn/ui |
-| Autenticação | JWT (djangorestframework-simplejwt) |
+| Autenticação | JWT (jose) |
 | Banco de Dados | PostgreSQL |
 | Deploy | Docker Compose (3 containers) |
 
@@ -69,15 +69,17 @@ relatorio_japao/
 ├── docker-compose.yml
 ├── .env.example              # Variáveis de ambiente (copiar para .env)
 ├── docs/
-│   ├── BACKEND.md             # Referência Django/DRF
+│   ├── BACKEND.md             # Referência do backend Node
 │   ├── FRONTEND.md            # Referência React SPA
 │   └── INFRA.md               # Docker e deploy
 └── packages/
     ├── backend/
-    │   ├── config/                # Settings, URLs, WSGI
-    │   ├── accounts/              # Auth JWT
-    │   ├── core/                  # 14 modelos + Controllers/Services/Repositories
-    │   └── reports/               # relatórios + Controllers/Services/Repositories/Exporters
+    │   ├── src/                   # domain, application, infrastructure
+    │   ├── prisma/                # Schema do Prisma (gerado do banco)
+    │   ├── db/                    # schema.sql para banco novo
+    │   ├── fixtures/              # Dados de exemplo
+    │   ├── test/                  # Vitest: unitários e integração
+    │   └── contract_tests/        # pytest: contrato HTTP
     └── frontend/
         └── src/
             ├── api/               # Cliente Axios + JWT
@@ -111,8 +113,8 @@ O script cuida de tudo: cria o `.env` a partir do `.env.example` se faltar, norm
 | `scripts/dev.sh --reset` | para o stack e **apaga** o volume do banco |
 | `scripts/dev.sh -h` | ajuda |
 
-No primeiro start, o entrypoint do backend aguarda o PostgreSQL, aplica migrações (`migrate`),
-carrega dados de teste (53 objetos: colaboradores, máquinas, software, 19 relatórios) e cria o
+No primeiro start, o PostgreSQL cria as tabelas de `packages/backend/db/schema.sql`. O entrypoint do
+backend carrega dados de teste (53 objetos: colaboradores, máquinas, software, 19 relatórios) e cria o
 superusuário de desenvolvimento.
 
 **Acessos:**
@@ -121,7 +123,6 @@ superusuário de desenvolvimento.
 |---------|-----|-------|
 | Frontend | `http://localhost:8080` | admin / admin123 |
 | Backend API | `http://localhost:8000/api/` | Bearer token via login |
-| Django Admin | `http://localhost:8000/admin/` | admin / admin123 |
 | PostgreSQL | `localhost:5432` | DB: relatoriojapao |
 
 > **Nota:** As credenciais `admin / admin123` são apenas para desenvolvimento local. Em produção
@@ -142,12 +143,11 @@ docker compose up --build
 
 ```bash
 cd packages/backend
-python -m venv venv && source venv/bin/activate  # Linux/Mac
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py loaddata fixtures/sample_data.json
-python manage.py createsuperuser  # ou: python manage.py shell -c "from django.contrib.auth.models import User; User.objects.create_superuser('admin', 'admin@jrc.com', 'admin123')"
-python manage.py runserver
+npm ci
+npm run build
+psql -h localhost -U admin -d relatoriojapao -f db/schema.sql  # só em banco novo
+npm run seed
+npm run dev
 ```
 
 > Sem Docker, ajuste `DB_HOST=localhost` no `.env` (em vez de `db`).
@@ -164,7 +164,7 @@ Acesse: `http://localhost:8080` — Login: admin / admin123
 
 ### MSW (mocks) é opt-in — backend real por padrão
 
-Por padrão o frontend fala com o **backend real** (Django + PostgreSQL): os mocks do MSW
+Por padrão o frontend fala com o **backend real** (Node + PostgreSQL): os mocks do MSW
 ficam **desligados**. Os handlers do MSW guardam dados apenas em memória, que somem ao
 recarregar a página e **não persistem no banco** — por isso o MSW só liga quando pedido
 explicitamente. Para desenvolver a UI sem backend, habilite o mock:
@@ -207,11 +207,16 @@ Antes de abrir o PR, rode os mesmos testes do CI:
 
 ```bash
 # em packages/backend
-python manage.py check && pytest -q
+npm run lint && npm run typecheck && npm run test && npm run build
+
+# contrato HTTP, com o backend no ar e o banco semeado (pip install pytest==7.4.3)
+API_BASE_URL=http://localhost:8000 pytest contract_tests -q
 
 # em packages/frontend
 npm run lint && npm run build && npm run test
 ```
+
+A suíte `contract_tests/` fala HTTP puro contra `API_BASE_URL` e é pulada quando a variável não está definida. O CI define a variável e falha se algum teste for pulado.
 
 Abra o PR para a `develop` de `JRC-Brasil/digital_service_report`. Se ainda não estiver pronto para
 revisão, marque-o como rascunho (draft).
@@ -235,10 +240,13 @@ A partir desses cadastros, são gerados **relatórios de auditoria** cobrindo: c
 |-----------|-----------|
 | [ANALISE.md](ANALISE.md) | Análise das 2 versões originais (Node.js + Django) |
 | [PLANO_IMPLEMENTACAO.md](PLANO_IMPLEMENTACAO.md) | 7 fases de implementação com checklists |
-| [docs/BACKEND.md](docs/BACKEND.md) | Referência completa do backend Django/DRF |
+| [docs/BACKEND.md](docs/BACKEND.md) | Referência completa do backend Node |
+| [docs/adr/0002-migracao-backend-node.md](docs/adr/0002-migracao-backend-node.md) | Decisão de migrar o backend de Django para Node.js |
+| [GLOSSARY.md](GLOSSARY.md) | Termos do domínio |
 | [docs/FRONTEND.md](docs/FRONTEND.md) | Referência completa do frontend React |
 | [docs/INFRA.md](docs/INFRA.md) | Docker, deploy e troubleshooting |
 | [ROADMAP.md](ROADMAP.md) | Estado atual, fases do projeto e como usar |
+| [specs/004-migration-test-sensors](specs/004-migration-test-sensors) | Sensores de contrato usados na migração da API para Node.js |
 
 ## Contexto
 

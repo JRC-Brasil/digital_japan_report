@@ -22,4 +22,4 @@ Em ambos os casos, **remova as duas labels `qa:ready` e `qa:changes-requested` p
 3. Verifique se cada critério de aceite foi atendido.
 4. Verifique riscos óbvios de segurança (injeção, segredos expostos, validação de entrada) e tratamento de erro ausente em pontos críticos.
 5. Verifique se as convenções do projeto foram seguidas (Lei de Demeter, Tell Don't Ask, SOLID — ver `CLAUDE.md`).
-6. Verifique se há testes (pytest para backend, Vitest para frontend) e se eles passam.
+6. Verifique se há testes (Vitest no backend e no frontend, e a suíte de contrato em pytest) e se eles passam.

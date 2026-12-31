@@ -6,10 +6,10 @@
 
 | Ambiente | Compose | Descricao |
 |----------|---------|-----------|
-| Desenvolvimento | `docker-compose.yml` (raiz) | Local: runserver + Vite dev + Postgres (ver abaixo) |
+| Desenvolvimento | `docker-compose.yml` (raiz) | Local: Node com recarga + Vite dev + Postgres (ver abaixo) |
 | Staging | `infra/staging/docker-compose.yml` | `djr.jrcbrasil.net` no host kratos, via GitHub Actions (CI/CD). Ver [infra/staging/README.md](../infra/staging/README.md) |
 
-O staging usa imagens de producao (gunicorn + nginx) publicadas no GHCR e e entregue
+O staging usa imagens de producao (Node + nginx) publicadas no GHCR e e entregue
 por um runner self-hosted. Pipeline em `.github/workflows/{ci,cd-staging}.yml`.
 
 ## Fluxo de branches
@@ -40,7 +40,7 @@ branch de trabalho  →  develop  →  staging  →  main
 | Container | Imagem | Porta | Descricao |
 |-----------|--------|-------|-----------|
 | `db` | postgres:13.5 | 5432 | Banco de dados PostgreSQL |
-| `backend` | Python 3.11 + Django | 8000 | API REST |
+| `backend` | Node 22 + Express | 8000 | API REST |
 | `frontend` | Node 18 (dev) / nginx (prod) | 8080 (dev) / 80 (prod) | React SPA |
 
 ## Variaveis de Ambiente (.env)
@@ -48,7 +48,7 @@ branch de trabalho  →  develop  →  staging  →  main
 Template completo para a raiz do projeto:
 
 ```env
-# Django
+# Backend
 SECRET_KEY=sua-secret-key-aqui-mude-em-producao
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1,backend
@@ -94,6 +94,8 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      # So roda quando o volume e criado: cria as tabelas em banco novo.
+      - ./packages/backend/db/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
       interval: 5s
@@ -102,11 +104,11 @@ services:
 
   backend:
     build: ./packages/backend
-    command: python manage.py runserver 0.0.0.0:8000
     ports:
       - "8000:8000"
     volumes:
-      - ./packages/backend:/app
+      # So src/: node_modules vem da imagem. Mudou dependencia, rode com --build.
+      - ./packages/backend/src:/app/src
     depends_on:
       db:
         condition: service_healthy
@@ -149,8 +151,7 @@ services:
   backend:
     build:
       context: ./packages/backend
-      dockerfile: Dockerfile
-    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3
+      dockerfile: Dockerfile.prod
     depends_on:
       - db
     env_file:
@@ -175,26 +176,14 @@ volumes:
 
 ## Dockerfiles
 
-### Backend (packages/backend/Dockerfile)
+### Backend
 
-```dockerfile
-FROM python:3.11-slim
+| Arquivo | Uso |
+|---------|-----|
+| `packages/backend/Dockerfile` | Desenvolvimento: carga inicial e servidor que recarrega quando `src/` muda |
+| `packages/backend/Dockerfile.prod` | Staging e producao: so o codigo compilado, usuario `node`, healthcheck em `/healthz/` |
 
-WORKDIR /app
-
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc libpq-dev && \
-    rm -rf /var/lib/apt/lists/*
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-EXPOSE 8000
-
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
-```
+As duas imagens instalam o OpenSSL, exigido pelo Prisma e ausente na `node:22-slim`.
 
 ### Frontend - Dev (packages/frontend/Dockerfile)
 
@@ -253,25 +242,13 @@ server {
         try_files $uri $uri/ /index.html;
     }
 
-    # Proxy reverso para API Django
+    # Proxy reverso para a API
     location /api/ {
         proxy_pass http://backend:8000/api/;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
-    }
-
-    # Proxy para Django Admin
-    location /admin/ {
-        proxy_pass http://backend:8000/admin/;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-
-    # Arquivos estaticos do Django (admin)
-    location /static/ {
-        proxy_pass http://backend:8000/static/;
     }
 
     # Cache de assets estaticos
@@ -306,9 +283,8 @@ docker-compose build backend
 docker-compose up -d backend
 
 # Executar comando no container backend
-docker-compose exec backend python manage.py migrate
-docker-compose exec backend python manage.py createsuperuser
-docker-compose exec backend python manage.py shell
+docker-compose exec backend npm run seed
+docker-compose exec backend sh
 
 # Producao
 docker-compose -f docker-compose.prod.yml up --build -d
@@ -317,30 +293,43 @@ docker-compose -f docker-compose.prod.yml up --build -d
 ## Comandos de Banco
 
 ```bash
-# Migracoes
-docker-compose exec backend python manage.py makemigrations
-docker-compose exec backend python manage.py migrate
-docker-compose exec backend python manage.py showmigrations
-
-# Fixtures (dados de teste)
-docker-compose exec backend python manage.py loaddata fixtures/sample_data.json
-docker-compose exec backend python manage.py dumpdata core --indent 2 > packages/backend/fixtures/sample_data.json
-
-# Shell Django
-docker-compose exec backend python manage.py shell
+# Dados de exemplo e usuario de desenvolvimento (so grava o que falta; exige DEBUG=True)
+docker-compose exec backend npm run seed
 
 # Acesso direto ao PostgreSQL
 docker-compose exec db psql -U admin -d relatoriojapao
 
-# Reset do banco (CUIDADO)
-docker-compose exec backend python manage.py flush --noinput
+# Banco novo, com tabelas e dados de exemplo (CUIDADO: apaga os dados)
+docker-compose down -v && docker-compose up -d
 ```
+
+O backend nao aplica migracoes: o schema esta congelado
+([ADR 0002](adr/0002-migracao-backend-node.md)). Um banco usado com o Django continua valendo, desde que
+tenha todas as migracoes aplicadas (`core.0003` e a ultima).
+
+## Testes e contrato
+
+```bash
+cd packages/backend
+npm run test
+
+# Contrato HTTP contra o backend no ar
+pip install pytest==7.4.3
+API_BASE_URL=http://localhost:8000 pytest contract_tests -q
+```
+
+- `contract_tests/` e pulada quando `API_BASE_URL` nao esta definida. O CI falha se algum teste for pulado.
+- Credenciais padrao da suite: `admin` / `admin123` (carga de desenvolvimento), trocadas por `CONTRACT_USERNAME` e `CONTRACT_PASSWORD`.
+- A suite assume o banco semeado (`fixtures/sample_data.json`): 19 relatorios, 5 colaboradores, 5 maquinas e 5 softwares.
+- O CI usa `postgres:16` (Debian), e nao Alpine: a ordem de texto muda com a `libc`, e os testes comparam
+  com respostas gravadas na ordem da glibc. O staging usa Alpine, entao la a ordem de texto e outra, como ja
+  era com o Django.
 
 ## Troubleshooting
 
 ### Conexao com banco de dados
 
-**Erro:** `django.db.utils.OperationalError: could not connect to server`
+**Erro:** `Can't reach database server`
 
 **Causas e solucoes:**
 1. Container `db` nao iniciou - verificar `docker-compose logs db`
@@ -352,25 +341,17 @@ docker-compose exec backend python manage.py flush --noinput
 **Erro:** `Access to XMLHttpRequest blocked by CORS policy`
 
 **Checklist:**
-1. `django-cors-headers` esta em `INSTALLED_APPS`?
-2. `CorsMiddleware` esta no `MIDDLEWARE` **antes** de `CommonMiddleware`?
-3. `CORS_ALLOWED_ORIGINS` inclui `http://localhost:8080`?
-4. Frontend esta usando a URL correta da API (sem barra dupla `//api`)?
+1. `CORS_ALLOWED_ORIGINS` inclui a origem exata do frontend, como `http://localhost:8080`?
+2. Frontend esta usando a URL correta da API (sem barra dupla `//api`)?
 
-### Migracoes
+### Tabela inexistente
 
-**Erro:** `django.db.utils.ProgrammingError: relation "core_collaborator" does not exist`
+**Erro:** `relation "core_collaborator" does not exist`
 
-**Solucao:**
+O volume do banco foi criado sem as tabelas. Aplique o schema:
+
 ```bash
-docker-compose exec backend python manage.py makemigrations core
-docker-compose exec backend python manage.py migrate
-```
-
-**Migracoes conflitantes:**
-```bash
-docker-compose exec backend python manage.py makemigrations --merge
-docker-compose exec backend python manage.py migrate
+docker-compose exec -T db psql -U admin -d relatoriojapao < packages/backend/db/schema.sql
 ```
 
 ### JWT / Autenticacao
@@ -380,7 +361,7 @@ docker-compose exec backend python manage.py migrate
 **Checklist:**
 1. Token esta sendo enviado no header `Authorization: Bearer <token>`?
 2. Token nao expirou? (access = 30 min)
-3. `DEFAULT_AUTHENTICATION_CLASSES` em settings.py inclui `JWTAuthentication`?
+3. `SECRET_KEY` mudou? Tokens assinados com a chave anterior deixam de valer.
 4. Axios interceptor esta configurado corretamente?
 
 ### Frontend nao carrega

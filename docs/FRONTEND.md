@@ -453,7 +453,7 @@ const queryClient = new QueryClient({
 
 ### Leitura de dados — `useQuery` com transformacao snake_case para camelCase
 
-Todos os hooks de leitura usam `useQuery` e transformam campos `snake_case` da API Django para `camelCase` do frontend TypeScript. Essa transformacao acontece exclusivamente no `queryFn`.
+Todos os hooks de leitura usam `useQuery` e transformam campos `snake_case` da API para `camelCase` do frontend TypeScript. Essa transformacao acontece exclusivamente no `queryFn`.
 
 Cada entidade (Collaborators, Machines, Software) expoe 5 hooks:
 

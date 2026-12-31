@@ -1,7 +1,7 @@
 # infra/staging/docker-compose.yml
 #
 # Stack de staging do Relatorio JRC no host kratos (192.168.0.6).
-# Espelha o blueprint canonico jrc-staging-sq, adaptado para Django/gunicorn + JWT.
+# Espelha o blueprint canonico jrc-staging-sq, adaptado para Node/Express + JWT.
 #
 # Dominios (two-origin):
 #   frontend -> djr.jrcbrasil.net
@@ -13,7 +13,7 @@
 #   - persistente no host (runner): RUNNER_ACCESS_TOKEN, POSTGRES_DJR_PASSWORD, DJANGO_SECRET_KEY
 #   - efemero no workspace (CD deploy): IMAGE_TAG, NGINX_PROXY_NETWORK, POSTGRES_DJR_PASSWORD, DJANGO_SECRET_KEY
 #
-# One-offs (migrate) SEMPRE com `-e VIRTUAL_HOST= -e LETSENCRYPT_HOST=` para nao
+# One-offs SEMPRE com `-e VIRTUAL_HOST= -e LETSENCRYPT_HOST=` para nao
 # serem descobertos pelo docker-gen e poluirem o upstream pool (cicd licoes 29/34).
 
 name: jrc-staging-djr
@@ -50,15 +50,16 @@ services:
       DEBUG: "False"
       SECRET_KEY: ${DJANGO_SECRET_KEY}
       # localhost/127.0.0.1 sao necessarios para o healthcheck interno do container
-      # (urllib bate em 127.0.0.1:8000/healthz/; sem isso o Django responde 400).
+      # (bate em 127.0.0.1:8000/healthz/; sem isso o backend responde 400).
       ALLOWED_HOSTS: api.djr.jrcbrasil.net,localhost,127.0.0.1
-      # Banco (consumido pelo Django)
+      # Banco (tabelas ja existentes; o backend nao aplica migracoes)
       DB_NAME: relatorio_japao
       DB_USER: relatorio_japao
       DB_PASSWORD: ${POSTGRES_DJR_PASSWORD}
       DB_HOST: postgres-djr
       DB_PORT: "5432"
-      # CORS + CSRF (two-origin: a SPA em djr.* chama a API em api.djr.*)
+      # CORS (two-origin: a SPA em djr.* chama a API em api.djr.*).
+      # CSRF_TRUSTED_ORIGINS so serve ao rollback para uma imagem Django.
       CORS_ALLOWED_ORIGINS: https://djr.jrcbrasil.net
       CSRF_TRUSTED_ORIGINS: https://djr.jrcbrasil.net,https://api.djr.jrcbrasil.net
       # nginx-proxy / acme-companion (backend tem subdominio proprio)

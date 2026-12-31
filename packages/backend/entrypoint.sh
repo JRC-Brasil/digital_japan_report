@@ -1,30 +1,11 @@
-#!/bin/bash
-# Entrypoint do container backend.
-# Aguarda o PostgreSQL estar pronto, aplica migracoes e inicia o servidor.
+#!/bin/sh
+# Entrypoint do contêiner de desenvolvimento.
+# Espera o PostgreSQL, carrega os dados de exemplo se o banco estiver vazio e
+# inicia o servidor, que recarrega quando um arquivo de src/ muda.
 
 set -e
 
-echo "Aguardando PostgreSQL..."
-until pg_isready -h "${DB_HOST:-db}" -p "${DB_PORT:-5432}" -U "${DB_USER:-admin}" > /dev/null 2>&1; do
-  sleep 1
-done
-echo "PostgreSQL disponivel."
-
-echo "Aplicando migracoes..."
-python manage.py migrate --noinput
-
-echo "Carregando dados iniciais (se tabelas estiverem vazias)..."
-python manage.py loaddata fixtures/sample_data.json --ignorenonexistent 2>/dev/null || echo "Fixtures ja carregadas ou nao encontradas."
-
-echo "Criando superusuario de desenvolvimento (se nao existir)..."
-python manage.py shell -c "
-from django.contrib.auth.models import User
-if not User.objects.filter(username='admin').exists():
-    User.objects.create_superuser('admin', 'admin@jrc.com', 'admin123')
-    print('Superusuario criado: admin / admin123')
-else:
-    print('Superusuario admin ja existe.')
-"
-
-echo "Iniciando servidor..."
-exec python manage.py runserver 0.0.0.0:8000
+npm run --silent seed
+# Pasta montada do Windows ou do macOS não avisa mudanças; é preciso consultar.
+export CHOKIDAR_USEPOLLING=true
+exec node_modules/.bin/tsx watch src/index.ts
