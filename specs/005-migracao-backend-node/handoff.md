@@ -5,7 +5,7 @@
 > **Branch:** `DJR-178_migracao_backend_django_para_node` (derivada de `develop` em `17341f1`).
 > **Plano detalhado (fora do repo, não versionado):** `C:\Users\gabriel.povoa\.opencode\plan\20261228-migracao-backend-django-para-node.md`.
 > **Sensores de contrato:** `specs/004-migration-test-sensors/contracts/api-surface.md` e `packages/backend/contract_tests/test_api_contract.py`.
-> **Atualizado em:** 2026-12-30.
+> **Atualizado em:** 2026-12-31. Projeto pausado, com retorno previsto para o fim de janeiro de 2027.
 
 ## Como retomar
 
@@ -27,7 +27,8 @@
 - Spec 004 (sensores pytest + contract suite + docs + `graphify-out/`) commitada em `ddcd24e` na branch do ticket.
 - `develop` local limpa em `origin/develop` (`17341f1`); o commit da spec 004 vive apenas na branch `DJR-178_...`.
 - Ticket `DJR-178` criado no projeto `DJR` com descrição, sprint ativa (`Gerador de PDF`, id 33), 13 story points, `fixVersion 0.5.0` (id 10225), responsável `gabriel.povoa` e status `Em Progresso`.
-- Fatia 0 commitada em `7f837b7`, Fatia 1 em `861c6fa`, Fatia 2 em `700217e`, Fatia 3 em `f6e5604` e Fatia 4 em `479cff2`. Fatia 5 implementada e validada, aguardando revisão e commit.
+- Fatia 0 commitada em `7f837b7`, Fatia 1 em `861c6fa`, Fatia 2 em `700217e`, Fatia 3 em `f6e5604` e Fatia 4 em `479cff2`. Fatia 5 commitada em `c0da437`.
+- **Falta:** abrir o PR para `develop`, passar no CI do GitHub (ainda não rodou com o Node), fazer o deploy em staging e fechar o `DJR-178`.
 - Baseline Django de 2026-12-29: `pytest -q` com 218 aprovados e 53 pulados (47 do contrato, que exigem `API_BASE_URL`, e 6 de busca em recursos sem `search_fields`); `contract_tests` com 47 aprovados e nenhum pulado contra o Django isolado.
 - `packages/backend`: lint, typecheck, 953 testes Vitest e build limpos no Node 24 local e no Node 22 em Linux (`node:22-slim`).
 - Os 740 cenários do catálogo dão o mesmo resultado no Node e cobrem as 82 operações da API. Os 47 testes do `contract_tests` passam contra o Django e contra o Node, sem nenhum pulado.
@@ -136,8 +137,8 @@
 - [x] CI com job Node + Postgres + schema.sql + Vitest + build + seed + contract pytest; CD sem `manage.py migrate`.
 - [x] Regenerar `graphify-out/` do Node.
 - [x] Criar ADR 0002, GLOSSARY e atualizar README, ROADMAP, docs/INFRA, docs/BACKEND e os fatos do CLAUDE.md.
-- [ ] Sincronizar Jira/KB (escrita no KB só com confirmação).
-- [ ] Check final e commit.
+- [x] Sincronizar Jira/KB: resumo comentado no `DJR-178` e página "Retomada do projeto" no livro "Digital Japan Report [DJR]" do KB.
+- [x] Check final e commit.
 
 ## Quirks que não podem ser corrigidos (resumo)
 
